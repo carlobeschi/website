@@ -1,9 +1,10 @@
 const notes = {
-  brescia: ['Brescia  /  Early web', 'Word of mouth.', 'What I loved about the early web was the idea that anyone could get online and share what they knew. At Circolab, a hacklab in Brescia, we installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.'],
-  thesis: ['Bologna  /  2005', 'When hackers get political.', 'Indymedia Italia brought my social activism and my love of hacking together. Anyone could publish a story. But who got to decide which stories made the front page? I wrote my thesis on citizen journalism from inside the collective.'],
-  cordel: ['Fortaleza  /  Poetry in translation', 'Caboclo roceiro', 'I fell in love with the oral poetry of north-eastern Brazil. I spent three years at the Federal University of Ceará studying popular traditions, including literatura de cordel. I also translated poems by Patativa do Assaré from Portuguese into Italian.'],
-  london: ['London  /  Product engineering', 'Loans, clothes and haircuts.', 'I moved to London to work in fintech at 4finance. After a few years at ASOS, I joined Treatwell. I help teams build and run software, and lately we’ve been figuring out together where AI helps and where it gets in the way.'],
-  credits: ['Carlo Beschi  /  v0.13', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
+  brescia: ['Brescia & Bologna  /  Early web', 'Word of mouth.', 'At Circolab, a hacklab in Brescia, we installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.\n\nAt Indymedia Italia anyone could publish a story. But who decided what made the front page? I wrote my thesis on citizen journalism from inside the collective.'],
+  cordel: ['Fortaleza  /  Poetry in translation', 'Caboclo roceiro', 'I fell in love with the oral poetry of north-eastern Brazil. At the Federal University of Ceará I spent three years studying popular traditions, including literatura de cordel. I translated poems by Patativa do Assaré into Italian.'],
+  london: ['London  /  Product engineering', 'Loans, clothes and haircuts.', 'I moved to London to work in fintech at 4finance. Then came ASOS and Treatwell. Somewhere along the way I swapped writing code for helping teams build, ship and run software. I still like getting my hands dirty.'],
+  agile: ['Italy  /  Communities and change', 'I came for the talks.', 'I went to Italian Agile Days as a participant and ended up chairing the conference. Along the way we turned a community into an association, the Italian Agile Movement. I was its first president.\n\nYears later, at ASOS, I loved the days when we’d get the delivery managers together and let them write the agenda.'],
+  ai: ['Treatwell  /  Humans & AI', 'Who gets to build things?', 'At Treatwell I went looking for people already experimenting with AI. I invited a dozen of them to become AI Ambassadors and share what they were trying.\n\nThese days I’m curious about what happens when people who’ve never written a line of code can build their own tools.'],
+  credits: ['Carlo Beschi  /  v0.14', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
 
 I talked it through with ChatGPT, sharing sketches and trying out ideas. We used Midjourney for the tree and the film stock, then filled the frames with photographs from my old websites and albums. Codex turned our conversations into HTML, CSS and a little JavaScript.
 
@@ -18,7 +19,7 @@ for (const button of document.querySelectorAll('[data-note]')) {
     modal.querySelector('h2').textContent = title
     modal.querySelector('p').textContent = text
     modal.dataset.place = button.dataset.note
-    modal.querySelector('a').hidden = button.dataset.note !== 'thesis'
+    modal.querySelector('a').hidden = button.dataset.note !== 'brescia'
     modal.showModal()
     modal.scrollTop = 0
   })

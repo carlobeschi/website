@@ -93,7 +93,8 @@ dialog form button{min-width:40px;min-height:40px}
 
 /* Each place has a small image behind its heading, leaving the story on white. */
 dialog[data-place="brescia"]{--scene:url(art/lab.jpg);--tint:#954323}
-dialog[data-place="thesis"]{--scene:url(art/indymedia.png);--tint:#245967}
+dialog[data-place="agile"]{--scene:url(art/workshop.jpg);--tint:#245967}
+dialog[data-place="ai"]{--scene:url(art/tree.webp);--tint:#623c29}
 dialog[data-place="cordel"]{--scene:url(art/beach.jpg);--tint:#047465}
 dialog[data-place="london"]{--scene:url(art/london.jpg);--tint:#203e5a}
 dialog[data-place]:not([data-place="credits"]){
@@ -118,27 +119,6 @@ dialog form button{background:white;border-radius:50%;line-height:1}
   dialog:not([data-place="credits"]) small{min-height:65px;padding-right:63px}
   dialog:not([data-place="credits"]) h2{margin-top:14px;font-size:27px}
   dialog:not([data-place="credits"]) p{font-size:15px;line-height:1.45;margin-block:10px 20px}
-}
-
-dialog[data-place="thesis"] small{
-  background:linear-gradient(to top,var(--tint) 0 35px,transparent 35px),var(--scene) center top / 100% auto no-repeat;
-  padding:19.8% var(--inset) 0;
-  min-height:0;
-  line-height:35px;
-  border-top:4px solid var(--tint);
-}
-/* Leave the scanned text clear and keep the close control on the label. */
-dialog[data-place="thesis"] form{
-  top:0;
-  margin-top:19.8%;
-  right:5px;
-}
-dialog[data-place="thesis"] form button{
-  color:white;
-  background:transparent;
-  height:35px;
-  min-height:35px;
-  display:block;
 }
 
 /* Two contact prints. Keep the physical frame sizes close. */
@@ -185,3 +165,14 @@ dialog[data-place="thesis"] form button{
 
 .film div:active{filter:none}
 .faces img:nth-child(5){object-position:52% 50%}
+
+.tree button{max-width:56%;line-height:1.08;text-wrap:balance}
+.tree button:nth-of-type(1){left:-4%}
+.tree button:nth-of-type(2){right:-4%;bottom:83%}
+.tree button:nth-of-type(3){left:-5%;bottom:33%}
+.tree button:nth-of-type(4){right:5%;bottom:6%}
+.tree button:nth-of-type(5){right:-4%;bottom:51%;transform:rotate(3deg)}
+@media(max-height:530px) and (orientation:landscape), (max-height:740px) and (orientation:portrait){
+ .tree button{font-size:13px;padding:3px 4px}
+ .tree button:nth-of-type(2){right:-8%}
+}

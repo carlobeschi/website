@@ -6,6 +6,6 @@ rmSync(root, { recursive: true, force: true })
 mkdirSync(root + '/art', { recursive: true })
 for (const file of [
   'index.html', 'site.css', 'site.js',
-  'art/indymedia.png', 'art/tree.webp', 'art/film.webp',
-  'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/profile.png', 'art/smile.jpg', 'art/lab.jpg', 'art/finestra.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/rete-aragoste.jpg', 'art/barche.jpg', 'art/london.jpg'
+  'art/tree.webp', 'art/film.webp',
+  'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/profile.png', 'art/smile.jpg', 'art/lab.jpg', 'art/finestra.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/barche.jpg', 'art/london.jpg'
 ]) copyFileSync(file, root + '/' + file)

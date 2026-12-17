@@ -43,9 +43,15 @@ test('the three fragments wrap in both directions', async ({ page }) => {
   await expect(page.getByText('02 / 03')).toBeVisible()
 })
 
-test('all four places open their own story and restore focus on Escape', async ({ page }) => {
-  for (const [place, text] of Object.entries({Brescia: 'Circolab', Bologna: 'citizen journalism', Fortaleza: 'Patativa do Assaré', London: '4finance'})) {
-    const theme = {Brescia:'Community', Bologna:'Citizen journalism', Fortaleza:'Poetry', London:'Software'}[place]
+const stories = [
+  ['Media activism', 'Brescia & Bologna', 'citizen journalism'],
+  ['Poetry & literature', 'Fortaleza', 'Patativa do Assaré'],
+  ['Software engineering', 'London', '4finance'],
+  ['Agile & transformation', 'Italy', 'Italian Agile Movement'],
+  ['Humans & AI', 'Treatwell', 'AI Ambassadors']
+]
+test('five stories restore focus on Escape', async ({ page }) => {
+  for (const [theme, place, text] of stories) {
     const pin = page.getByRole('button', {name: theme, exact:true})
     await pin.focus()
     await pin.press('Enter')
@@ -53,7 +59,7 @@ test('all four places open their own story and restore focus on Escape', async (
     await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
     const thesis = dialog.getByRole('link', { name: /Read my thesis/ })
-    if (place === 'Bologna') {
+    if (theme === 'Media activism') {
       await expect(thesis).toHaveAttribute('href', 'https://grafton9.net/archive/indy_tesi.pdf')
     } else {
       await expect(thesis).toBeHidden()
@@ -77,7 +83,7 @@ test('Credits opens and closes without losing the current fragment', async ({ pa
 for (const mode of ['themes', 'both', 'cities']) {
   test('tree labels open the corresponding city in ' + mode, async ({page}) => {
     await page.goto('./?tree=' + mode)
-    for (const [theme, city] of Object.entries({'Community':'Brescia','Citizen journalism':'Bologna','Poetry':'Fortaleza','Software':'London'})) {
+    for (const [theme, city] of stories) {
       const pin = page.getByRole('button', {name: mode === 'both' ? theme + ' ' + city : mode === 'cities' ? city : theme, exact:true})
       await pin.click()
       await expect(page.getByRole('dialog').locator('small')).toContainText(city)
