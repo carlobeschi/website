@@ -142,7 +142,6 @@ dialog form button{background:white;border-radius:50%;line-height:1}
   .film{width:68svh}
   .tree{width:51svh}
   .tree button small{font-size:10px}
-  .tree button:nth-of-type(2){right:-12%}
 }
 /* Keep the original perforations visible. */
 .film div{mix-blend-mode:normal;background:#30241b;gap:3px;inset:14% .5%}
@@ -167,14 +166,13 @@ dialog form button{background:white;border-radius:50%;line-height:1}
 .faces img:nth-child(5){object-position:52% 50%}
 
 .tree button{max-width:56%;line-height:1.08;text-wrap:balance}
-.tree button:nth-of-type(1){left:-4%}
-.tree button:nth-of-type(2){right:-4%;bottom:83%}
+.tree button:nth-of-type(1){left:auto;right:52%;bottom:60%;max-width:51%}
+.tree button:nth-of-type(2){left:51%;right:auto;bottom:63%;max-width:51%}
 .tree button:nth-of-type(3){left:-5%;bottom:33%}
 .tree button:nth-of-type(4){right:5%;bottom:6%}
-.tree button:nth-of-type(5){right:-4%;bottom:51%;transform:rotate(3deg)}
+.tree button:nth-of-type(5){right:-6%;top:2%;bottom:auto;max-width:45%;transform:rotate(3deg)}
 @media(max-height:530px) and (orientation:landscape), (max-height:740px) and (orientation:portrait){
  .tree button{font-size:13px;padding:3px 4px}
- .tree button:nth-of-type(2){right:-8%}
 }
 
 :root{--foot-gap:max(8px,env(safe-area-inset-bottom))}
@@ -204,3 +202,11 @@ dialog nav [aria-hidden]{font:20px Georgia,serif;color:var(--tint)}
 /* Keep the panel in the shallow banner and the presenter in the film frame. */
 dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-position:center,50% 50%}
 .places img[src="art/summit.jpg"]{object-position:90% 55%}
+
+/* The optional combined view needs room for a second line on short screens. */
+@media(max-height:530px) and (orientation:landscape){
+  .tree button:has(small){font-size:11px;padding:2px 3px}
+  .tree button small{font-size:9px;line-height:1.15}
+  .tree button[data-note="cordel"]:has(small){bottom:52%}
+  .tree button[data-note="ai"]:has(small){max-width:52%}
+}

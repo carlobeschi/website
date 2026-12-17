@@ -45,7 +45,7 @@ test('the three fragments wrap in both directions', async ({ page }) => {
 
 const stories = [
   ['Media activism', 'Brescia & Bologna', 'citizen journalism'],
-  ['Poetry & literature', 'Fortaleza', 'Patativa do Assaré'],
+  ['Literature & culture', 'Fortaleza', 'Patativa do Assaré'],
   ['Software engineering', 'Brescia, Milan & London', '4finance'],
   ['Agile & transformation', 'Italy & UK', 'Italian Agile Movement'],
   ['Humans & AI', 'Independent research', 'The Motion']
@@ -184,7 +184,7 @@ test('labels clear other labels, both strips and the copy', async ({page}, info)
 })
 
 test('the poetry PDFs open from the right story only', async ({page, request}) => {
-  await page.getByRole('button', {name:'Poetry & literature'}).click()
+  await page.getByRole('button', {name:'Literature & culture'}).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('I used to write poetry')
   for (const [name, file] of [['Poem', 'caboclo-roceiro'], ['Essay', 'patativa-pt']]) {
@@ -196,7 +196,9 @@ test('the poetry PDFs open from the right story only', async ({page, request}) =
     expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-')
   }
   await page.keyboard.press('ArrowRight')
+  await expect(dialog).toContainText('4finance')
+  await expect(dialog.getByRole('link')).toHaveCount(0)
   await page.keyboard.press('ArrowRight')
   await expect(dialog).toContainText('I’m a community guy')
-  await expect(dialog.getByRole('link')).toHaveCount(0)
+  await expect(dialog.getByRole('link', {name:/DORA/})).toHaveAttribute('href', 'https://agilecambridge.net/sites/default/files/resources/Agile%20Cambridge%202023%20%20-%20Improving%20Engineering%20Performance%2C%20the%20DORA%20way%20%20%281%29.pdf')
 })
