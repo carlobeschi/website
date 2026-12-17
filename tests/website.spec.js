@@ -44,11 +44,12 @@ test('the three fragments wrap in both directions', async ({ page }) => {
 })
 
 test('all four places open their own story and restore focus on Escape', async ({ page }) => {
-  for (const [place, text] of Object.entries({Brescia: 'web', Bologna: 'Indymedia', Ceará: 'Brazil', London: 'Treatwell'})) {
+  for (const [place, text] of Object.entries({Brescia: 'web', Bologna: 'Indymedia', Fortaleza: 'Brazil', London: 'Treatwell'})) {
     const pin = page.getByRole('button', {name: place})
     await pin.focus()
     await pin.press('Enter')
     const dialog = page.getByRole('dialog')
+    await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
     await page.keyboard.press('Escape')
     await expect(dialog).not.toBeVisible()

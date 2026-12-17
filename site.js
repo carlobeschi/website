@@ -1,7 +1,7 @@
 const notes = {
   brescia: ['Brescia  /  Early web', 'View source.', 'I started building websites when the web was still figuring out what it wanted to be. Twenty-five years later, I find myself in a remarkably similar situation with AI.'],
   thesis: ['Bologna  /  2005', 'Who makes the front page?', 'Anyone could post to Indymedia Italia. Deciding which stories made the front page was another matter. For my thesis I studied that process from the inside.'],
-  cordel: ['Ceará  /  Portuguese to Italian', 'Caboclo roceiro', 'I spent three years studying oral traditions in north-eastern Brazil. Somewhere along the way I tried to get Patativa do Assaré to speak Italian.'],
+  cordel: ['Fortaleza  /  Portuguese to Italian', 'Caboclo roceiro', 'I spent three years studying oral traditions in Ceará, in north-eastern Brazil. Somewhere along the way I tried to get Patativa do Assaré to speak Italian.'],
   london: ['London  /  Product engineering', 'How was your Tuesday?', 'I work at Treatwell, helping teams build and run software. Lately a lot of my time has gone into figuring out with them where AI helps and where it gets in the way.'],
   credits: ['Carlo Beschi  /  v0.11', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
 
