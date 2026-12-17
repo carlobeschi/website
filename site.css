@@ -170,7 +170,7 @@ dialog form button{background:white;border-radius:50%;line-height:1}
 .tree button:nth-of-type(2){left:51%;right:auto;bottom:63%;max-width:51%}
 .tree button:nth-of-type(3){left:-5%;bottom:33%}
 .tree button:nth-of-type(4){right:5%;bottom:6%}
-.tree button:nth-of-type(5){right:-6%;top:-3%;bottom:auto;max-width:45%;transform:rotate(3deg)}
+.tree button:nth-of-type(5){right:-6%;top:2%;bottom:auto;max-width:45%;transform:rotate(3deg)}
 @media(max-height:530px) and (orientation:landscape), (max-height:740px) and (orientation:portrait){
  .tree button{font-size:13px;padding:3px 4px}
 }
