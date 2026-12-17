@@ -202,3 +202,11 @@ dialog nav [aria-hidden]{font:20px Georgia,serif;color:var(--tint)}
 /* Keep the panel in the shallow banner and the presenter in the film frame. */
 dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-position:center,50% 50%}
 .places img[src="art/summit.jpg"]{object-position:90% 55%}
+
+/* The optional combined view needs room for a second line on short screens. */
+@media(max-height:530px) and (orientation:landscape){
+  .tree button:has(small){font-size:11px;padding:2px 3px}
+  .tree button small{font-size:9px;line-height:1.15}
+  .tree button[data-note="cordel"]:has(small){bottom:52%}
+  .tree button[data-note="ai"]:has(small){max-width:52%}
+}
