@@ -162,3 +162,21 @@ test('labels clear other labels, both strips and the copy', async ({page}, info)
     await expect(page.locator('footer button')).toBeInViewport({ratio:0.95})
   }
 })
+
+test('the poetry PDFs open from the right story only', async ({page, request}) => {
+  await page.getByRole('button', {name:'Poetry & literature'}).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('I used to write poetry')
+  for (const [name, file] of [['Poem', 'caboclo-roceiro'], ['Essay', 'patativa-pt']]) {
+    const link = dialog.getByRole('link', {name:new RegExp(name)})
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute('href', 'art/' + file + '.pdf')
+    const response = await request.get(await link.evaluate(a => a.href))
+    expect(response.ok()).toBeTruthy()
+    expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-')
+  }
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(dialog).toContainText('I’m a community guy')
+  await expect(dialog.getByRole('link')).toHaveCount(0)
+})
