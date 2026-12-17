@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+body{margin:auto;color:#132f40;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;padding:0}
+button:hover,a:hover,dialog a,footer button:hover{color:#c9491f}
+:focus-visible{outline:3px dashed #d9521e;outline-offset:4px}
+header,.name{display:flex;align-items:center}
+header{max-width:1480px;margin:auto;padding:clamp(22px,4vh,54px) 6%;justify-content:space-between}
+.name{font-size:23px;font-weight:650;letter-spacing:-1.1px;gap:11px}
+main{max-width:1600px;margin:auto;text-align:center}
+h2{margin:0;font:normal clamp(36px,5.35vw,88px)/1.1 Georgia,serif;letter-spacing:-.055em}
+i{color:#e85923}
+dialog{border:0;width:min(540px,94vw);color:inherit;text-align:left;padding:clamp(28px,5vw,58px);border-top:5px solid #ee612f}
+dialog::backdrop{background:#0c283f99}
+dialog form{position:absolute;right:14px;top:8px;font-size:30px}
+dialog small{font:13px Menlo,monospace;color:#246772}
+dialog h2{font-size:clamp(33px,4vw,48px);margin:25px 0}
+dialog p{line-height:1.6;font-size:18px}
+:root{--head:clamp(56px,12svh,110px)}
+header{height:var(--head);padding-block:0}
+main{min-height:calc(100svh - var(--head) - 40px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+h1{font:normal min(5.7vw,9svh) Georgia,serif;letter-spacing:-.055em;margin:0}
+.bio{display:flex;align-items:center;justify-content:space-evenly;width:100%;flex:1}
+.tree{position:relative;width:min(45vw,64svh);aspect-ratio:1}
+.tree img{width:100%;filter:contrast(1.12);display:block}
+.tree svg{position:absolute;inset:0;stroke:#173449;stroke-width:.28;fill:none;width:100%}
+.tree circle{fill:white;stroke-width:.42}
+.tree button{position:absolute;background:white;padding:6px 10px;font:italic clamp(16px,1.5vw,24px) Georgia,serif;box-shadow:0 2px #ed642c}
+.tree button:nth-of-type(1){left:1%;bottom:72%;transform:rotate(-5deg)}
+.tree button:nth-of-type(2){right:1%;bottom:82%;transform:rotate(4deg)}
+.tree button:nth-of-type(3){left:-1%;bottom:24%;transform:rotate(-3deg)}
+.tree button:nth-of-type(4){right:0;bottom:16%;transform:rotate(4deg)}
+article{width:min(39vw,540px);text-align:left}
+.fragment{font:normal min(2vw,3.35svh)/1.44 Georgia,serif;letter-spacing:-.016em;min-height:7.2em;margin:2.7svh 0 0}
+.turn{display:flex;align-items:center;gap:15px}
+.turn button{font-size:24px;padding:3px}
+.turn small{font:12px Menlo,monospace}
+.cv{border-bottom:1px solid #8aa4ac;padding:6px 0;font-size:clamp(14px,1.2vw,19px)}
+.cv{margin-top:4svh}
+.film{width:min(100%,105svh);background:url(art/film.webp) center/100% 100%;aspect-ratio:6;margin:1svh auto 4svh}
+.film div{height:100%;display:grid;grid-template-columns:repeat(8,1fr);padding:2.36% 0;mix-blend-mode:multiply;filter:grayscale(1) sepia(.36)}
+.film img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
+.film div{grid-template-rows:100%}
+@media(max-height:530px) and (orientation:landscape){
+:root{--head:46px}
+.name{font-size:16px}
+.tree{width:60svh}.tree button{font-size:14px;padding:2px 5px}
+.cv{margin-top:0}.fragment{margin:5px 0 0;font-size:clamp(13px,3.35svh,16px)}
+.film{margin:0 auto 1svh;width:92svh}
+article{width:43vw}
+.turn button{font-size:18px}
+}
+@media(max-width:700px) and (orientation:portrait){
+:root{--head:68px}
+header{padding:0 5%}.name{font-size:19px}
+main{height:auto;min-height:calc(100svh - var(--head) - 40px);gap:12px}
+.bio{flex-direction:column;gap:16px}
+.tree{width:min(79vw,40svh)}
+article{width:86vw;text-align:center}
+h1{font-size:clamp(32px,10vw,60px)}
+.fragment{font-size:clamp(17px,4.6vw,24px);min-height:0;margin:12px 0 6px}
+.turn{justify-content:center}
+.cv{margin-top:6px}
+.film{margin-bottom:2svh}
+}
+/* Keep the photograph's perforations clear of the eight contact prints. */
+.film{position:relative;flex:none}
+.film div{position:absolute;inset:14% 0;height:auto;padding:0}
+.tree img{clip-path:ellipse(49% 47% at 50% 49%)}
+.film img:nth-child(7){object-position:49% 67%;transform:none}
+@media(max-height:530px) and (orientation:landscape){
+ .tree{width:56svh}
+ .fragment{min-height:0}
+}
+.cv{display:inline-block}
+.linkedin{font:15px Menlo,monospace;padding:10px 0}
+footer{max-width:1480px;margin:auto;text-align:right;padding:0 6%}
+footer button{font:13px Menlo,monospace;color:#365669;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.film{margin-bottom:0}
+dialog p{white-space:pre-line;margin-bottom:0}
+dialog form button{min-width:40px;min-height:40px}
+.turn button{min-width:38px;min-height:38px}
+@media(max-height:530px) and (orientation:landscape){
+  .film{width:74svh}
+  .tree{width:52svh}
+  footer button{min-height:32px}
+  main{min-height:calc(100svh - var(--head) - 32px)}
+}
+@media(max-width:700px) and (orientation:portrait){
+  .bio{justify-content:center}
+  .film{width:100%}
+  .linkedin{font-size:14px}
+  dialog p{font-size:16px}
+}
