@@ -178,3 +178,11 @@ dialog[data-place="thesis"] form button{
   .fragment{font-size:16px;margin-top:5px}
   .tree{width:33svh}
 }
+/* Reserve space for Credits even when WebKit wraps the first fragment. */
+@media(max-width:700px) and (orientation:portrait) and (min-height:741px){
+  :root{--head:54px}
+  main{gap:8px}
+  .bio{gap:10px}
+  .tree{width:min(79vw,33svh)}
+  .fragment{margin:8px 0 4px}
+}
