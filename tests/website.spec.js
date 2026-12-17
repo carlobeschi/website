@@ -157,6 +157,17 @@ test('labels clear other labels, both strips and the copy', async ({page}, info)
     const collisions = await page.evaluate(() => {
       const boxes = [...document.querySelectorAll('.tree button, article, .film')]
       const problems = []
+      // The heartwood in tree.webp sits just below the middle of the 100-unit viewBox.
+      let radius = 0
+      for (const key of ['brescia','cordel','london','agile','ai']) {
+        const dot = document.querySelector('[data-ring="' + key + '"] circle')
+        const distance = Math.hypot(dot.cx.baseVal.value - 50, dot.cy.baseVal.value - 53)
+        if (distance <= radius || (key === 'ai' && distance < 38)) problems.push([key,'wrong ring'])
+        radius = distance
+        const d = dot.getBoundingClientRect()
+        const hit = document.elementFromPoint(d.left + d.width/2, d.top + d.height/2)
+        if (hit?.closest('button')) problems.push([key,'hidden by',hit.closest('button').dataset.note])
+      }
       for (const [index, node] of boxes.entries()) {
         const a = node.getBoundingClientRect()
         for (const other of boxes.slice(index + 1)) {
