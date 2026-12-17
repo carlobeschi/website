@@ -63,6 +63,7 @@ test('five stories restore focus on Escape', async ({ page }) => {
       await expect(dialog).toContainText('agile transformation')
     }
     if (theme === 'Agile & transformation') {
+      await expect(dialog).toContainText('I co-founded WebDeBS')
       await expect(dialog.locator('small')).toHaveCSS('background-image', /summit\.jpg/)
       await expect(page.locator('.places img[src="art/summit.jpg"]')).toHaveCount(1)
     }
