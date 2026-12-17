@@ -44,13 +44,19 @@ test('the three fragments wrap in both directions', async ({ page }) => {
 })
 
 test('all four places open their own story and restore focus on Escape', async ({ page }) => {
-  for (const [place, text] of Object.entries({Brescia: 'web', Bologna: 'Indymedia', Fortaleza: 'Brazil', London: 'Treatwell'})) {
+  for (const [place, text] of Object.entries({Brescia: 'Circolab', Bologna: 'citizen journalism', Fortaleza: 'Patativa do Assaré', London: '4finance'})) {
     const pin = page.getByRole('button', {name: place})
     await pin.focus()
     await pin.press('Enter')
     const dialog = page.getByRole('dialog')
     await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
+    const thesis = dialog.getByRole('link', { name: /Read my thesis/ })
+    if (place === 'Bologna') {
+      await expect(thesis).toHaveAttribute('href', 'https://grafton9.net/archive/indy_tesi.pdf')
+    } else {
+      await expect(thesis).toBeHidden()
+    }
     await page.keyboard.press('Escape')
     await expect(dialog).not.toBeVisible()
     await expect(pin).toBeFocused()

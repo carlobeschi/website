@@ -18,7 +18,7 @@ dialog p{line-height:1.6;font-size:18px}
 :root{--head:clamp(56px,12svh,110px)}
 header{height:var(--head);padding-block:0}
 main{min-height:calc(100svh - var(--head) - 40px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
-h1{font:normal min(5.7vw,9svh) Georgia,serif;letter-spacing:-.055em;margin:0}
+h1{font:normal min(3.98vw,7.2svh,57px) Georgia,serif;letter-spacing:-.055em;margin:0}
 .bio{display:flex;align-items:center;justify-content:space-evenly;width:100%;flex:1}
 .tree{position:relative;width:min(45vw,64svh);aspect-ratio:1}
 .tree img{width:100%;filter:contrast(1.12);display:block}
@@ -36,7 +36,7 @@ article{width:min(39vw,540px);text-align:left}
 .turn small{font:12px Menlo,monospace}
 .cv{border-bottom:1px solid #8aa4ac;padding:6px 0;font-size:clamp(14px,1.2vw,19px)}
 .cv{margin-top:4svh}
-.film{width:min(100%,105svh);background:url(art/film.webp) center/100% 100%;aspect-ratio:6;margin:1svh auto 4svh}
+.film{width:min(100%,105svh);background:url(art/film.webp) center/100% 100%;aspect-ratio:7.3;margin:1svh auto 4svh}
 .film div{height:100%;display:grid;grid-template-columns:repeat(8,1fr);padding:2.36% 0;mix-blend-mode:multiply;filter:grayscale(1) sepia(.36)}
 .film img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
 .film div{grid-template-rows:100%}
@@ -56,7 +56,7 @@ main{height:auto;min-height:calc(100svh - var(--head) - 40px);gap:12px}
 .bio{flex-direction:column;gap:16px}
 .tree{width:min(79vw,40svh)}
 article{width:86vw;text-align:center}
-h1{font-size:clamp(32px,10vw,60px)}
+h1{font-size:clamp(26px,8.4vw,50px)}
 .fragment{font-size:clamp(17px,4.6vw,24px);min-height:0;margin:12px 0 6px}
 .turn{justify-content:center}
 .cv{margin-top:6px}
@@ -90,4 +90,41 @@ dialog form button{min-width:40px;min-height:40px}
   .film{width:100%}
   .linkedin{font-size:14px}
   dialog p{font-size:16px}
+}
+
+/* Each place has a small image behind its heading, leaving the story on white. */
+dialog[data-place="brescia"]{--scene:url(art/circolab.png);--tint:#954323}
+dialog[data-place="thesis"]{--scene:url(art/indymedia.png);--tint:#245967}
+dialog[data-place="cordel"]{--scene:url(art/barche.jpg);--tint:#047465}
+dialog[data-place="london"]{--scene:url(art/tree.webp);--tint:#203e5a}
+dialog[data-place]:not([data-place="credits"]){
+  padding:0;
+  border-top:0;
+  border-bottom:4px solid var(--tint);
+  --inset:clamp(23px,4vw,38px);
+}
+dialog:not([data-place="credits"]) small{
+  display:flex;
+  align-items:flex-end;
+  min-height:clamp(86px,16svh,126px);
+  background:linear-gradient(0deg,var(--tint) 10%,transparent 82%),var(--scene) center / cover;
+  color:white;
+  padding:15px var(--inset);
+}
+dialog:not([data-place="credits"]) h2{font-size:clamp(30px,4vw,42px);margin:26px var(--inset) 0}
+dialog:not([data-place="credits"]) p{margin:16px var(--inset) 30px}
+dialog a:not([hidden]){display:block;margin:-10px var(--inset) 28px;text-decoration:underline;text-underline-offset:4px;color:#17616a}
+dialog form button{background:white;border-radius:50%;line-height:1}
+@media(max-height:530px){
+  dialog:not([data-place="credits"]) small{min-height:65px;padding-right:63px}
+  dialog:not([data-place="credits"]) h2{margin-top:14px;font-size:27px}
+  dialog:not([data-place="credits"]) p{font-size:15px;line-height:1.45;margin-block:10px 20px}
+}
+
+dialog:is([data-place="brescia"],[data-place="thesis"]) small{
+  background:linear-gradient(to top,var(--tint) 0 35px,transparent 35px),var(--scene) center top / 100% auto no-repeat;
+  padding:19.8% var(--inset) 0;
+  min-height:0;
+  line-height:35px;
+  border-top:4px solid var(--tint);
 }

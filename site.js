@@ -1,8 +1,8 @@
 const notes = {
-  brescia: ['Brescia  /  Early web', 'View source.', 'I started building websites when the web was still figuring out what it wanted to be. Twenty-five years later, I find myself in a remarkably similar situation with AI.'],
-  thesis: ['Bologna  /  2005', 'Who makes the front page?', 'Anyone could post to Indymedia Italia. Deciding which stories made the front page was another matter. For my thesis I studied that process from the inside.'],
-  cordel: ['Fortaleza  /  Portuguese to Italian', 'Caboclo roceiro', 'I spent three years studying oral traditions in Ceará, in north-eastern Brazil. Somewhere along the way I tried to get Patativa do Assaré to speak Italian.'],
-  london: ['London  /  Product engineering', 'How was your Tuesday?', 'I work at Treatwell, helping teams build and run software. Lately a lot of my time has gone into figuring out with them where AI helps and where it gets in the way.'],
+  brescia: ['Brescia  /  Early web', 'Word of mouth.', 'What I loved about the early web was the idea that anyone could get online and share what they knew. At Circolab, a hacklab in Brescia, we installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.'],
+  thesis: ['Bologna  /  2005', 'When hackers get political.', 'Indymedia Italia brought my social activism and my love of hacking together. Anyone could publish a story. But who got to decide which stories made the front page? I wrote my thesis on citizen journalism from inside the collective.'],
+  cordel: ['Fortaleza  /  Poetry in translation', 'Caboclo roceiro', 'I fell in love with the oral poetry of north-eastern Brazil. I spent three years at the Federal University of Ceará studying popular traditions, including literatura de cordel. I also translated poems by Patativa do Assaré from Portuguese into Italian.'],
+  london: ['London  /  Product engineering', 'Loans, clothes and haircuts.', 'I moved to London to work in fintech at 4finance. After a few years at ASOS, I joined Treatwell. I help teams build and run software, and lately we’ve been figuring out together where AI helps and where it gets in the way.'],
   credits: ['Carlo Beschi  /  v0.11', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
 
 I talked it through with ChatGPT, sharing sketches and trying out ideas. We used Midjourney for the tree and the film strip, then mixed in photographs from my old website. Codex turned our conversations into HTML, CSS and a little JavaScript.
@@ -17,7 +17,10 @@ for (const button of document.querySelectorAll('[data-note]')) {
     modal.querySelector('small').textContent = tag
     modal.querySelector('h2').textContent = title
     modal.querySelector('p').textContent = text
+    modal.dataset.place = button.dataset.note
+    modal.querySelector('a').hidden = button.dataset.note !== 'thesis'
     modal.showModal()
+    modal.scrollTop = 0
   })
 }
 modal.addEventListener('click', event => {
@@ -27,7 +30,7 @@ modal.addEventListener('click', event => {
 })
 
 const fragment=document.querySelector('.fragment')
-const pieces=[fragment.textContent,notes.brescia[2],'I’ve spent a good part of my working life trying to understand how people build technology together, and how technology changes the way people work together.']
+const pieces=[fragment.textContent,'What drew me to the web was the idea that anyone could have access to a world of knowledge and add to it.','I’ve spent a good part of my working life trying to understand how people build technology together, and how technology changes the way people work together.']
 let n=0
 for(const [id,step] of [['next',1],['prev',-1]])document.getElementById(id).onclick=()=>{
  n=(n+step+pieces.length)%pieces.length
