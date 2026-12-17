@@ -46,9 +46,9 @@ test('the three fragments wrap in both directions', async ({ page }) => {
 const stories = [
   ['Media activism', 'Brescia & Bologna', 'citizen journalism'],
   ['Poetry & literature', 'Fortaleza', 'Patativa do Assaré'],
-  ['Software engineering', 'London', '4finance'],
-  ['Agile & transformation', 'Italy', 'Italian Agile Movement'],
-  ['Humans & AI', 'Independent research', 'The Second Room']
+  ['Software engineering', 'Brescia, Milan & London', '4finance'],
+  ['Agile & transformation', 'Italy & UK', 'Italian Agile Movement'],
+  ['Humans & AI', 'Independent research', 'The Motion']
 ]
 test('five stories restore focus on Escape', async ({ page }) => {
   for (const [theme, place, text] of stories) {
@@ -60,7 +60,7 @@ test('five stories restore focus on Escape', async ({ page }) => {
     await expect(dialog).toContainText(text)
     if (theme === 'Software engineering') {
       await expect(dialog).toContainText('Loans, clothes and haircuts.')
-      await expect(dialog).toContainText('agile transformation')
+      await expect(dialog).toContainText('Agile transformation')
     }
     if (theme === 'Agile & transformation') {
       await expect(dialog).toContainText('I co-founded WebDeBS')
@@ -120,8 +120,11 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
   const dialog = page.getByRole('dialog')
   const thesis = dialog.getByRole('link', {name:/Read my thesis/})
   await dialog.getByRole('button', {name:'previous story, Humans & AI'}).click()
-  await expect(dialog).toContainText('The Second Room')
+  await expect(dialog).toContainText('The Motion')
   await expect(thesis).toBeHidden()
+  const motion = dialog.locator('a[data-story="ai"]').filter({hasText:'The Motion'})
+  await expect(motion).toBeVisible()
+  await expect(motion).toHaveAttribute('href','https://carlobeschi.github.io/model-behaviour/motion/')
   const project = dialog.getByRole('link', {name:/PairBench/})
   await expect(dialog).toContainText('Their subject? Other AI agents.')
   await expect(project).toBeVisible()
@@ -129,6 +132,7 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
   await dialog.getByRole('button', {name:'next story, Media activism'}).click()
   await expect(thesis).toBeVisible()
   await expect(project).toBeHidden()
+  await expect(motion).toBeHidden()
   for (const [, , text] of stories.slice(1)) {
     await page.keyboard.press('ArrowRight')
     await expect(dialog).toContainText(text)
