@@ -3,8 +3,8 @@ const notes = {
   cordel: ['Fortaleza  /  Poetry in translation', 'Caboclo roceiro', 'I fell in love with the oral poetry of north-eastern Brazil. At the Federal University of Ceará I spent three years studying popular traditions, including literatura de cordel. I translated poems by Patativa do Assaré into Italian.'],
   london: ['London  /  Product engineering', 'Loans, clothes and haircuts.', 'I moved to London to work in fintech at 4finance. Then came ASOS and Treatwell. Somewhere along the way I swapped writing code for helping teams build, ship and run software. I still like getting my hands dirty.'],
   agile: ['Italy  /  Communities and change', 'I came for the talks.', 'I went to Italian Agile Days as a participant and ended up chairing the conference. Along the way we turned a community into an association, the Italian Agile Movement. I was its first president.\n\nYears later, at ASOS, I loved the days when we’d get the delivery managers together and let them write the agenda.'],
-  ai: ['Treatwell  /  Humans & AI', 'Who gets to build things?', 'At Treatwell I went looking for people already experimenting with AI. I invited a dozen of them to become AI Ambassadors and share what they were trying.\n\nThese days I’m curious about what happens when people who’ve never written a line of code can build their own tools.'],
-  credits: ['Carlo Beschi  /  v0.15.1', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
+  ai: ['Treatwell  /  Humans & AI', 'Who gets to build things?', 'I’ve spent years thinking about what makes people work well together.\n\nMore recently, I found myself asking the same question about machines.\n\nSo I gave a few of them a room, something to do, and watched what happened.\n\nAt Treatwell, I invited a dozen colleagues to become AI Ambassadors and share what they were trying. I’m curious about who gets to build things when writing code is no longer a prerequisite.'],
+  credits: ['Carlo Beschi  /  v0.15.2', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
 
 I talked it through with ChatGPT, sharing sketches and trying out ideas. We used Midjourney for the tree and the film stock, then filled the frames with photographs from my old websites and albums. Codex turned our conversations into HTML, CSS and a little JavaScript.
 
@@ -25,7 +25,9 @@ function showNote(key) {
   modal.querySelector('h2').textContent = title
   modal.querySelector('p').textContent = text
   modal.dataset.place = key
-  modal.querySelector('a').hidden = key !== 'brescia'
+  for (const link of modal.querySelectorAll('a[data-story]')) {
+    link.hidden = link.dataset.story !== key
+  }
   const index = themes.findIndex(theme => theme.key === key)
   navigation.hidden = index < 0
   if (!navigation.hidden) {
