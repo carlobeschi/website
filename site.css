@@ -144,12 +144,10 @@ dialog[data-place="thesis"] form button{
 /* Two contact prints. Keep the physical frame sizes close. */
 :root{--head:clamp(48px,8svh,76px)}
 .film{width:min(96%,92svh);aspect-ratio:6.45;margin:0}
-.film.faces{width:min(69%,66svh);aspect-ratio:4.62}
-.film div{grid-template-columns:repeat(7,1fr);filter:saturate(.72)}
-.faces div{grid-template-columns:repeat(5,1fr);filter:grayscale(1) sepia(.16)}
+.film div{grid-template-columns:repeat(7,1fr);filter:grayscale(1)}
 .faces img:nth-child(2){object-position:50% 20%}
 @media (hover:hover){
-  .film div{transition:filter .35s}
+  @media(prefers-reduced-motion:no-preference){.film div{transition:filter .35s}}
   .film div:hover{filter:none}
 }
 .tree{width:min(45vw,56svh)}
@@ -159,16 +157,14 @@ dialog[data-place="thesis"] form button{
   .tree button{font-size:15px;padding:3px 6px}
   .tree button small{font-size:10px}
   .film{width:100%}
-  .film.faces{width:76%}
 }
 @media(orientation:landscape) and (max-height:530px){
   .film{width:68svh}
-  .film.faces{width:49svh}
   .tree{width:51svh}
   .tree button small{font-size:10px}
   .tree button:nth-of-type(2){right:-12%}
 }
-/* The borders in the original stock don't line up with five and seven prints. */
+/* Keep the original perforations visible. */
 .film div{mix-blend-mode:normal;background:#30241b;gap:3px;inset:14% .5%}
 .faces img:nth-child(2){filter:brightness(1.65)}
 .faces img:nth-child(4){object-position:center 28%}
@@ -186,3 +182,6 @@ dialog[data-place="thesis"] form button{
   .tree{width:min(79vw,33svh)}
   .fragment{margin:8px 0 4px}
 }
+
+.film div:active{filter:none}
+.faces img:nth-child(5){object-position:52% 50%}

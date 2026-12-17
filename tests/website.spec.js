@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 test('artwork loads, the page fits and both career links lead to Carlo', async ({ page }) => {
   const images = page.locator('img')
-  await expect(images).toHaveCount(13)
+  await expect(images).toHaveCount(15)
   await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())))
   for (const strip of ['.faces', '.places']) await expect(page.locator(strip)).toHaveCSS('background-image', /film\.webp/)
   for (const name of [/LinkedIn/, /Where’s your CV/]) {
@@ -32,12 +32,12 @@ test('artwork loads, the page fits and both career links lead to Carlo', async (
 test('the three fragments wrap in both directions', async ({ page }) => {
   const fragment = page.locator('.fragment')
   const go = name => page.getByRole('button', { name: name + ' fragment' }).click()
-  await expect(fragment).toContainText('kindness')
+  await expect(fragment).toContainText('working life')
   await go('Previous')
-  await expect(fragment).toContainText('work together')
+  await expect(fragment).toContainText('kindness')
   await expect(page.getByText('03 / 03')).toBeVisible()
   await go('Next')
-  await expect(fragment).toContainText('kindness')
+  await expect(fragment).toContainText('working life')
   await go('Next')
   await expect(fragment).toContainText('web')
   await expect(page.getByText('02 / 03')).toBeVisible()
@@ -45,7 +45,8 @@ test('the three fragments wrap in both directions', async ({ page }) => {
 
 test('all four places open their own story and restore focus on Escape', async ({ page }) => {
   for (const [place, text] of Object.entries({Brescia: 'Circolab', Bologna: 'citizen journalism', Fortaleza: 'Patativa do Assaré', London: '4finance'})) {
-    const pin = page.getByRole('button', {name: place})
+    const theme = {Brescia:'Community', Bologna:'Citizen journalism', Fortaleza:'Poetry', London:'Software'}[place]
+    const pin = page.getByRole('button', {name: theme, exact:true})
     await pin.focus()
     await pin.press('Enter')
     const dialog = page.getByRole('dialog')
@@ -73,14 +74,26 @@ test('Credits opens and closes without losing the current fragment', async ({ pa
   await expect(page.getByText('02 / 03')).toBeVisible()
 })
 
-for (const mode of ['themes', 'both']) {
+for (const mode of ['themes', 'both', 'cities']) {
   test('tree labels open the corresponding city in ' + mode, async ({page}) => {
     await page.goto('./?tree=' + mode)
     for (const [theme, city] of Object.entries({'Community':'Brescia','Citizen journalism':'Bologna','Poetry':'Fortaleza','Software':'London'})) {
-      const pin = page.getByRole('button', {name: mode === 'both' ? theme + ' ' + city : theme, exact:true})
+      const pin = page.getByRole('button', {name: mode === 'both' ? theme + ' ' + city : mode === 'cities' ? city : theme, exact:true})
       await pin.click()
       await expect(page.getByRole('dialog').locator('small')).toContainText(city)
       await page.keyboard.press('Escape')
     }
   })
 }
+
+test('both strips have seven prints and the same colour treatment', async ({page}) => {
+  for (const strip of ['.faces', '.places']) {
+    const prints = page.locator(strip + ' div')
+    await expect(prints.locator('img')).toHaveCount(7)
+    await expect(prints).toHaveCSS('filter', 'grayscale(1)')
+    if (await page.evaluate(() => matchMedia('(hover:hover)').matches)) {
+      await prints.hover()
+      await expect(prints).toHaveCSS('filter','none')
+    }
+  }
+})
