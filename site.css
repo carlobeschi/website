@@ -128,3 +128,16 @@ dialog:is([data-place="brescia"],[data-place="thesis"]) small{
   line-height:35px;
   border-top:4px solid var(--tint);
 }
+/* Leave the scanned text clear and keep the close control on the label. */
+dialog:is([data-place="brescia"],[data-place="thesis"]) form{
+  top:0;
+  margin-top:19.8%;
+  right:5px;
+}
+dialog:is([data-place="brescia"],[data-place="thesis"]) form button{
+  color:white;
+  background:transparent;
+  height:35px;
+  min-height:35px;
+  display:block;
+}
