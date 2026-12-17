@@ -7,5 +7,5 @@ mkdirSync(root + '/art', { recursive: true })
 for (const file of [
   'index.html', 'site.css', 'site.js',
   'art/tree.webp', 'art/film.webp',
-  'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/smile.jpg', 'art/lab.jpg', 'art/finestra.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/wordcamp.jpg', 'art/london.jpg'
+  'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/smile.jpg', 'art/lab.jpg', 'art/summit.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/wordcamp.jpg', 'art/london.jpg'
 ]) copyFileSync(file, root + '/' + file)

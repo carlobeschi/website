@@ -93,7 +93,7 @@ dialog form button{min-width:40px;min-height:40px}
 
 /* Each place has a small image behind its heading, leaving the story on white. */
 dialog[data-place="brescia"]{--scene:url(art/lab.jpg);--tint:#954323}
-dialog[data-place="agile"]{--scene:url(art/workshop.jpg);--tint:#245967}
+dialog[data-place="agile"]{--scene:url(art/summit.jpg);--tint:#245967}
 dialog[data-place="ai"]{--scene:url(art/tree.webp);--tint:#623c29}
 dialog[data-place="cordel"]{--scene:url(art/beach.jpg);--tint:#047465}
 dialog[data-place="london"]{--scene:url(art/london.jpg);--tint:#203e5a}
@@ -200,3 +200,7 @@ dialog nav [aria-hidden]{font:20px Georgia,serif;color:var(--tint)}
 @media (orientation:landscape) and (min-height:531px) and (max-height:680px){
   .tree{width:min(45vw,52svh)}
 }
+
+/* Keep the panel in the shallow banner and the presenter in the film frame. */
+dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-position:center,50% 50%}
+.places img[src="art/summit.jpg"]{object-position:90% 55%}

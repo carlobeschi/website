@@ -4,9 +4,11 @@ const notes = {
   london: ['London  /  Product engineering', 'Loans, clothes and haircuts.', 'I moved to London to work in fintech at 4finance. Then came ASOS and Treatwell. Somewhere along the way I swapped writing code for helping teams build, ship and run software. I still like getting my hands dirty.'],
   agile: ['Italy  /  Communities and change', 'I came for the talks.', 'I went to Italian Agile Days as a participant and ended up chairing the conference. Along the way we turned a community into an association, the Italian Agile Movement. I was its first president.\n\nYears later, at ASOS, I loved the days when we’d get the delivery managers together and let them write the agenda.'],
   ai: ['Treatwell  /  Humans & AI', 'Who gets to build things?', 'At Treatwell I went looking for people already experimenting with AI. I invited a dozen of them to become AI Ambassadors and share what they were trying.\n\nThese days I’m curious about what happens when people who’ve never written a line of code can build their own tools.'],
-  credits: ['Carlo Beschi  /  v0.15', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
+  credits: ['Carlo Beschi  /  v0.15.1', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
 
 I talked it through with ChatGPT, sharing sketches and trying out ideas. We used Midjourney for the tree and the film stock, then filled the frames with photographs from my old websites and albums. Codex turned our conversations into HTML, CSS and a little JavaScript.
+
+Employee Engagement Summit, London, 2024. Photograph by Lily Doyle.
 
 The grey hair is entirely my own.`]
 }

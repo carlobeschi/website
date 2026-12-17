@@ -58,6 +58,10 @@ test('five stories restore focus on Escape', async ({ page }) => {
     const dialog = page.getByRole('dialog')
     await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
+    if (theme === 'Agile & transformation') {
+      await expect(dialog.locator('small')).toHaveCSS('background-image', /summit\.jpg/)
+      await expect(page.locator('.places img[src="art/summit.jpg"]')).toHaveCount(1)
+    }
     const thesis = dialog.getByRole('link', { name: /Read my thesis/ })
     if (theme === 'Media activism') {
       await expect(thesis).toHaveAttribute('href', 'https://grafton9.net/archive/indy_tesi.pdf')
@@ -74,7 +78,7 @@ test('Credits opens and closes without losing the current fragment', async ({ pa
   await page.getByRole('button', {name:'Next fragment'}).click()
   await page.getByRole('button', {name:'Credits'}).click()
   const dialog = page.getByRole('dialog')
-  for (const word of ['ChatGPT', 'Midjourney', 'Codex']) await expect(dialog).toContainText(word)
+  for (const word of ['ChatGPT', 'Midjourney', 'Codex', 'Lily Doyle']) await expect(dialog).toContainText(word)
   await dialog.getByRole('button', {name:'Close'}).click()
   await expect(dialog).not.toBeVisible()
   await expect(page.getByText('02 / 03')).toBeVisible()
