@@ -66,7 +66,6 @@ h1{font-size:clamp(26px,8.4vw,50px)}
 .film{position:relative;flex:none}
 .film div{position:absolute;inset:14% 0;height:auto;padding:0}
 .tree img{clip-path:ellipse(49% 47% at 50% 49%)}
-.film img:nth-child(7){object-position:49% 67%;transform:none}
 @media(max-height:530px) and (orientation:landscape){
  .tree{width:56svh}
  .fragment{min-height:0}
@@ -93,10 +92,10 @@ dialog form button{min-width:40px;min-height:40px}
 }
 
 /* Each place has a small image behind its heading, leaving the story on white. */
-dialog[data-place="brescia"]{--scene:url(art/circolab.png);--tint:#954323}
+dialog[data-place="brescia"]{--scene:url(art/lab.jpg);--tint:#954323}
 dialog[data-place="thesis"]{--scene:url(art/indymedia.png);--tint:#245967}
-dialog[data-place="cordel"]{--scene:url(art/barche.jpg);--tint:#047465}
-dialog[data-place="london"]{--scene:url(art/tree.webp);--tint:#203e5a}
+dialog[data-place="cordel"]{--scene:url(art/beach.jpg);--tint:#047465}
+dialog[data-place="london"]{--scene:url(art/london.jpg);--tint:#203e5a}
 dialog[data-place]:not([data-place="credits"]){
   padding:0;
   border-top:0;
@@ -121,7 +120,7 @@ dialog form button{background:white;border-radius:50%;line-height:1}
   dialog:not([data-place="credits"]) p{font-size:15px;line-height:1.45;margin-block:10px 20px}
 }
 
-dialog:is([data-place="brescia"],[data-place="thesis"]) small{
+dialog[data-place="thesis"] small{
   background:linear-gradient(to top,var(--tint) 0 35px,transparent 35px),var(--scene) center top / 100% auto no-repeat;
   padding:19.8% var(--inset) 0;
   min-height:0;
@@ -129,15 +128,53 @@ dialog:is([data-place="brescia"],[data-place="thesis"]) small{
   border-top:4px solid var(--tint);
 }
 /* Leave the scanned text clear and keep the close control on the label. */
-dialog:is([data-place="brescia"],[data-place="thesis"]) form{
+dialog[data-place="thesis"] form{
   top:0;
   margin-top:19.8%;
   right:5px;
 }
-dialog:is([data-place="brescia"],[data-place="thesis"]) form button{
+dialog[data-place="thesis"] form button{
   color:white;
   background:transparent;
   height:35px;
   min-height:35px;
   display:block;
+}
+
+/* Two contact prints. Keep the physical frame sizes close. */
+:root{--head:clamp(48px,8svh,76px)}
+.film{width:min(96%,92svh);aspect-ratio:6.45;margin:0}
+.film.faces{width:min(69%,66svh);aspect-ratio:4.62}
+.film div{grid-template-columns:repeat(7,1fr);filter:saturate(.72)}
+.faces div{grid-template-columns:repeat(5,1fr);filter:grayscale(1) sepia(.16)}
+.faces img:nth-child(2){object-position:50% 20%}
+@media (hover:hover){
+  .film div{transition:filter .35s}
+  .film div:hover{filter:none}
+}
+.tree{width:min(45vw,56svh)}
+.tree button small{display:block;font:12px/1.5 Menlo,monospace;color:#526472}
+@media(orientation:portrait) and (max-width:700px){
+  .tree{width:min(79vw,36svh)}
+  .tree button{font-size:15px;padding:3px 6px}
+  .tree button small{font-size:10px}
+  .film{width:100%}
+  .film.faces{width:76%}
+}
+@media(orientation:landscape) and (max-height:530px){
+  .film{width:68svh}
+  .film.faces{width:49svh}
+  .tree{width:51svh}
+  .tree button small{font-size:10px}
+  .tree button:nth-of-type(2){right:-12%}
+}
+/* The borders in the original stock don't line up with five and seven prints. */
+.film div{mix-blend-mode:normal;background:#30241b;gap:3px;inset:14% .5%}
+.faces img:nth-child(2){filter:brightness(1.65)}
+.faces img:nth-child(4){object-position:center 28%}
+@media(max-width:400px) and (max-height:740px) and (orientation:portrait){
+  main{gap:6px}
+  .bio{gap:8px}
+  .fragment{font-size:16px;margin-top:5px}
+  .tree{width:33svh}
 }

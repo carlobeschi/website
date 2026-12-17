@@ -12,15 +12,15 @@ test.beforeEach(async ({ page }) => {
     return route.abort()
   })
   await page.goto('./')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Carlo')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('An I with an eye on AI.')
   expect(errors).toEqual([])
 })
 
 test('artwork loads, the page fits and both career links lead to Carlo', async ({ page }) => {
   const images = page.locator('img')
-  await expect(images).toHaveCount(9)
+  await expect(images).toHaveCount(13)
   await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())))
-  await expect(page.locator('.film')).toHaveCSS('background-image', /film\.webp/)
+  for (const strip of ['.faces', '.places']) await expect(page.locator(strip)).toHaveCSS('background-image', /film\.webp/)
   for (const name of [/LinkedIn/, /Where’s your CV/]) {
     await expect(page.getByRole('link', { name })).toHaveAttribute('href', 'https://www.linkedin.com/in/carlobeschi/')
   }
@@ -72,3 +72,15 @@ test('Credits opens and closes without losing the current fragment', async ({ pa
   await expect(dialog).not.toBeVisible()
   await expect(page.getByText('02 / 03')).toBeVisible()
 })
+
+for (const mode of ['themes', 'both']) {
+  test('tree labels open the corresponding city in ' + mode, async ({page}) => {
+    await page.goto('./?tree=' + mode)
+    for (const [theme, city] of Object.entries({'Community':'Brescia','Citizen journalism':'Bologna','Poetry':'Fortaleza','Software':'London'})) {
+      const pin = page.getByRole('button', {name: mode === 'both' ? theme + ' ' + city : theme, exact:true})
+      await pin.click()
+      await expect(page.getByRole('dialog').locator('small')).toContainText(city)
+      await page.keyboard.press('Escape')
+    }
+  })
+}
