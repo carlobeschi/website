@@ -48,7 +48,7 @@ const stories = [
   ['Poetry & literature', 'Fortaleza', 'Patativa do Assaré'],
   ['Software engineering', 'London', '4finance'],
   ['Agile & transformation', 'Italy', 'Italian Agile Movement'],
-  ['Humans & AI', 'Treatwell', 'AI Ambassadors']
+  ['Humans & AI', 'Independent research', 'The Second Room']
 ]
 test('five stories restore focus on Escape', async ({ page }) => {
   for (const [theme, place, text] of stories) {
@@ -58,6 +58,10 @@ test('five stories restore focus on Escape', async ({ page }) => {
     const dialog = page.getByRole('dialog')
     await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
+    if (theme === 'Software engineering') {
+      await expect(dialog).toContainText('Loans, clothes and haircuts.')
+      await expect(dialog).toContainText('agile transformation')
+    }
     if (theme === 'Agile & transformation') {
       await expect(dialog.locator('small')).toHaveCSS('background-image', /summit\.jpg/)
       await expect(page.locator('.places img[src="art/summit.jpg"]')).toHaveCount(1)
@@ -115,12 +119,12 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
   const dialog = page.getByRole('dialog')
   const thesis = dialog.getByRole('link', {name:/Read my thesis/})
   await dialog.getByRole('button', {name:'previous story, Humans & AI'}).click()
-  await expect(dialog).toContainText('AI Ambassadors')
+  await expect(dialog).toContainText('The Second Room')
   await expect(thesis).toBeHidden()
   const project = dialog.getByRole('link', {name:/PairBench/})
-  await expect(dialog).toContainText('So I gave a few of them a room')
+  await expect(dialog).toContainText('Their subject? Other AI agents.')
   await expect(project).toBeVisible()
-  await expect(project).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research')
+  await expect(project).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md')
   await dialog.getByRole('button', {name:'next story, Media activism'}).click()
   await expect(thesis).toBeVisible()
   await expect(project).toBeHidden()
