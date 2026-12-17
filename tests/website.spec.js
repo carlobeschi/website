@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 test('artwork loads, the page fits and both career links lead to Carlo', async ({ page }) => {
   const images = page.locator('img')
-  await expect(images).toHaveCount(15)
+  await expect(images).toHaveCount(14)
   await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())))
   for (const strip of ['.faces', '.places']) await expect(page.locator(strip)).toHaveCSS('background-image', /film\.webp/)
   for (const name of [/LinkedIn/, /Where’s your CV/]) {
@@ -92,14 +92,64 @@ for (const mode of ['themes', 'both', 'cities']) {
   })
 }
 
-test('both strips have seven prints and the same colour treatment', async ({page}) => {
+test('both strips have distinct prints and the same colour treatment', async ({page}) => {
   for (const strip of ['.faces', '.places']) {
     const prints = page.locator(strip + ' div')
-    await expect(prints.locator('img')).toHaveCount(7)
+    const sources = await prints.locator('img').evaluateAll(images => images.map(img => img.src))
+    expect(new Set(sources).size).toBe(strip === '.faces' ? 6 : 7)
     await expect(prints).toHaveCSS('filter', 'grayscale(1)')
     if (await page.evaluate(() => matchMedia('(hover:hover)').matches)) {
       await prints.hover()
       await expect(prints).toHaveCSS('filter','none')
     }
+  }
+})
+
+test('story controls wrap, arrow keys change stories and Credits stays separate', async ({page}) => {
+  const pin = page.locator('[data-note="brescia"]')
+  await pin.press('Enter')
+  const dialog = page.getByRole('dialog')
+  const thesis = dialog.getByRole('link')
+  await dialog.getByRole('button', {name:'previous story, Humans & AI'}).click()
+  await expect(dialog).toContainText('AI Ambassadors')
+  await expect(thesis).toBeHidden()
+  await dialog.getByRole('button', {name:'next story, Media activism'}).click()
+  await expect(thesis).toBeVisible()
+  for (const [, , text] of stories.slice(1)) {
+    await page.keyboard.press('ArrowRight')
+    await expect(dialog).toContainText(text)
+  }
+  await page.keyboard.press('ArrowLeft')
+  await expect(dialog).toContainText('Italian Agile Movement')
+  await page.keyboard.press('Escape')
+  await expect(pin).toBeFocused()
+  await page.getByText('Credits').click()
+  await expect(dialog.locator('nav')).toBeHidden()
+  await page.keyboard.press('ArrowRight')
+  await expect(dialog).toContainText('How this grew.')
+})
+
+test('labels clear other labels, both strips and the copy', async ({page}, info) => {
+  const sizes = [page.viewportSize()]
+  if (info.project.name === 'desktop') {
+    sizes.push({width:1280,height:720}, {width:1024,height:768}, {width:1152,height:648})
+  }
+  for (const size of sizes) {
+    await page.setViewportSize(size)
+    const collisions = await page.evaluate(() => {
+      const boxes = [...document.querySelectorAll('.tree button, article, .film')]
+      const problems = []
+      for (const [index, node] of boxes.entries()) {
+        const a = node.getBoundingClientRect()
+        for (const other of boxes.slice(index + 1)) {
+          const b = other.getBoundingClientRect()
+          if (a.right > b.left && b.right > a.left && a.bottom > b.top && b.bottom > a.top)
+            problems.push([node.dataset.note || node.className, other.dataset.note || other.tagName])
+        }
+      }
+      return problems
+    })
+    expect(collisions, JSON.stringify(size)).toEqual([])
+    await expect(page.locator('footer button')).toBeInViewport({ratio:0.95})
   }
 })

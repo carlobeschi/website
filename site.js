@@ -4,7 +4,7 @@ const notes = {
   london: ['London  /  Product engineering', 'Loans, clothes and haircuts.', 'I moved to London to work in fintech at 4finance. Then came ASOS and Treatwell. Somewhere along the way I swapped writing code for helping teams build, ship and run software. I still like getting my hands dirty.'],
   agile: ['Italy  /  Communities and change', 'I came for the talks.', 'I went to Italian Agile Days as a participant and ended up chairing the conference. Along the way we turned a community into an association, the Italian Agile Movement. I was its first president.\n\nYears later, at ASOS, I loved the days when we’d get the delivery managers together and let them write the agenda.'],
   ai: ['Treatwell  /  Humans & AI', 'Who gets to build things?', 'At Treatwell I went looking for people already experimenting with AI. I invited a dozen of them to become AI Ambassadors and share what they were trying.\n\nThese days I’m curious about what happens when people who’ve never written a line of code can build their own tools.'],
-  credits: ['Carlo Beschi  /  v0.14', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
+  credits: ['Carlo Beschi  /  v0.15', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
 
 I talked it through with ChatGPT, sharing sketches and trying out ideas. We used Midjourney for the tree and the film stock, then filled the frames with photographs from my old websites and albums. Codex turned our conversations into HTML, CSS and a little JavaScript.
 
@@ -12,19 +12,45 @@ The grey hair is entirely my own.`]
 }
 
 const modal = document.querySelector('dialog')
-for (const button of document.querySelectorAll('[data-note]')) {
-  button.addEventListener('click', () => {
-    const [tag, title, text] = notes[button.dataset.note]
-    modal.querySelector('small').textContent = tag
-    modal.querySelector('h2').textContent = title
-    modal.querySelector('p').textContent = text
-    modal.dataset.place = button.dataset.note
-    modal.querySelector('a').hidden = button.dataset.note !== 'brescia'
-    modal.showModal()
-    modal.scrollTop = 0
-  })
+const navigation = modal.querySelector('nav')
+const themes = Array.from(document.querySelectorAll('.tree button'), pin => ({
+  key: pin.dataset.note, label: pin.textContent
+}))
+
+function showNote(key) {
+  const [tag, title, text] = notes[key]
+  modal.querySelector('small').textContent = tag
+  modal.querySelector('h2').textContent = title
+  modal.querySelector('p').textContent = text
+  modal.dataset.place = key
+  modal.querySelector('a').hidden = key !== 'brescia'
+  const index = themes.findIndex(theme => theme.key === key)
+  navigation.hidden = index < 0
+  if (!navigation.hidden) {
+    for (const [direction, offset] of [['previous', -1], ['next', 1]]) {
+      const target = themes[(index + offset + themes.length) % themes.length]
+      const button = navigation.querySelector('#' + direction + '-story')
+      button.querySelector('span:not([aria-hidden])').textContent = target.label
+      button.setAttribute('aria-label', direction + ' story, ' + target.label)
+      button.onclick = () => showNote(target.key)
+    }
+  }
+  if (!modal.open) modal.showModal()
+  else modal.querySelector('form button').focus({preventScroll:true})
+  modal.scrollTop = 0
 }
+
+for (const button of document.querySelectorAll('[data-note]')) {
+  button.addEventListener('click', () => showNote(button.dataset.note))
+}
+modal.addEventListener('keydown', event => {
+  if (navigation.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+  event.preventDefault()
+  navigation.querySelector(event.key === 'ArrowLeft' ? '#previous-story' : '#next-story').click()
+})
 modal.addEventListener('click', event => {
+  if (event.target !== modal) return
   const r = modal.getBoundingClientRect()
   if (event.clientX < r.left || event.clientX > r.right ||
       event.clientY < r.top || event.clientY > r.bottom) modal.close()

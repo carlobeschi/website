@@ -17,7 +17,7 @@ dialog h2{font-size:clamp(33px,4vw,48px);margin:25px 0}
 dialog p{line-height:1.6;font-size:18px}
 :root{--head:clamp(56px,12svh,110px)}
 header{height:var(--head);padding-block:0}
-main{min-height:calc(100svh - var(--head) - 40px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+main{min-height:calc(100svh - var(--head) - var(--foot-gap) - 40px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
 h1{font:normal min(3.98vw,7.2svh,57px) Georgia,serif;letter-spacing:-.055em;margin:0}
 .bio{display:flex;align-items:center;justify-content:space-evenly;width:100%;flex:1}
 .tree{position:relative;width:min(45vw,64svh);aspect-ratio:1}
@@ -52,7 +52,7 @@ article{width:43vw}
 @media(max-width:700px) and (orientation:portrait){
 :root{--head:68px}
 header{padding:0 5%}.name{font-size:19px}
-main{height:auto;min-height:calc(100svh - var(--head) - 40px);gap:12px}
+main{height:auto;min-height:calc(100svh - var(--head) - var(--foot-gap) - 40px);gap:12px}
 .bio{flex-direction:column;gap:16px}
 .tree{width:min(79vw,40svh)}
 article{width:86vw;text-align:center}
@@ -62,7 +62,7 @@ h1{font-size:clamp(26px,8.4vw,50px)}
 .cv{margin-top:6px}
 .film{margin-bottom:2svh}
 }
-/* Keep the photograph's perforations clear of the eight contact prints. */
+/* Keep the perforations clear of the prints. */
 .film{position:relative;flex:none}
 .film div{position:absolute;inset:14% 0;height:auto;padding:0}
 .tree img{clip-path:ellipse(49% 47% at 50% 49%)}
@@ -72,7 +72,7 @@ h1{font-size:clamp(26px,8.4vw,50px)}
 }
 .cv{display:inline-block}
 .linkedin{font:15px Menlo,monospace;padding:10px 0}
-footer{max-width:1480px;margin:auto;text-align:right;padding:0 6%}
+footer{max-width:1480px;margin:auto;text-align:right;padding:0 6% var(--foot-gap)}
 footer button{font:13px Menlo,monospace;color:#365669;text-decoration:underline;text-underline-offset:4px;min-height:40px}
 .film{margin-bottom:0}
 dialog p{white-space:pre-line;margin-bottom:0}
@@ -82,7 +82,7 @@ dialog form button{min-width:40px;min-height:40px}
   .film{width:74svh}
   .tree{width:52svh}
   footer button{min-height:32px}
-  main{min-height:calc(100svh - var(--head) - 32px)}
+  main{min-height:calc(100svh - var(--head) - var(--foot-gap) - 32px)}
 }
 @media(max-width:700px) and (orientation:portrait){
   .bio{justify-content:center}
@@ -175,4 +175,28 @@ dialog form button{background:white;border-radius:50%;line-height:1}
 @media(max-height:530px) and (orientation:landscape), (max-height:740px) and (orientation:portrait){
  .tree button{font-size:13px;padding:3px 4px}
  .tree button:nth-of-type(2){right:-8%}
+}
+
+:root{--foot-gap:max(8px,env(safe-area-inset-bottom))}
+.faces div{grid-template-columns:repeat(6,1fr)}
+@media (hover:hover){
+  .tree button:hover{color:#a83c17;box-shadow:0 3px #e85923}
+  @media (prefers-reduced-motion:no-preference){
+    .tree button{transition:translate .16s,color .16s}
+    .tree button:hover{translate:0 -3px}
+  }
+}
+dialog nav:not([hidden]){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  margin:0 var(--inset);padding:8px 0 12px;border-top:1px solid #cad5d7;
+}
+dialog nav button{
+  display:flex;align-items:center;gap:7px;min-height:44px;
+  text-align:left;font:italic clamp(14px,2vw,17px)/1.25 Georgia,serif;
+  overflow-wrap:anywhere
+}
+#next-story{justify-content:flex-end;text-align:right}
+dialog nav [aria-hidden]{font:20px Georgia,serif;color:var(--tint)}
+@media (orientation:landscape) and (min-height:531px) and (max-height:680px){
+  .tree{width:min(45vw,52svh)}
 }
