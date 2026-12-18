@@ -47,7 +47,7 @@ const stories = [
   ['Media activism', 'Brescia & Bologna', 'citizen journalism'],
   ['Literature & culture', 'Fortaleza', 'Patativa do Assaré'],
   ['Software engineering', 'Brescia, Milan & London', '4finance'],
-  ['Agile & transformation', 'Italy & UK', 'Italian Agile Movement'],
+  ['Communities & change', 'Italy & UK', 'Italian Agile Movement'],
   ['Humans & AI', 'Independent research', 'The Motion']
 ]
 test('five stories restore focus on Escape', async ({ page }) => {
@@ -60,9 +60,9 @@ test('five stories restore focus on Escape', async ({ page }) => {
     await expect(dialog).toContainText(text)
     if (theme === 'Software engineering') {
       await expect(dialog).toContainText('Loans, clothes and haircuts.')
-      await expect(dialog).toContainText('Agile transformation')
+      await expect(dialog).toContainText('agile transformation')
     }
-    if (theme === 'Agile & transformation') {
+    if (theme === 'Communities & change') {
       await expect(dialog).toContainText('I co-founded WebDeBS')
       await expect(dialog.locator('small')).toHaveCSS('background-image', /summit\.jpg/)
       await expect(page.locator('.places img[src="art/summit.jpg"]')).toHaveCount(1)
@@ -76,6 +76,7 @@ test('five stories restore focus on Escape', async ({ page }) => {
     await page.keyboard.press('Escape')
     await expect(dialog).not.toBeVisible()
     await expect(pin).toBeFocused()
+    await expect(page).toHaveURL(/\/$/)
   }
 })
 
@@ -201,4 +202,28 @@ test('the poetry PDFs open from the right story only', async ({page, request}) =
   await page.keyboard.press('ArrowRight')
   await expect(dialog).toContainText('I’m a community guy')
   await expect(dialog.getByRole('link', {name:/DORA/})).toHaveAttribute('href', 'https://agilecambridge.net/sites/default/files/resources/Agile%20Cambridge%202023%20%20-%20Improving%20Engineering%20Performance%2C%20the%20DORA%20way%20%20%281%29.pdf')
+})
+
+test('the introduction and five dated stories are accessible by direct link', async ({page}) => {
+  await expect(page.getByText('These days, I help people at Treatwell build better software and figure out what to do with AI.')).toBeVisible()
+  await expect(page.getByRole('img',{name:'Pick a ring'})).toBeInViewport()
+  const slugs = ['media-activism','literature','software-engineering','agile','humans-and-ai']
+  const dialog = page.getByRole('dialog')
+  for (const [i,slug] of slugs.entries()) {
+    await page.goto('./#' + slug)
+    await expect(dialog).toContainText(stories[i][2])
+    await expect(dialog.locator('small')).toContainText(/20\d0s/)
+  }
+  await page.reload()
+  await expect(dialog).toContainText('The Motion')
+  await page.keyboard.press('ArrowRight')
+  await expect(page).toHaveURL(/#media-activism$/)
+  await dialog.getByRole('button',{name:'Close',exact:true}).click()
+  await expect(page).toHaveURL(/\/$/)
+  await page.getByRole('button',{name:'Humans & AI',exact:true}).click()
+  await expect(page).toHaveURL(/#humans-and-ai$/)
+  await page.goBack()
+  await expect(dialog).not.toBeVisible()
+  await page.goForward()
+  await expect(dialog).toContainText('The Motion')
 })
