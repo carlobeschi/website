@@ -16,6 +16,12 @@ npm test
 
 To preview the same files that go to Pages, run `npm run build`, then `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Open [the local page](http://127.0.0.1:8000/website/).
 
+## Pull request previews
+
+On each successful PR run, open the **preview-pr** artifact in the Actions summary (GitHub sign-in required, retained for 14 days). Extract it and open `dist/website/index.html`. The `preview/` folder contains desktop, mobile and landscape screenshots.
+
+For branches in this public repository, look for **Open website preview** in the PR conversation. The bot updates one comment with the tested commit and a direct link via raw.githack.com. Check the commit if a newer run is pending or failed. The archive works independently of that third-party service. Forks get the archive only.
+
 ## Publishing
 
 Add any new public assets to the allowlist in `tests/build.mjs`. Keep unpublished work out of this public repository.
