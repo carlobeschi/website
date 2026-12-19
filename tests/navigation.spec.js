@@ -19,21 +19,32 @@ test('visit the islands, enlarge a photograph and find the attic', { tag: '@quic
   await expect(page.locator('#print')).toBeHidden()
   await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Humans & AI'])
   await page.locator('.tree button[data-note="ai"]').click()
-  await expect(page.locator('dialog a:visible')).toHaveCount(2)
+  await expect(page.locator('dialog a:visible')).toHaveAttribute('href', 'humans-and-ai.html')
   await page.locator('dialog[open] form button').click()
   await expect(page.locator('dialog[open]')).toHaveCount(0)
   await page.locator('header a[href="now.html"]').click()
   await expect(page.locator('#tide')).toBeVisible()
+  const labels = ['Performance', 'Move', 'AI & code', 'Humans & AI']
+  await expect(page.locator('.sign')).toHaveText(labels)
+  expect(await page.locator('.sign').evaluateAll(signs => signs.every(s => getComputedStyle(s).opacity === '1' && !s.getAnimations().some(a => a.animationName === 'expose')))).toBe(true)
+  let index = 0
   for (const slug of ['performance','move','software-and-ai','humans-and-ai']) {
     await page.locator('.sign[href="'+slug+'.html"]').click()
     await expect(page.locator('.reader h1')).toBeVisible()
     await expect(page.locator('.reader .tile[aria-current]')).toHaveAttribute('href',slug+'.html')
+    await expect(page.locator('.reader .by')).toContainText(labels[index])
+    await expect(page.locator('.end a').last()).toContainText(labels[(index + 1) % labels.length])
+    index++
     await page.getByText('Back to the islands',{exact:false}).click()
     await expect(page.locator('.sign')).toHaveCount(4)
   }
   await page.locator('header a[href^="more.html"]').click()
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
-  await page.locator('.inline-photo').first().click()
+  await expect(page.locator('#selection .row')).toHaveCount(12)
+  await expect(page.locator('#remaining')).toBeHidden()
+  await page.locator('#archive summary').click()
+  await expect(page.locator('#remaining')).toContainText('WordCamp Milano')
+  await page.locator('#remaining .inline-photo').first().click()
   await expect(page.locator('dialog img')).toBeVisible()
   await page.keyboard.press('Escape')
   await page.locator('a[href="attic.html"]').click()
@@ -65,8 +76,15 @@ test('simplify the scene and bring the islands back', { tag: '@quick' }, async (
 test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }, async ({page}) => {
   await page.goto('./v2/?from=old#humans-and-ai')
   await expect(page).toHaveURL(/\/website\/\?from=old#humans-and-ai$/)
-  await expect(page.locator('dialog[open]')).toContainText('PairBench')
+  await expect(page.locator('dialog[open]')).toContainText('Who’s studying whom?')
   await page.goto('./v2/software-and-ai.html')
   await expect(page).toHaveURL(/\/website\/software-and-ai\.html$/)
   await expect(page.locator('.essay-art')).toBeVisible()
+})
+
+test('the tree links to the full research story and its sources', async ({ page }) => {
+  await page.goto('./#humans-and-ai')
+  await page.getByRole('link', {name:/What I do in the evenings/}).click()
+  await expect(page.getByRole('link',{name:'The Motion'})).toHaveAttribute('href','https://carlobeschi.github.io/model-behaviour/motion/')
+  await expect(page.getByRole('link',{name:'PairBench'})).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md')
 })

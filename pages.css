@@ -78,7 +78,6 @@ body.plain header .pages b{color:black}
   @keyframes landfall {from{opacity:.82}to{opacity:1}}
   .west img{animation:landfall 1.35s cubic-bezier(.22,.65,.35,1) backwards}
   .east img{animation:landfall 1.4s .08s cubic-bezier(.22,.65,.35,1) backwards}
-  .sky .poles,.sky .sign{animation:expose .42s .36s backwards}
   .sky #boat{animation:expose .4s .16s backwards}
 
   @keyframes warm-up {
