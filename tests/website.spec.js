@@ -16,14 +16,14 @@ test.beforeEach(async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('artwork loads, the page fits and the career link leads to Carlo', { tag: '@quick' }, async ({ page }) => {
+test('artwork loads, the page fits and the career link leads to the CV', { tag: '@quick' }, async ({ page }) => {
   const images = page.locator('main img')
   await expect(images).toHaveCount(14)
   await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())))
   for (const strip of ['.faces', '.places']) {
     expect(await page.locator(strip).evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toContain('film.webp')
   }
-  await expect(page.locator('a.cv')).toHaveAttribute('href', 'https://www.linkedin.com/in/carlobeschi/')
+  await expect(page.locator('a.cv')).toHaveAttribute('href', 'cv.html')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   expect(overflow).toBeLessThanOrEqual(1)
   await expect(page.getByRole('button', {name: 'Credits'})).toBeInViewport({ratio: 0.95})
@@ -201,4 +201,17 @@ test('the introduction and four dated stories are accessible by direct link', as
   await expect(dialog).not.toBeVisible()
   await page.goForward()
   await expect(dialog).toContainText('The Motion')
+})
+
+test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, async ({page, request}) => {
+  await page.locator('a.cv').click()
+  await expect(page).toHaveURL(/\/website\/cv\.html$/)
+  await expect(page.locator('h1')).toHaveText('Carlo Beschi')
+  await expect(page.locator('address a[href^="mailto:"]')).toBeVisible()
+  await expect(page.locator('address a[href^="https://www.linkedin.com/"]')).toHaveAttribute('href', 'https://www.linkedin.com/in/carlobeschi/')
+  const pdf = page.locator('address a[download]')
+  await expect(pdf).toBeVisible()
+  const response = await request.get(await pdf.evaluate(a => a.href))
+  expect(response.ok()).toBeTruthy()
+  expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-')
 })

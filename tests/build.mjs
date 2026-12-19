@@ -8,6 +8,7 @@ const files = [
   'art/caboclo-roceiro.pdf', 'art/patativa-pt.pdf',
   'art/tree.webp', 'art/film.webp',
   'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/smile.jpg', 'art/lab.jpg', 'art/summit.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/wordcamp.jpg', 'art/london.jpg',
+  'cv.html', 'Carlo-Beschi-CV.pdf',
   'index.html', 'now.html', 'more.html', 'pages.css', 'me.html',
   'site.css', 'site.js', 'islands.css', 'notes.js', 'life.js', 'tide.js', 'develop.js',
   'art/ai0.webp', 'art/ai1.webp', 'art/sea0.webp', 'art/sea3.webp',
