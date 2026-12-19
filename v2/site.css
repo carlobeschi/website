@@ -200,7 +200,7 @@ dialog nav [aria-hidden]{font:20px Georgia,serif;color:var(--tint)}
 
 /* Keep the panel in the shallow banner and the presenter in the film frame. */
 dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-position:center,50% 50%}
-.places img[src="art/summit.jpg"]{object-position:90% 55%}
+.film img[src="art/summit.jpg"]{object-position:90% 55%}
 
 /* The optional combined view needs room for a second line on short screens. */
 @media(max-height:530px) and (orientation:landscape){
@@ -318,3 +318,19 @@ main{position:relative;isolation:isolate}
 
 
 article h1 span{color:#e85923}
+
+/* Monochrome contact sheets, colour prints. */
+.film div{filter:grayscale(1)}
+.film button{min-width:0;min-height:0;cursor:zoom-in}
+.film button:focus-visible{outline:3px solid white;outline-offset:-4px}
+#print{width:fit-content;max-width:94vw;max-height:94svh;border:0;padding:12px;box-shadow:0 15px 50px #081b2b47}
+#print figure{margin:0}
+#print img{display:block;margin:auto;max-width:min(80vw,640px);max-height:65svh;width:auto;height:auto}
+#print img[src="art/mug.jpg"]{filter:brightness(1.65)}
+#print img[src="art/smile.jpg"]{width:245px}
+#print img[src="art/workshop.jpg"]{width:min(220px,35svh)}
+#print figcaption{width:0;min-width:100%;text-align:center;font:italic 19px/1.25 Georgia,serif;padding:15px 5px 6px}
+#print-detail{display:block;font:13px/1.4 Menlo,monospace;color:#246772;text-align:center;max-width:78vw;margin:0 auto 5px}
+#print-detail:empty{display:none}
+#print form{right:6px;top:6px}
+#print button{width:40px;height:40px;background:white;border-radius:50%;box-shadow:0 2px 6px #132f4033;line-height:1}

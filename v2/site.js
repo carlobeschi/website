@@ -7,12 +7,12 @@ const notes = {
 
 I talked it through with ChatGPT, sharing sketches and trying out ideas. We used Midjourney for the tree and the film stock, then filled the frames with photographs from my old websites and albums. Codex turned our conversations into HTML, CSS and a little JavaScript.
 
-On stage in the lower film strip: Employee Engagement Summit, London, 2024. Photograph by Lily Doyle.
+On stage: Employee Engagement Summit, London, 2024. Photograph by Lily Doyle.
 
 The grey hair is entirely my own.`]
 }
 
-const modal = document.querySelector('dialog')
+const modal = document.querySelector('dialog[aria-labelledby="title"]')
 const navigation = modal.querySelector('nav')
 const themes = Array.from(document.querySelectorAll('.tree button'), pin => ({
   key: pin.dataset.note, label: pin.textContent
@@ -160,3 +160,54 @@ function drawFilmLines(){
 const filmLayout = new ResizeObserver(drawFilmLines)
 for(const node of document.querySelectorAll('main,.faces,.places,.bio,.tree,.bio article'))filmLayout.observe(node)
 drawFilmLines()
+
+// Keep the portraits in sequence. Draw the other frames without replacement.
+const memories = [
+  ['grembiuli', 'A shopfront in Brescia', 'Brescia. Aprons for women and children.'],
+  ['pendolo', 'Handwritten notes on squared paper', 'A commuter’s notebook.'],
+  ['beach', 'A blue boat pulled up on the sand', 'A boat on the beach.'],
+  ['workshop', 'A wall of colourful sticky notes', 'A workshop. Before we ran out of wall.'],
+  ['wordcamp', 'Audience facing the screen at WordCamp', 'WordCamp Milano · 2011'],
+  ['summit', 'Carlo on stage at the Employee Engagement Summit', 'Employee Engagement Summit · London, 2024', 'Photo by Lily Doyle'],
+  ['london', 'A statue balancing on a bell', 'London. A balancing act.'],
+  ['lab', 'The Circolab hacklab', 'Circolab · Brescia', 'Linux and free internet on Sundays.'],
+  ['cadorna', 'A giant needle and thread in the square', 'Milano Cadorna · 2012', 'There’s that thread again.'],
+  ['books-pig', 'A toy pig on a pile of books', 'At the office · 2012', 'The pig was in charge of Kanban.']
+]
+const portraits = [
+  ['camera', 'Carlo photographing his reflection', 'Me, before the front camera.'],
+  ['mug', 'Carlo at a computer behind a blue mug', 'The mug, the computer and me.'],
+  ['flowers', 'Carlo in front of a yellow landscape', 'Me, in a field of yellow.'],
+  ['firefox', 'Carlo wearing a Firefox T-shirt', 'Me and my browser of choice.'],
+  ['balloons', 'Carlo beside balloons bearing his face', 'Five of me. One was probably enough.'],
+  ['smile', 'Carlo smiling', 'The grey hair is entirely my own.']
+]
+const photoPrint = document.querySelector('#print')
+const enlargement = photoPrint.querySelector('img')
+function showPrint(frame) {
+  const [name, description, caption, detail] = frame
+  enlargement.src = 'art/' + name + '.jpg'
+  enlargement.alt = description
+  photoPrint.querySelector('figcaption').textContent = caption
+  photoPrint.querySelector('#print-detail').textContent = detail || ''
+  photoPrint.showModal()
+}
+photoPrint.addEventListener('click', event => {
+  if (event.target === photoPrint) photoPrint.close()
+})
+for (const strip of document.querySelectorAll('.film div')) {
+  const buttons = Array.from(strip.children, (_, index) => {
+    const portrait = index % 2 === (strip.closest('.faces') ? 0 : 1)
+    const frame = portrait ? portraits.shift() : memories.splice(Math.floor(Math.random()*memories.length), 1)[0]
+    const button = document.createElement('button')
+    button.setAttribute('aria-haspopup', 'dialog')
+    button.setAttribute('aria-label', 'Enlarge photo: ' + frame[1])
+    const thumb = new Image()
+    thumb.alt = ''
+    thumb.src = 'art/' + frame[0] + '.jpg'
+    button.append(thumb)
+    button.onclick = () => showPrint(frame)
+    return button
+  })
+  strip.replaceChildren(...buttons)
+}
