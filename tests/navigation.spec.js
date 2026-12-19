@@ -1,10 +1,10 @@
 const { test, expect } = require('@playwright/test')
 
-test('v2: visit the islands, enlarge a photograph and find the attic', { tag: '@quick' }, async ({ page }) => {
+test('visit the islands, enlarge a photograph and find the attic', { tag: '@quick' }, async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
-  await page.goto('./v2/')
+  await page.goto('./')
   const frames = page.locator('.film button')
   await expect(frames).toHaveCount(13)
   const sources = await frames.locator('img').evaluateAll(images => images.map(image => image.src))
@@ -36,13 +36,13 @@ test('v2: visit the islands, enlarge a photograph and find the attic', { tag: '@
   await page.locator('a[href="attic.html"]').click()
   await expect(page.locator('#communities')).toContainText('ALE Network')
   await expect(page.locator('#poetry a')).toHaveCount(2)
-  await page.goto('./v2/index.html#literature')
+  await page.goto('./index.html#literature')
   await expect(page).toHaveURL(/attic\.html#poetry$/)
   expect(errors).toEqual([])
 })
 
-test('v2: simplify the scene and bring the islands back', { tag: '@quick' }, async ({ page }) => {
-  await page.goto('./v2/now.html')
+test('simplify the scene and bring the islands back', { tag: '@quick' }, async ({ page }) => {
+  await page.goto('./now.html')
   for (const selector of ['.west.island', '.east.island', '#boat']) {
     await page.locator(selector).focus()
     await page.keyboard.press('Enter')
@@ -57,4 +57,13 @@ test('v2: simplify the scene and bring the islands back', { tag: '@quick' }, asy
   await expect(page.locator('#bare')).toBeHidden()
   await expect(page.locator('#boat')).toBeVisible()
   await expect(page.locator('#less')).toBeHidden()
+})
+
+test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }, async ({page}) => {
+  await page.goto('./v2/?from=old#humans-and-ai')
+  await expect(page).toHaveURL(/\/website\/\?from=old#humans-and-ai$/)
+  await expect(page.locator('dialog[open]')).toContainText('PairBench')
+  await page.goto('./v2/software-and-ai.html')
+  await expect(page).toHaveURL(/\/website\/software-and-ai\.html$/)
+  await expect(page.locator('.essay-art')).toBeVisible()
 })

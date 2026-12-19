@@ -12,45 +12,42 @@ test.beforeEach(async ({ page }) => {
     return route.abort()
   })
   await page.goto('./')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('An I with an eye on AI.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Carlo, an I with an eye on AI')
   expect(errors).toEqual([])
 })
 
-test('artwork loads, the page fits and both career links lead to Carlo', { tag: '@quick' }, async ({ page }) => {
-  const images = page.locator('img')
+test('artwork loads, the page fits and the career link leads to Carlo', { tag: '@quick' }, async ({ page }) => {
+  const images = page.locator('main img')
   await expect(images).toHaveCount(14)
   await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())))
-  for (const strip of ['.faces', '.places']) await expect(page.locator(strip)).toHaveCSS('background-image', /film\.webp/)
-  for (const name of [/LinkedIn/, /Where’s your CV/]) {
-    await expect(page.getByRole('link', { name })).toHaveAttribute('href', 'https://www.linkedin.com/in/carlobeschi/')
+  for (const strip of ['.faces', '.places']) {
+    expect(await page.locator(strip).evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toContain('film.webp')
   }
+  await expect(page.locator('a.cv')).toHaveAttribute('href', 'https://www.linkedin.com/in/carlobeschi/')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   expect(overflow).toBeLessThanOrEqual(1)
   await expect(page.getByRole('button', {name: 'Credits'})).toBeInViewport({ratio: 0.95})
 })
 
-test('the three fragments wrap in both directions', async ({ page }) => {
-  const fragment = page.locator('.fragment')
+test('the three fragments wrap in a cycle', async ({ page }) => {
+  const fragment = page.locator('p.fragment')
   const go = name => page.getByRole('button', { name: name + ' fragment' }).click()
-  await expect(fragment).toContainText('working life')
-  await go('Previous')
-  await expect(fragment).toContainText('kindness')
-  await expect(page.getByText('03 / 03')).toBeVisible()
-  await go('Next')
   await expect(fragment).toContainText('working life')
   await go('Next')
   await expect(fragment).toContainText('web')
-  await expect(page.getByText('02 / 03')).toBeVisible()
+  await go('Next')
+  await expect(fragment).toContainText('kindness')
+  await go('Next')
+  await expect(fragment).toContainText('working life')
 })
 
 const stories = [
-  ['Media activism', 'Brescia & Bologna', 'citizen journalism'],
-  ['Literature & culture', 'Fortaleza', 'Patativa do Assaré'],
-  ['Software engineering', 'Brescia, Milan & London', '4finance'],
-  ['Communities & change', 'Italy & UK', 'Italian Agile Movement'],
+  ['Hacking', 'Brescia & Bologna', 'citizen journalism'],
+  ['Agile Development', 'Brescia, Milan & London', '4finance'],
+  ['Engineering Leadership', 'Italy & UK', 'Italian Agile Movement'],
   ['Humans & AI', 'Independent research', 'The Motion']
 ]
-test('five stories restore focus on Escape', async ({ page }) => {
+test('four stories restore focus on Escape', async ({ page }) => {
   for (const [theme, place, text] of stories) {
     const pin = page.getByRole('button', {name: theme, exact:true})
     await pin.focus()
@@ -58,17 +55,15 @@ test('five stories restore focus on Escape', async ({ page }) => {
     const dialog = page.getByRole('dialog')
     await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
-    if (theme === 'Software engineering') {
+    if (theme === 'Agile Development') {
       await expect(dialog).toContainText('Loans, clothes and haircuts.')
       await expect(dialog).toContainText('agile transformation')
     }
-    if (theme === 'Communities & change') {
+    if (theme === 'Engineering Leadership') {
       await expect(dialog).toContainText('I co-founded WebDeBS')
-      await expect(dialog.locator('small')).toHaveCSS('background-image', /summit\.jpg/)
-      await expect(page.locator('.places img[src="art/summit.jpg"]')).toHaveCount(1)
     }
     const thesis = dialog.getByRole('link', { name: /Read my thesis/ })
-    if (theme === 'Media activism') {
+    if (theme === 'Hacking') {
       await expect(thesis).toHaveAttribute('href', 'https://grafton9.net/archive/indy_tesi.pdf')
     } else {
       await expect(thesis).toBeHidden()
@@ -87,7 +82,7 @@ test('Credits opens and closes without losing the current fragment', async ({ pa
   for (const word of ['ChatGPT', 'Midjourney', 'Codex', 'Lily Doyle']) await expect(dialog).toContainText(word)
   await dialog.getByRole('button', {name:'Close'}).click()
   await expect(dialog).not.toBeVisible()
-  await expect(page.getByText('02 / 03')).toBeVisible()
+  await expect(page.locator('p.fragment')).toContainText('web')
 })
 
 test('both strips have distinct prints and the same colour treatment', async ({page}) => {
@@ -96,10 +91,6 @@ test('both strips have distinct prints and the same colour treatment', async ({p
     const sources = await prints.locator('img').evaluateAll(images => images.map(img => img.src))
     expect(new Set(sources).size).toBe(strip === '.faces' ? 6 : 7)
     await expect(prints).toHaveCSS('filter', 'grayscale(1)')
-    if (await page.evaluate(() => matchMedia('(hover:hover)').matches)) {
-      await prints.hover()
-      await expect(prints).toHaveCSS('filter','none')
-    }
   }
 })
 
@@ -118,7 +109,7 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
   await expect(dialog).toContainText('Their subject? Other AI agents.')
   await expect(project).toBeVisible()
   await expect(project).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md')
-  await dialog.getByRole('button', {name:'next story, Media activism'}).click()
+  await dialog.getByRole('button', {name:'next story, Hacking'}).click()
   await expect(thesis).toBeVisible()
   await expect(project).toBeHidden()
   await expect(motion).toBeHidden()
@@ -148,7 +139,7 @@ test('labels clear other labels, both strips and the copy', async ({page}, info)
       const problems = []
       // The heartwood in tree.webp sits just below the middle of the 100-unit viewBox.
       let radius = 0
-      for (const key of ['brescia','cordel','london','agile','ai']) {
+      for (const key of ['brescia','london','agile','ai']) {
         const dot = document.querySelector('[data-ring="' + key + '"] circle')
         const distance = Math.hypot(dot.cx.baseVal.value - 50, dot.cy.baseVal.value - 53)
         if (distance <= radius || (key === 'ai' && distance < 38)) problems.push([key,'wrong ring'])
@@ -172,30 +163,26 @@ test('labels clear other labels, both strips and the copy', async ({page}, info)
   }
 })
 
-test('the poetry PDFs open from the right story only', async ({page, request}) => {
-  await page.getByRole('button', {name:'Literature & culture'}).click()
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toContainText('I used to write poetry')
-  for (const [name, file] of [['Poem', 'caboclo-roceiro'], ['Essay', 'patativa-pt']]) {
-    const link = dialog.getByRole('link', {name:new RegExp(name)})
+test('poetry PDFs in the attic and DORA on the tree', async ({page, request}) => {
+  await page.goto('./attic.html#poetry')
+  for (const file of ['caboclo-roceiro', 'patativa-pt']) {
+    const link = page.locator('#poetry a[href="art/' + file + '.pdf"]')
     await expect(link).toBeVisible()
     await expect(link).toHaveAttribute('href', 'art/' + file + '.pdf')
     const response = await request.get(await link.evaluate(a => a.href))
     expect(response.ok()).toBeTruthy()
     expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-')
   }
-  await page.keyboard.press('ArrowRight')
+  await page.goto('./#software-engineering')
+  const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('4finance')
   await expect(dialog.getByRole('link')).toHaveCount(0)
   await page.keyboard.press('ArrowRight')
-  await expect(dialog).toContainText('I’m a community guy')
   await expect(dialog.getByRole('link', {name:/DORA/})).toHaveAttribute('href', 'https://agilecambridge.net/sites/default/files/resources/Agile%20Cambridge%202023%20%20-%20Improving%20Engineering%20Performance%2C%20the%20DORA%20way%20%20%281%29.pdf')
 })
 
-test('the introduction and five dated stories are accessible by direct link', async ({page}) => {
-  await expect(page.getByText('These days, I help people at Treatwell build better software and figure out what to do with AI.')).toBeVisible()
-  await expect(page.getByRole('img',{name:'Pick a ring'})).toBeInViewport()
-  const slugs = ['media-activism','literature','software-engineering','agile','humans-and-ai']
+test('the introduction and four dated stories are accessible by direct link', async ({page}) => {
+  const slugs = ['media-activism','software-engineering','agile','humans-and-ai']
   const dialog = page.getByRole('dialog')
   for (const [i,slug] of slugs.entries()) {
     await page.goto('./#' + slug)

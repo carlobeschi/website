@@ -4,11 +4,13 @@
 
 The site is static. All links to local assets are relative. The first public version is tagged `v0.11`.
 
-## V2 workflow
+## Publishing workflow
 
-1. Start a feature branch from the latest origin/main. Work in v2 and run `npm run preview` at [the fixed local address](http://127.0.0.1:64412/). Run `npm run build` after edits to refresh the served files. Test and commit each coherent change locally. Keep private material outside the public repository.
-2. On approval to push, push only the feature branch and open a pull request for full checks. The branch is public. Pages remains unchanged.
-3. On separate approval to publish, merge the verified pull request into main. Check the Actions deployment and [live V2](https://carlobeschi.github.io/website/v2/).
+GitHub Pages is the official site. The site source lives at the repository root. The build creates redirects for old /v2/ bookmarks. All pages keep noindex until the indexing decision changes.
+
+1. Start a feature branch from the latest origin/main. Test and commit locally. Run `npm run preview` at [the fixed local address](http://127.0.0.1:64412/) and rebuild after edits. Keep private material outside the public repository.
+2. On approval to push, push the branch and open a pull request for full checks. The branch is public. Pages remains unchanged.
+3. An explicit request to publish on GitHub Pages authorises the push and release. Merge the verified pull request into main, check the deployment and [live site](https://carlobeschi.github.io/website/), then remove the merged branch.
 
 ## Preview and test
 
@@ -34,13 +36,13 @@ Add any new public assets to the allowlist in `tests/build.mjs`. Keep unpublishe
 
 Pull requests run Playwright without deploying. On main, GitHub Actions deploys the tested files from `dist/website` only if the tests pass. Keep Pages set to GitHub Actions. On failure, download the screenshot and trace from that run within five days. Open the trace locally with `npx playwright show-trace path/to/trace.zip`.
 
-Pushes to main run `npm run test:quick` on desktop and touch-sized mobile Chromium. The quick checks cover the original homepage and a visitor journey through all three v2 pages. A newer push cancels superseded tests without interrupting an active Pages deployment.
+Pushes to main run `npm run test:quick` on desktop and touch-sized mobile Chromium. The quick checks cover the homepage, island articles, talks, attic and old bookmarks. A newer push cancels superseded tests without interrupting an active Pages deployment.
 
 Pull requests and manual runs use the full suite. Before a release, choose **Test and publish → Run workflow**. Leave the publish checkbox off for a test-only run. Only main can be deployed.
 
 The full suite covers desktop Chromium, mobile WebKit and landscape Chromium. It checks navigation, images, layout and dialogue behaviour. LinkedIn destinations are checked without sending requests to LinkedIn.
 
-## V2 photo to-do
+## Photo to-do
 
 - [ ] For launch, choose 12 photos for /me and review their captions. Mix work and everyday life, serious and playful moments, early days and recent years. Alternate portraits with places and objects. Favour vertical shots where they work well in the enlarged print.
 - [ ] After launch, explore a pool of 30–40 photos and a shuffle that preserves that mix across visits. The current preview already varies some frames. Expanding the pool and refining the rotation can wait.

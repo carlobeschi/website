@@ -1,24 +1,13 @@
-import { copyFileSync, mkdirSync, rmSync } from 'node:fs'
+import { copyFileSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 
 // Test at the same subpath as GitHub Pages. Ship only the files below.
 const root = 'dist/website'
 rmSync(root, { recursive: true, force: true })
 mkdirSync(root + '/art', { recursive: true })
-const base = [
-  'index.html', 'site.css', 'site.js',
+const files = [
   'art/caboclo-roceiro.pdf', 'art/patativa-pt.pdf',
   'art/tree.webp', 'art/film.webp',
-  'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/smile.jpg', 'art/lab.jpg', 'art/summit.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/wordcamp.jpg', 'art/london.jpg'
-]
-
-for (const file of base) copyFileSync(file, root + '/' + file)
-
-// The preview shares the production tree and film assets, with its own entry pages.
-mkdirSync(root + '/v2/art', { recursive: true })
-for (const file of base) {
-  if (file.startsWith('art/')) copyFileSync(file, root + '/v2/' + file)
-}
-for (const file of [
+  'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/smile.jpg', 'art/lab.jpg', 'art/summit.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/wordcamp.jpg', 'art/london.jpg',
   'index.html', 'now.html', 'more.html', 'pages.css', 'me.html',
   'site.css', 'site.js', 'islands.css', 'notes.js', 'life.js', 'tide.js', 'develop.js',
   'art/ai0.webp', 'art/ai1.webp', 'art/sea0.webp', 'art/sea3.webp',
@@ -42,4 +31,23 @@ for (const file of [
   'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp', 'art/essay-chairs.webp',
   'puzzle.css', 'performance.html', 'move.html', 'software-and-ai.html', 'humans-and-ai.html',
   'attic.html', 'art/cadorna.jpg', 'art/books-pig.jpg', 'art/grembiuli.jpg', 'art/pendolo.jpg',
-]) copyFileSync('v2/' + file, root + '/v2/' + file)
+]
+
+mkdirSync(root + '/v2', { recursive: true })
+for (const file of files) {
+  copyFileSync(file, root + '/' + file)
+  if (!file.endsWith('.html')) continue
+  const robots = '<meta name="robots" content="noindex">'
+  if (!readFileSync(file, 'utf8').includes(robots)) throw new Error('Missing noindex in ' + file)
+
+  // Preserve old bookmarks, including query parameters and story anchors.
+  const target = file === 'index.html' ? '../' : '../' + file
+  writeFileSync(root + '/v2/' + file, `<!doctype html>
+<html lang="en"><meta charset="utf-8">
+${robots}
+<title>Carlo Beschi</title>
+<script>location.replace('${target}' + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
+<a href="${target}">Continue to Carlo Beschi</a></html>
+`)
+}
