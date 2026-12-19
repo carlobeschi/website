@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     return route.abort()
   })
   await page.goto('./')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('An I with an eye on AI.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Carlo, an I with an eye on AI')
   expect(errors).toEqual([])
 })
 
@@ -30,7 +30,7 @@ test('artwork loads, the page fits and the career link leads to Carlo', { tag: '
 })
 
 test('the three fragments wrap in a cycle', async ({ page }) => {
-  const fragment = page.locator('.fragment')
+  const fragment = page.locator('p.fragment')
   const go = name => page.getByRole('button', { name: name + ' fragment' }).click()
   await expect(fragment).toContainText('working life')
   await go('Next')
@@ -82,7 +82,7 @@ test('Credits opens and closes without losing the current fragment', async ({ pa
   for (const word of ['ChatGPT', 'Midjourney', 'Codex', 'Lily Doyle']) await expect(dialog).toContainText(word)
   await dialog.getByRole('button', {name:'Close'}).click()
   await expect(dialog).not.toBeVisible()
-  await expect(page.locator('.fragment')).toContainText('web')
+  await expect(page.locator('p.fragment')).toContainText('web')
 })
 
 test('both strips have distinct prints and the same colour treatment', async ({page}) => {
