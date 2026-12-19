@@ -1,7 +1,7 @@
-header .pages{display:flex;gap:clamp(16px,2.4vw,34px);align-items:center;font:15px Menlo,monospace}
+header .pages{display:flex;gap:clamp(9px,1.2vw,18px);align-items:center;font:15px Menlo,monospace}
 header .pages a{font:inherit;letter-spacing:0;text-decoration:none;color:inherit;padding:9px 0}
 header .pages a:hover,header .pages [aria-current]{color:#b54018;text-decoration:underline;text-underline-offset:6px}
-@media(max-width:550px){header .pages{font-size:14px;gap:15px}}
+
 .spread{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:68px 2%}
 .spread figure{margin:0;transform:rotate(-2deg);background:white;padding:12px 12px 16px;box-shadow:0 3px 15px #122d391c,0 1px 2px #142f3d30}
 .spread img{display:block;width:100%;height:clamp(300px,35vw,460px);object-fit:cover}
@@ -40,15 +40,19 @@ dialog img{cursor:zoom-out}
 
 header .pages a{white-space:nowrap}
 header .pages span{font-style:italic}
+header .pages strong{font-weight:700}
+header .pages b{color:#8a7770;font:700 17px Georgia,serif}
+body.plain header .pages b{color:black}
 @media(max-width:640px){
   :root{--head:80px}
   body header{flex-direction:column;justify-content:center;gap:2px;min-height:80px;padding-block:6px}
-  header .pages{font-size:clamp(12px,3.6vw,15px);gap:clamp(10px,3.6vw,20px)}
+  header .pages{font-size:clamp(12px,3.75vw,15px);gap:clamp(4px,1.45vw,9px)}
   body.plain header .pages a{font-size:inherit}
 }
 
 @media(max-width:640px){
-  header .pages{font-size:clamp(10px,3.25vw,15px);gap:clamp(6px,2.2vw,16px)}
+  header .pages span{font-family:Georgia,serif}
+  header .pages b{font-size:14px}
 }
 
 /* First impressions. The final layout and every link are available from the start. */
@@ -97,3 +101,7 @@ header .pages span{font-style:italic}
 .island{position:relative}
 .developing{position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none;image-rendering:pixelated}
 .screen .developing{height:100%;object-fit:cover}
+@media(min-width:641px) and (max-width:740px){
+  header .pages,body.plain header .pages a{font-size:13px}
+  header .pages{gap:7px}
+}

@@ -340,3 +340,13 @@ main{position:relative;isolation:isolate}
 .film-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:none;stroke:#365266;stroke-width:1.55;stroke-linecap:round;opacity:.55}
 .film-lines path:nth-child(even){stroke-width:.85;opacity:.65}
 @media(max-width:700px){.film-lines{stroke-width:1.15;opacity:.45}}
+
+/* A hand-drawn plus, kept outside the story name. */
+.tree button[data-note]{padding-right:1.43em}
+.tree button[data-note]::after{
+  content:"";position:absolute;right:.22em;top:50%;width:1em;height:1em;
+  transform:translateY(-50%) rotate(-5deg);
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13Q10 11 21 12M12 3Q11 11 13 21M4 13L15 12' fill='none' stroke='%23ce461c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+.tree button[data-note]:is(:hover,:focus-visible)::after{transform:translateY(-50%) rotate(6deg) scale(1.16)}
+@media(prefers-reduced-motion:no-preference){.tree button[data-note]::after{transition:transform .18s}}
