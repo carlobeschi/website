@@ -195,10 +195,10 @@ const memories = [
 const portraits = [
   ['camera', 'Carlo photographing his reflection', 2004, 'Brazil'],
   ['mug', 'Carlo at a computer behind a blue mug', 2004, 'Brazil'],
-  ['flowers', 'Carlo in front of a yellow landscape', 'c. 2016', 'England'],
+  ['flowers', 'Carlo in front of a yellow landscape', 'c. 2016', 'UK'],
   ['firefox', 'Carlo wearing a Firefox T-shirt', 'c. 2010', 'Italy'],
-  ['balloons', 'Carlo beside balloons bearing his face', 'c. 2018', 'England'],
-  ['smile', 'Carlo smiling', 2017, 'England']
+  ['balloons', 'Carlo beside balloons bearing his face', 'c. 2018', 'UK'],
+  ['smile', 'Carlo smiling', 2017, 'UK']
 ]
 const photoPrint = document.querySelector('#print')
 const enlargement = photoPrint.querySelector('img')
