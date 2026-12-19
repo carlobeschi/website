@@ -123,7 +123,7 @@ function drawCable(){
   const heading = $('#index h2').getBoundingClientRect()
   const stacked = matchMedia('(max-width:760px)').matches
   const right = main.width + 3
-  const x = tvBox.left - main.left + tvBox.width * (stacked ? .978 : .39)
+  const x = tvBox.left - main.left + tvBox.width * (stacked ? .968 : .39)
   const y = tvBox.bottom - main.top - (tvBox.height * (stacked ? .23 : .128))
   const end = stacked ? 10 : 22
   const base = heading.top - main.top + parseFloat(getComputedStyle($('#index h2')).lineHeight)/2
