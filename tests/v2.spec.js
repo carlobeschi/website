@@ -24,3 +24,21 @@ test('v2: visit the islands, enlarge a photograph and find the attic', { tag: '@
   await expect(page.locator('#communities')).toContainText('ALE Network')
   expect(errors).toEqual([])
 })
+
+test('v2: simplify the scene and bring the islands back', { tag: '@quick' }, async ({ page }) => {
+  await page.goto('./v2/now.html')
+  for (const selector of ['.west.island', '.east.island', '#boat']) {
+    await page.locator(selector).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('dialog')).toBeHidden()
+  }
+  await page.locator('#less').click()
+  await expect(page.locator('#bare')).toBeVisible()
+  await expect(page.locator('main')).toBeHidden()
+  await page.locator('#undo').click()
+  await expect(page.locator('#bare')).toBeHidden()
+  await expect(page.locator('#boat')).toBeVisible()
+  await expect(page.locator('#less')).toBeHidden()
+})
