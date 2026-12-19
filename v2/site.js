@@ -1,6 +1,5 @@
 const notes = {
   brescia: ['Brescia & Bologna  /  Early 2000s', 'Word of mouth.', 'At Circolab, a hacklab in Brescia, we installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.\n\nAt Indymedia Italia anyone could publish a story. Who chose the lead stories? We wrote them together and agreed on them by email. I wrote my thesis on citizen journalism from inside that collective.'],
-  cordel: ['Fortaleza  /  Mid-2000s', 'Caboclo roceiro', 'I used to write poetry. In Brazil I spent three years at the Federal University of Ceará studying oral traditions and literatura de cordel.\n\nHow do you say Caboclo roceiro in Italian? I went with Contadino del deserto. I translated several of Patativa do Assaré’s poems and wrote an essay about those choices.'],
   london: ['Brescia, Milan & London  /  2000s onwards', 'Loans, clothes and haircuts.', 'I started out writing software in Brescia. At DevSum and Casa.it, I went from writing code to leading teams and managing technical programmes.\n\nIn London I coached teams through an agile transformation at 4finance (loans), worked on software delivery at ASOS (clothes) and helped connect salons to the Treatwell marketplace (haircuts).'],
   agile: ['Italy & UK  /  2010s onwards', 'How do we know we’re getting better?', 'I co-founded WebDeBS with friends in Brescia. At Italian Agile Days I went from attendee to conference chair. I was the first president of the Italian Agile Movement.\n\nAn agile transformation is a big undertaking. How do you tell whether it’s helping? At ASOS and Treatwell I explored that question through the DORA research.'],
   ai: ['Independent research  /  2020s onwards', 'Who’s studying whom?', 'I’ve spent years thinking about how people write software together. What happens when one of the programmers is an AI agent? What if both are?\n\nIn PairBench, I studied how AI agents write code in pairs. In The Motion, two agents argue about the tech news. Now I’m experimenting with AI agents as research assistants. Their subject? Other AI agents.'],
@@ -45,7 +44,7 @@ function showNote(key) {
 }
 
 const storyHashes = new Map([
-  ['brescia', '#media-activism'], ['cordel', '#literature'],
+  ['brescia', '#media-activism'],
   ['london', '#software-engineering'], ['agile', '#agile'], ['ai', '#humans-and-ai']
 ])
 
@@ -60,6 +59,7 @@ function openStory(key) {
 }
 
 function syncStory() {
+  if (location.hash === '#literature') return location.replace('attic.html#poetry')
   if (location.hash === '#communities') return location.replace('attic.html#communities')
   const story = themes.find(t => storyHashes.get(t.key) === location.hash)
   if (story) showNote(story.key)
@@ -92,11 +92,18 @@ modal.addEventListener('click', event => {
 
 const fragment=document.querySelector('.fragment')
 const pieces=[fragment.textContent,'What drew me to the web was the idea that anyone could have access to a world of knowledge and add to it.','As my hair turns grey, I’ve come to value simplicity over sophistication, honesty over praise, springs over summers, presence over ambition, and kindness above all.']
+// Keep the arrow still while the fragments change length.
+for(const text of pieces.slice(1)){
+ const measure=document.createElement('span')
+ measure.className='fragment'
+ measure.setAttribute('aria-hidden','true')
+ measure.textContent=text
+ fragment.after(measure)
+}
 let n=0
-for(const [id,step] of [['next',1],['prev',-1]])document.getElementById(id).onclick=()=>{
- n=(n+step+pieces.length)%pieces.length
+document.getElementById('next').onclick=()=>{
+ n=(n+1)%pieces.length
  fragment.textContent=pieces[n]
- document.querySelector('.turn small').textContent='0'+(n+1)+' / 03'
 }
 
 // Keep direct links to the two geographical studies.

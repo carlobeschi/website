@@ -2,8 +2,10 @@
 // Keep the original in the layout, including its alt text and CSS entrance.
 (()=>{
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
-  if(motion.matches || new URLSearchParams(location.search).has('smooth'))return
+  const smooth=new URLSearchParams(location.search).has('smooth')
   function develop(img){
+    img.style.removeProperty('--preview')
+    if(motion.matches || smooth)return
     const tv=img.closest('.screen')
     const animation=img.getAnimations?.().find(a=>['growth','landfall','warm-up'].includes(a.animationName))
     if(!animation || !img.naturalWidth)return
@@ -13,7 +15,7 @@
     const ctx=canvas.getContext('2d')
     if(!ctx)return
     const source=img.currentSrc
-    const widths=tv?[12,21,36,58,96,162,260]:[22,32,49,74,114,175,265]
+    const widths=tv?[18,28,44,68,104,166,268]:img.naturalWidth>900?[72,96,128,170,228,300,420]:[48,64,84,112,154,210,300]
     const {duration,delay}=animation.effect.getTiming()
     let stage=-1,frame
     function finish(){
@@ -26,7 +28,7 @@
     }
     function paint(){
       const t=(animation.currentTime-delay)/duration
-      const fraction=tv?(t-.28)/.72:t/.95
+      const fraction=tv?(t-.12)/.88:t/.95
       if(motion.matches||img.currentSrc!==source||animation.playState==='finished'||animation.playState==='idle'||fraction>=1||document.hidden)return finish()
       const index=Math.max(0,Math.floor(fraction*widths.length))
       if(stage!==index){

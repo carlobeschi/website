@@ -61,35 +61,35 @@ body.plain header .pages b{color:black}
   @keyframes print-right {from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
   @keyframes pencil {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes growth {
-    from{clip-path:ellipse(2% 2% at 50% 53%);opacity:.25}
+    from{clip-path:ellipse(49% 47% at 50% 49%);opacity:.82}
     to{clip-path:ellipse(49% 47% at 50% 49%);opacity:1}
   }
-  .tree>img{animation:growth 1.75s cubic-bezier(.25,.55,.2,1) backwards}
-  .faces{animation:print-left 1.25s ease-in-out backwards}
-  .places{animation:print-right 1.25s .78s ease-in-out backwards}
+  .tree>img{animation:growth 1.35s cubic-bezier(.25,.55,.2,1) backwards}
+  .faces{animation:print-left .85s ease-in-out backwards}
+  .places{animation:print-right .85s .15s ease-in-out backwards}
   .film-lines path{stroke-dasharray:1 1;animation:pencil 1.65s .35s ease-in-out backwards}
   .film-lines path:nth-child(n+3){animation-delay:.6s}
   .tree>svg g,.tree>button{animation:expose .54s var(--when) backwards}
-  .tree :is([data-ring="cordel"],[data-note="cordel"]){--when:.43s}
-  .tree :is([data-ring="brescia"],[data-note="brescia"]){--when:.63s}
-  .tree :is([data-ring="london"],[data-note="london"]){--when:.82s}
-  .tree :is([data-ring="agile"],[data-note="agile"]){--when:1.02s}
-  .tree :is([data-ring="ai"],[data-note="ai"]){--when:1.22s}
+  .tree :is([data-ring="brescia"],[data-note="brescia"]){--when:.43s}
+  .tree :is([data-ring="london"],[data-note="london"]){--when:.63s}
+  .tree :is([data-ring="agile"],[data-note="agile"]){--when:.82s}
+  .tree :is([data-ring="ai"],[data-note="ai"]){--when:1.02s}
 
-  @keyframes landfall {from{clip-path:inset(100% 0 0);opacity:.3}to{clip-path:inset(0);opacity:1}}
-  .west img{animation:landfall 1.75s cubic-bezier(.22,.65,.35,1) backwards}
-  .east img{animation:landfall 1.75s .32s cubic-bezier(.22,.65,.35,1) backwards}
-  .sky .poles,.sky .sign{animation:expose .62s 1.18s backwards}
-  .sky #boat{animation:expose .64s .51s backwards}
+  @keyframes landfall {from{opacity:.82}to{opacity:1}}
+  .west img{animation:landfall 1.35s cubic-bezier(.22,.65,.35,1) backwards}
+  .east img{animation:landfall 1.4s .08s cubic-bezier(.22,.65,.35,1) backwards}
+  .sky .poles,.sky .sign{animation:expose .42s .36s backwards}
+  .sky #boat{animation:expose .4s .16s backwards}
 
   @keyframes warm-up {
-    0%,12%{clip-path:inset(49.7% 44%);opacity:.35}
-    37%{clip-path:inset(49% 3%);opacity:.88}
-    72%{clip-path:inset(7% 0);opacity:.94}
+    0%{clip-path:inset(49% 9%);opacity:.9}
+    12%{clip-path:inset(46% 1%);opacity:1}
+    33%{clip-path:inset(0);opacity:1}
+    44%{clip-path:inset(0);opacity:.88}
     100%{clip-path:inset(0);opacity:1}
   }
-  .tv .screen img{animation:warm-up 1.55s ease-in-out backwards}
-  .tv .screen .play{animation:expose .38s 1.4s backwards}
+  .tv .screen img{animation:warm-up .85s ease-in-out backwards}
+  .tv .screen .play{animation:expose .3s .28s backwards}
   .tree button:focus-visible,.sky button:focus-visible,
   .screen:focus-visible .play{animation:none}
 }
@@ -103,3 +103,22 @@ body.plain header .pages b{color:black}
 }
 
 body header{justify-content:center}
+
+/* A hand-drawn plus, kept outside the story name. */
+:is(.tree button[data-note],.sky .sign){padding-right:1.43em}
+:is(.tree button[data-note],.sky .sign)::after{
+  content:"";position:absolute;right:.22em;top:50%;width:1em;height:1em;
+  transform:translateY(-50%) rotate(-5deg);
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13Q10 11 21 12M12 3Q11 11 13 21M4 13L15 12' fill='none' stroke='%23ce461c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+:is(.tree button[data-note],.sky .sign):is(:hover,:focus-visible)::after{transform:translateY(-50%) rotate(6deg) scale(1.16)}
+@media(prefers-reduced-motion:no-preference){:is(.tree button[data-note],.sky .sign)::after{transition:transform .18s}}
+
+/* Keep the hand-painted signs clear of one another on narrow screens. */
+@media(max-width:430px){
+  .sky .sign[data-note]{padding:5px 1.25em 5px 4px;font-size:clamp(11px,3.45vw,14px)}
+  .sky .sign[data-note]::after{right:.13em;width:.95em}
+  .sky .sign[data-note=outcomes]{left:35%}
+  .sky .sign[data-note=time]{left:63%}
+}
+.tree>img,.island>img{height:auto;background:var(--preview,none) center/100% 100% no-repeat}

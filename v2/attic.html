@@ -8,19 +8,54 @@
 body{margin:0 auto;width:min(86%,660px);padding:6vh 0;color:#15364b;font:18px/1.55 Georgia,serif}
 a,small{font:14px/1.5 Menlo,monospace;color:#236460;text-underline-offset:4px}
 a:hover{color:#b54018}
-h1{font:normal clamp(52px,9vw,86px)/1 Georgia;letter-spacing:-.06em;margin:9vh 0 1em}
+h1{font:normal clamp(52px,9vw,86px)/1 Georgia;letter-spacing:-.06em;margin:5vh 0 .65em}
 i{color:#b54018}
-article{border-left:1px solid #b83840;padding-left:clamp(22px,5vw,48px)}
-section{display:flow-root;margin:0 0 3em}
+nav{display:flex;justify-content:space-between;align-items:center}
+#communities{scroll-margin-top:40vh;border-color:#b83840}
+#communities>small{color:#ab2633}
+article{scroll-margin-top:6vh;border-left:1px solid #adbfbd;padding-left:clamp(22px,5vw,48px)}
+section{display:flow-root;margin:0 0 2.25em}
 h2{font:italic 26px/1.2 Georgia;margin:.4em 0}
 img{float:right;width:41%;margin:8px 0 18px 6%;padding:5px;background:white;box-shadow:0 2px 10px #15364b29;transform:rotate(2deg)}
+section:last-child{margin-bottom:3.5em}
 section:nth-of-type(even) img{transform:rotate(-2deg)}
 @media(max-width:560px){section{display:flex;flex-direction:column}img{float:none;order:1;width:80%;margin:1em auto}p{margin:.4em 0}}
+.papers{display:grid;gap:10px;clear:both;padding-top:12px}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{margin:2em 0 2.6em}
+header h1{margin:0;white-space:nowrap}
+header img,.loose,footer img{float:none;padding:0;background:none;box-shadow:none;margin:0;transform:none;pointer-events:none;mix-blend-mode:multiply}
+header img{width:49%;transform:rotate(3deg)}
+article{position:relative}
+.loose{position:absolute;width:min(320px,calc((100vw - 680px)/2));z-index:-1}
+.boxes{right:100%;top:-2em;transform:rotate(-6deg);transform-origin:bottom}
+.rabbit{left:100%;top:57%;transform:rotate(5deg)}
+footer img{width:49%}
+body{overflow-x:clip}
+@media(max-width:960px){
+  header{margin:2em 0}
+  header h1{font-size:min(10vw,76px)}
+  .loose{position:relative;float:right;width:27%;inset:auto;margin:0 0 0 1em}
+  #communities section:first-of-type,#communities section:nth-of-type(4){display:block}
+  #communities section:first-of-type img{float:left;margin:8px 5% 10px 0;width:35%}
+  #communities section:nth-of-type(2),#communities section:nth-of-type(5){clear:both}
+  footer img{width:42%}
+}
+@media(max-width:560px){
+  #communities section:first-of-type{display:flex;clear:both}
+  #communities section:first-of-type img{width:80%;margin:1em auto}
+  #communities section:first-of-type p:first-of-type{padding-right:18%}
+  .boxes{position:absolute;top:-1.8em;right:-5%;width:26%}
+  #communities section:first-of-type h2{width:75%}
+  .rabbit{width:32%;margin:0 -3% 0 6px}
+  footer a{font-size:12px}
+}
 </style>
 <main>
-<a href="more.html?tv=photo#index">← So far (so good)</a>
-<h1>The <i>attic.</i></h1>
+<nav aria-label="Back to the site"><a href="index.html">← Back to the tree</a><a href="more.html?tv=photo#index">so far →</a></nav>
+<header><h1>The <i>attic.</i></h1><img src="art/attic-suitcase.webp" alt=""></header>
 <article id="communities">
+<img class="loose boxes" src="art/attic-boxes.webp" alt="">
 <small>01 / Communities</small>
 <section>
 <img loading="lazy" src="art/DSC04430.webp" alt="A speaker facing a room full of participants at the first Agile Lean Europe unconference in Berlin">
@@ -30,15 +65,16 @@ section:nth-of-type(even) img{transform:rotate(-2deg)}
 <a href="https://carl0z.wordpress.com/2011/06/05/carloz-a-ale2011-berlino-ecco-why/" target="_blank" rel="noopener noreferrer">What I wrote before we met ↗</a>
 </section>
 <section>
+<img loading="lazy" src="art/lab.jpg" alt="Circolab, the hacklab in Brescia">
 <h2>Circolab · Brescia</h2>
 <p>We installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.</p>
-<img loading="lazy" src="art/lab.jpg" alt="Circolab, the hacklab in Brescia">
 </section>
 <section>
-<h2>WebDeBS · Brescia</h2>
 <img class="poster" loading="lazy" src="art/20131207-copertina-scrum.webp" alt="WebDeBS poster for Scrum. In un giorno. in Brescia on 7 December 2013">
+<h2>WebDeBS · Brescia</h2>
 <p>I started WebDeBS with friends in Brescia. One Saturday we gave ourselves a day to teach Scrum. We even put the deadline in the title.</p>
 </section>
+<img class="loose rabbit" loading="lazy" src="art/attic-rabbit.webp" alt="">
 <section>
 <h2>Italian Agile Movement</h2>
 <p>In 2009 I was delighted just to get off the waiting list for Italian Agile Day in Bologna. A few years later I was chairing the conference. I became the first president of the Italian Agile Movement.</p>
@@ -49,10 +85,32 @@ section:nth-of-type(even) img{transform:rotate(-2deg)}
 <p>There were 35 of us, Agile Delivery Managers working across 65 teams. We got together to practise coaching. Listening. Asking better questions. Resisting the urge to jump in with a solution.</p>
 </section>
 <section class="cadorna">
-<h2>Milano Cadorna · 2012</h2>
 <img loading="lazy" src="art/cadorna.jpg" alt="A giant needle threaded with a colourful loop above the square at Milano Cadorna">
+<h2>Milano Cadorna · 2012</h2>
 <p>Apparently, I’ve been following this thread for a while.</p>
 </section>
 </article>
+<article id="books-pig">
+<small>02 / At the office</small>
+<section>
+<img loading="lazy" src="art/books-pig.jpg" alt="A little pig on a stack of books about Kanban, retrospectives, JavaScript and web services">
+<h2>Books &amp; pig.</h2>
+<p>2012</p>
+</section>
+</article>
+<article id="poetry">
+<small>03 / Poetry</small>
+<section>
+<img loading="lazy" src="art/beach.jpg" alt="">
+<h2>Caboclo roceiro</h2>
+<small>Fortaleza · Mid-2000s</small>
+<p>I used to write poetry. In Brazil I spent three years at the Federal University of Ceará studying oral traditions and literatura de cordel.</p><p>How do you say Caboclo roceiro in Italian? I went with Contadino del deserto. I translated several of Patativa do Assaré’s poems and wrote an essay about those choices.</p>
+<div class="papers">
+<a href="art/caboclo-roceiro.pdf" target="_blank" rel="noopener noreferrer">Poem · Portuguese &amp; Italian PDF ↗</a>
+<a href="art/patativa-pt.pdf" target="_blank" rel="noopener noreferrer">Essay · Portuguese PDF ↗</a>
+</div>
+</section>
+</article>
+<footer><a href="index.html">← Back to the tree</a><img loading="lazy" src="art/attic-typewriter.webp" alt=""></footer>
 </main>
 </html>
