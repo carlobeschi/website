@@ -237,7 +237,7 @@ $('#rows').onclick=e=>{
    const row=el.closest('.row')
    const [heading,alt,caption]=pieces[el.pathname.split('/').pop()] || [
      row.querySelector('h3').textContent,pictureDescriptions[el.pathname.split('/').pop()] || el.querySelector('img').alt,
-     row.querySelector('time').textContent+' · '+row.querySelector('small').textContent
+     row.querySelector('time').textContent+' · '+row.querySelector('small').textContent + (el.pathname.endsWith('/summit.jpg') ? ' · Photo by Lily Doyle' : '')
    ]
    $('#piece').textContent=heading
    const img=exhibit.querySelector('img')
