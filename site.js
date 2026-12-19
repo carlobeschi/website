@@ -92,18 +92,36 @@ modal.addEventListener('click', event => {
 
 const fragment=document.querySelector('.fragment')
 const pieces=[fragment.textContent,'What drew me to the web was the idea that anyone could have access to a world of knowledge and add to it.','As my hair turns grey, I’ve come to value simplicity over sophistication, honesty over praise, springs over summers, presence over ambition, and kindness above all.']
+function renderFragment(node, index) {
+  node.textContent = pieces[index]
+  if (index !== 2) return
+  const [pairs, ending] = pieces[index].split(', and ')
+  const terms = /(simplicity|sophistication|honesty|praise|springs|summers|presence|ambition)/
+  node.replaceChildren(...pairs.split(terms).map((part, i) => {
+    if (i % 2 === 0) return part
+    const term = document.createElement('em')
+    term.textContent = part
+    return term
+  }))
+  const last = document.createElement('span')
+  last.className = 'kindness'
+  const word = document.createElement('em')
+  word.textContent = 'kindness'
+  last.append('and ', word, ending.slice(word.textContent.length))
+  node.append(', ', last)
+}
 // Keep the arrow still while the fragments change length.
-for(const text of pieces.slice(1)){
+for(let i = 1; i < pieces.length; i++){
  const measure=document.createElement('span')
  measure.className='fragment'
  measure.setAttribute('aria-hidden','true')
- measure.textContent=text
+ renderFragment(measure, i)
  fragment.after(measure)
 }
 let n=0
 document.getElementById('next').onclick=()=>{
  n=(n+1)%pieces.length
- fragment.textContent=pieces[n]
+ renderFragment(fragment, n)
 }
 
 // Keep direct links to the two geographical studies.
@@ -163,33 +181,33 @@ drawFilmLines()
 
 // Keep the portraits in sequence. Draw the other frames without replacement.
 const memories = [
-  ['grembiuli', 'A shopfront in Brescia', 'Brescia. Aprons for women and children.'],
-  ['pendolo', 'Handwritten notes on squared paper', 'A commuter’s notebook.'],
-  ['beach', 'A blue boat pulled up on the sand', 'A boat on the beach.'],
-  ['workshop', 'A wall of colourful sticky notes', 'A workshop. Before we ran out of wall.'],
-  ['wordcamp', 'Audience facing the screen at WordCamp', 'WordCamp Milano · 2011'],
-  ['summit', 'Carlo on stage at the Employee Engagement Summit', 'Employee Engagement Summit · London, 2024', 'Photo by Lily Doyle'],
-  ['london', 'A statue balancing on a bell', 'London. A balancing act.'],
-  ['lab', 'The Circolab hacklab', 'Circolab · Brescia', 'Linux and free internet on Sundays.'],
-  ['cadorna', 'A giant needle and thread in the square', 'Milano Cadorna · 2012', 'There’s that thread again.'],
-  ['books-pig', 'A toy pig on a pile of books', 'At the office · 2012', 'The pig was in charge of Kanban.']
+  ['grembiuli', 'A shopfront in Brescia', 2013, 'Italy'],
+  ['pendolo', 'Handwritten notes on squared paper', 2013, 'Italy'],
+  ['beach', 'A blue boat pulled up on the sand', 2005, 'Brazil'],
+  ['workshop', 'A wall of colourful sticky notes', 'c. 2014', 'Italy'],
+  ['wordcamp', 'Audience facing the screen at WordCamp', 2011, 'Italy'],
+  ['summit', 'Carlo on stage at the Employee Engagement Summit', 2024, 'UK'],
+  ['london', 'A statue balancing on a bell', 2014, 'UK'],
+  ['lab', 'The Circolab hacklab', 'c. 2005', 'Italy'],
+  ['cadorna', 'A giant needle and thread in the square', 2012, 'Italy'],
+  ['books-pig', 'A toy pig on a pile of books', 'c. 2012', 'Italy']
 ]
 const portraits = [
-  ['camera', 'Carlo photographing his reflection', 'Me, before the front camera.'],
-  ['mug', 'Carlo at a computer behind a blue mug', 'me and my (plastic 😱) mug - Tremembé, BR, 2004'],
-  ['flowers', 'Carlo in front of a yellow landscape', 'Me, in a field of yellow.'],
-  ['firefox', 'Carlo wearing a Firefox T-shirt', 'Me and my browser of choice.'],
-  ['balloons', 'Carlo beside balloons bearing his face', 'Five of me. One was probably enough.'],
-  ['smile', 'Carlo smiling', 'The grey hair is entirely my own.']
+  ['camera', 'Carlo photographing his reflection', 2004, 'Brazil'],
+  ['mug', 'Carlo at a computer behind a blue mug', 2004, 'Brazil'],
+  ['flowers', 'Carlo in front of a yellow landscape', 'c. 2016', 'UK'],
+  ['firefox', 'Carlo wearing a Firefox T-shirt', 'c. 2010', 'Italy'],
+  ['balloons', 'Carlo beside balloons bearing his face', 'c. 2018', 'UK'],
+  ['smile', 'Carlo smiling', 2017, 'UK']
 ]
 const photoPrint = document.querySelector('#print')
 const enlargement = photoPrint.querySelector('img')
 function showPrint(frame) {
-  const [name, description, caption, detail] = frame
+  const [name, description, year, country] = frame
   enlargement.src = 'art/' + name + '.jpg'
   enlargement.alt = description
-  photoPrint.querySelector('figcaption').textContent = caption
-  photoPrint.querySelector('#print-detail').textContent = detail || ''
+  photoPrint.setAttribute('aria-label', description)
+  photoPrint.querySelector('figcaption').textContent = [year, country].filter(Boolean).join(' · ')
   photoPrint.showModal()
 }
 photoPrint.addEventListener('click', event => {
