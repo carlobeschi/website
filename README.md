@@ -6,7 +6,7 @@ The site is static. All links to local assets are relative. The first public ver
 
 ## V2 workflow
 
-1. Start a feature branch from the latest origin/main. Work in v2 and run `npm run preview` at [the fixed local address](http://127.0.0.1:64412/). Test and commit each coherent change locally. Keep private material outside the public repository.
+1. Start a feature branch from the latest origin/main. Work in v2 and run `npm run preview` at [the fixed local address](http://127.0.0.1:64412/). Run `npm run build` after edits to refresh the served files. Test and commit each coherent change locally. Keep private material outside the public repository.
 2. On approval to push, push only the feature branch and open a pull request for full checks. The branch is public. Pages remains unchanged.
 3. On separate approval to publish, merge the verified pull request into main. Check the Actions deployment and [live V2](https://carlobeschi.github.io/website/v2/).
 
