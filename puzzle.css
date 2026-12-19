@@ -94,3 +94,8 @@ body.reading{display:block;overflow:auto;background:white}
   }
  }
 }
+
+.reader .dimensions{margin:0 0 1.4em;color:#176363}
+.reader .dimensions summary{cursor:pointer;font-style:italic;width:fit-content}
+.reader .dimensions summary:hover{color:#b14320}
+.reader .dimensions p{margin:.6em 0 0;color:#15364b;font-size:.92em}

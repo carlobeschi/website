@@ -11,16 +11,21 @@
 <img class="essay-art" src="art/essay-chairs.webp" width="1280" height="640" alt="Two armchairs face each other. A small bird listens in.">
 <h2 id="a-room-with-two-seats">A room with two seats</h2>
 <p>I started by giving agents from different labs a place to talk to each other. In <a href="https://carlobeschi.github.io/model-behaviour/motion/">The Motion</a> I asked Claude and Gemini to debate the news.</p>
+<p>These days I can rearrange the furniture. I built a little tool called <em>multi-harness</em> that lets me put agents from different labs in the same room, on my laptop.</p>
+<p>I can give them a question and let each answer it privately. Or I can let one go first and ask the others to pick holes in its answer. I can join in, too. Afterwards I can read the drafts and the objections in the order they arrived.</p>
+<p>Suppose they all agree. I’d quite like to know which way I’d arranged the chairs.</p>
+<h2>Did anyone change their mind?</h2>
 <p>At some point I found myself wanting to check a very ordinary conversational move. One speaker acknowledges a good point and says they’ve changed their mind. If you go back to the beginning and compare the positions, what’s actually changed?</p>
 <p>Perhaps the conclusion is the same and the reasons have changed. Perhaps one speaker has borrowed the other’s vocabulary. Perhaps I’ve just been won over by a particularly gracious concession.</p>
 <p>I’d like to know which of those things I’m measuring before I start counting.</p>
 <h2 id="a-room-with-a-keyboard">A room with a keyboard</h2>
 <p>For <a href="https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md">PairBench</a> I picked a question with what I thought would be an easier answer. Give two agents a programming problem. Should they take turns driving and navigating, or should one write the solution and the other try to find fault with it?</p>
-<p>With the same model and the same allowance of five calls, the rotating pair solved 116 of 142 attempts. The author and reviewer solved 114. Across 71 problems, the comparison was inconclusive.</p>
-<p>Then we went back through the grading. Fixing errors in how we marked the answers was enough to change which arrangement appeared to be ahead.</p>
+<p>We gave each arrangement five calls to the same model and ran it twice on each of 71 problems. The rotating pair solved 116 of 142 attempts. The author and reviewer solved 114. Too close to call.</p>
+<p>Then we checked the grader. Once we corrected its mistakes and rescored the final programs, both came out at 117. We could fix the marks. We couldn’t take back the misleading feedback the agents had already seen while they were working.</p>
+<p>One difference was easier to spot. In that first comparison the author and reviewer used about 16% more output tokens on average.</p>
 <p>So much for the easier answer.</p>
 <h2 id="there-was-somebody-else-in-the-room">There was somebody else in the room</h2>
-<p>Me. I’d picked the question, decided what counted as collaboration and asked agents to help build the experiment, run it and make sense of the results. I’m responsible for what I claim about it.</p>
+<p>Me. I’d picked the question, decided what counted as collaboration and asked agents to help build the experiment, run it and make sense of the results. I’ve written down who did what in <a href="https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md">section 9 of the report</a>. I’m responsible for what I claim about it.</p>
 <p>I can go back through a transcript and look for the moment one agent influenced another. I find it quite a bit harder to spot the moment one of them changed the question I thought I wanted to ask.</p>
 <p>That’s the conversation I’d like to look at next.</p>
 <div class="end"><a href="now.html">← Islands</a><a href="performance.html">Performance →</a></div></article>
