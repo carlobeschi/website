@@ -57,7 +57,7 @@ body.reading{display:block;overflow:auto;background:white}
 }
 @media(max-width:760px){
  .sky a.sign[data-note]{font-size:clamp(11px,3.15vw,17px);height:2.9em;width:7.55em}
- .sky a.sign[data-note=dora]{left:14%;top:45%;width:6.5em}
+ .sky a.sign[data-note=dora]{left:14%;top:45%;width:7.6em}
  .sky a.sign[data-note=outcomes]{left:35%;top:16%;width:5.35em}
  .sky a.sign[data-note=time]{left:60%;top:21%;width:6.7em}
  .sky a.sign[data-note=experiments]{left:84%;top:48%}
@@ -70,7 +70,7 @@ body.reading{display:block;overflow:auto;background:white}
 }
 @media(orientation:landscape) and (max-height:650px){
  .sky a.sign[data-note]{font-size:clamp(10px,3svh,16px)}
- .sky a.sign[data-note=dora]{left:14%;top:45%;width:6.6em}
+ .sky a.sign[data-note=dora]{left:14%;top:45%;width:7.6em}
  .sky a.sign[data-note=outcomes]{left:35%;top:12%;width:5.4em}
  .sky a.sign[data-note=time]{left:60%;top:15%;width:6.7em}
  .sky a.sign[data-note=experiments]{left:85%;top:52%}

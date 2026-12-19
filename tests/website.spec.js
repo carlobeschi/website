@@ -45,7 +45,7 @@ const stories = [
   ['Hacking', 'Brescia & Bologna', 'citizen journalism'],
   ['Agile Development', 'Brescia, Milan & London', '4finance'],
   ['Engineering Leadership', 'Italy & UK', 'Italian Agile Movement'],
-  ['Humans & AI', 'Independent research', 'The Motion']
+  ['Humans & AI', 'Independent research', 'Who’s studying whom?']
 ]
 test('four stories restore focus on Escape', async ({ page }) => {
   for (const [theme, place, text] of stories) {
@@ -100,19 +100,13 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
   const dialog = page.getByRole('dialog')
   const thesis = dialog.getByRole('link', {name:/Read my thesis/})
   await dialog.getByRole('button', {name:'previous story, Humans & AI'}).click()
-  await expect(dialog).toContainText('The Motion')
+  await expect(dialog).toContainText('Who’s studying whom?')
   await expect(thesis).toBeHidden()
-  const motion = dialog.locator('a[data-story="ai"]').filter({hasText:'The Motion'})
-  await expect(motion).toBeVisible()
-  await expect(motion).toHaveAttribute('href','https://carlobeschi.github.io/model-behaviour/motion/')
-  const project = dialog.getByRole('link', {name:/PairBench/})
-  await expect(dialog).toContainText('Their subject? Other AI agents.')
-  await expect(project).toBeVisible()
-  await expect(project).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md')
+  const article = dialog.getByRole('link', {name:/What I do in the evenings/})
+  await expect(article).toHaveAttribute('href','humans-and-ai.html')
   await dialog.getByRole('button', {name:'next story, Hacking'}).click()
   await expect(thesis).toBeVisible()
-  await expect(project).toBeHidden()
-  await expect(motion).toBeHidden()
+  await expect(article).toBeHidden()
   for (const [, , text] of stories.slice(1)) {
     await page.keyboard.press('ArrowRight')
     await expect(dialog).toContainText(text)
@@ -190,7 +184,7 @@ test('the introduction and four dated stories are accessible by direct link', as
     await expect(dialog.locator('small')).toContainText(/20\d0s/)
   }
   await page.reload()
-  await expect(dialog).toContainText('The Motion')
+  await expect(dialog).toContainText('Who’s studying whom?')
   await page.keyboard.press('ArrowRight')
   await expect(page).toHaveURL(/#media-activism$/)
   await dialog.getByRole('button',{name:'Close',exact:true}).click()
@@ -200,7 +194,7 @@ test('the introduction and four dated stories are accessible by direct link', as
   await page.goBack()
   await expect(dialog).not.toBeVisible()
   await page.goForward()
-  await expect(dialog).toContainText('The Motion')
+  await expect(dialog).toContainText('Who’s studying whom?')
 })
 
 test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, async ({page, request}) => {
