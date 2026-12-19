@@ -39,3 +39,8 @@ Pushes to main run `npm run test:quick` on desktop and touch-sized mobile Chromi
 Pull requests and manual runs use the full suite. Before a release, choose **Test and publish → Run workflow**. Leave the publish checkbox off for a test-only run. Only main can be deployed.
 
 The full suite covers desktop Chromium, mobile WebKit and landscape Chromium. It checks navigation, images, layout and dialogue behaviour. LinkedIn destinations are checked without sending requests to LinkedIn.
+
+## V2 photo to-do
+
+- [ ] For launch, choose 12 photos for /me and review their captions. Mix work and everyday life, serious and playful moments, early days and recent years. Alternate portraits with places and objects. Favour vertical shots where they work well in the enlarged print.
+- [ ] After launch, explore a pool of 30–40 photos and a shuffle that preserves that mix across visits. The current preview already varies some frames. Expanding the pool and refining the rotation can wait.
