@@ -21,7 +21,7 @@
     function finish(){
       cancelAnimationFrame(frame)
       canvas.remove()
-      img.style.removeProperty('visibility')
+      img.style.removeProperty('mask-image')
       window.removeEventListener('pointerdown',finish,true)
       window.removeEventListener('pagehide',finish)
       window.removeEventListener('keydown',finish)
@@ -45,7 +45,8 @@
       frame=requestAnimationFrame(paint)
     }
     img.after(canvas)
-    img.style.visibility='hidden'
+    // Keep the image (and the island button’s accessible name) in the accessibility tree.
+    img.style.setProperty('mask-image','linear-gradient(transparent, transparent)')
     window.addEventListener('pointerdown',finish,true)
     window.addEventListener('keydown',finish)
     window.addEventListener('pagehide',finish)

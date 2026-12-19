@@ -79,7 +79,7 @@ test('Credits opens and closes without losing the current fragment', async ({ pa
   await page.getByRole('button', {name:'Next fragment'}).click()
   await page.getByRole('button', {name:'Credits'}).click()
   const dialog = page.getByRole('dialog')
-  for (const word of ['ChatGPT', 'Midjourney', 'Codex', 'Lily Doyle']) await expect(dialog).toContainText(word)
+  for (const word of ['December 2026', 'ChatGPT', 'Claude and Gemini', 'Carlo’s kids too.', 'Midjourney — thanks, pal.']) await expect(dialog).toContainText(word)
   await dialog.getByRole('button', {name:'Close'}).click()
   await expect(dialog).not.toBeVisible()
   await expect(page.locator('p.fragment')).toContainText('web')

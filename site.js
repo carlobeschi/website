@@ -3,13 +3,11 @@ const notes = {
   london: ['Brescia, Milan & London  /  2000s onwards', 'Loans, clothes and haircuts.', 'I started out writing software in Brescia. At DevSum and Casa.it, I went from writing code to leading teams and managing technical programmes.\n\nIn London I coached teams through an agile transformation at 4finance (loans), worked on software delivery at ASOS (clothes) and helped connect salons to the Treatwell marketplace (haircuts).'],
   agile: ['Italy & UK  /  2010s onwards', 'How do we know we’re getting better?', 'I co-founded WebDeBS with friends in Brescia. At Italian Agile Days I went from attendee to conference chair. I was the first president of the Italian Agile Movement.\n\nAn agile transformation is a big undertaking. How do you tell whether it’s helping? At ASOS and Treatwell I explored that question through the DORA research.'],
   ai: ['Independent research  /  2020s onwards', 'Who’s studying whom?', 'I’ve spent years wondering how people build software together. What happens when neither of the two programmers is human?'],
-  credits: ['Carlo Beschi  /  v0.16', 'How this grew.', `I drew a tree on a piece of paper. I wanted to tell my story in places, with the youngest years at the centre and London out near the bark.
+  credits: ['December 2026', 'How this grew.', `Carlo in conversation with ChatGPT.
+Claude and Gemini entered the room a few times.
+Carlo’s kids too.
 
-I talked it through with ChatGPT, sharing sketches and trying out ideas. We used Midjourney for the tree and the film stock, then filled the frames with photographs from my old websites and albums. Codex turned our conversations into HTML, CSS and a little JavaScript.
-
-On stage: Employee Engagement Summit, London, 2024. Photograph by Lily Doyle.
-
-The grey hair is entirely my own.`]
+Oh, and Midjourney — thanks, pal.`]
 }
 
 const modal = document.querySelector('dialog[aria-labelledby="title"]')
@@ -186,7 +184,7 @@ const memories = [
   ['beach', 'A blue boat pulled up on the sand', 2005, 'Brazil'],
   ['workshop', 'A wall of colourful sticky notes', 'c. 2014', 'Italy'],
   ['wordcamp', 'Audience facing the screen at WordCamp', 2011, 'Italy'],
-  ['summit', 'Carlo on stage at the Employee Engagement Summit', 2024, 'UK'],
+  ['summit', 'Carlo on stage at the Employee Engagement Summit', 2024, 'UK', 'Lily Doyle'],
   ['london', 'A statue balancing on a bell', 2014, 'UK'],
   ['lab', 'The Circolab hacklab', 'c. 2005', 'Italy'],
   ['cadorna', 'A giant needle and thread in the square', 2012, 'Italy'],
@@ -203,11 +201,11 @@ const portraits = [
 const photoPrint = document.querySelector('#print')
 const enlargement = photoPrint.querySelector('img')
 function showPrint(frame) {
-  const [name, description, year, country] = frame
+  const [name, description, year, country, photographer] = frame
   enlargement.src = 'art/' + name + '.jpg'
   enlargement.alt = description
   photoPrint.setAttribute('aria-label', description)
-  photoPrint.querySelector('figcaption').textContent = [year, country].filter(Boolean).join(' · ')
+  photoPrint.querySelector('figcaption').textContent = [year, country, photographer && 'Photo by ' + photographer].filter(Boolean).join(' · ')
   photoPrint.showModal()
 }
 photoPrint.addEventListener('click', event => {

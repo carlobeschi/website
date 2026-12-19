@@ -42,6 +42,9 @@ test('visit the islands, enlarge a photograph and find the attic', { tag: '@quic
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
   await expect(page.locator('#selection .row')).toHaveCount(12)
   await expect(page.locator('#remaining')).toBeHidden()
+  await page.locator('a[href="art/summit.jpg"]').click()
+  await expect(page.getByRole('dialog')).toContainText('Photo by Lily Doyle')
+  await page.keyboard.press('Escape')
   await page.locator('#archive summary').click()
   await expect(page.locator('#remaining')).toContainText('WordCamp Milano')
   await page.locator('#remaining .inline-photo').first().click()
@@ -87,4 +90,22 @@ test('the tree links to the full research story and its sources', async ({ page 
   await page.getByRole('link', {name:/What I do in the evenings/}).click()
   await expect(page.getByRole('link',{name:'The Motion'})).toHaveAttribute('href','https://carlobeschi.github.io/model-behaviour/motion/')
   await expect(page.getByRole('link',{name:'PairBench'})).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md')
+})
+
+test('Pavia opens on Vimeo and the other channels keep their timestamps', async ({page}) => {
+  await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({body: ''}))
+  await page.goto('./more.html?tv=photo')
+  await expect(page.locator('.vimeo')).toHaveAttribute('href', 'https://vimeo.com/197753225#t=2m36s')
+  await expect(page.locator('#rows a[href^="https://vimeo.com/"]')).toHaveCount(2)
+  for (const start of [5, 3023]) {
+    await page.getByRole('button', {name: 'Next channel'}).press('Enter')
+    await page.locator('.screen').press('Enter')
+    await expect(page.locator('.screen iframe')).toHaveAttribute('src', new RegExp('start=' + start + '$'))
+    await expect(page.locator('.watch')).toBeFocused()
+    await page.locator('.watch').press('Enter')
+  }
+  await page.locator('#selection .inline-photo').first().press('Enter')
+  await expect(page.locator('dialog img')).toHaveAttribute('alt', /chin on both hands/)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#selection .inline-photo').first()).toBeFocused()
 })
