@@ -1,0 +1,38 @@
+header .pages{display:flex;gap:clamp(16px,2.4vw,34px);align-items:center;font:15px Menlo,monospace}
+header .pages a{font:inherit;letter-spacing:0;text-decoration:none;color:inherit;padding:9px 0}
+header .pages a:hover,header .pages [aria-current]{color:#b54018;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:550px){header .pages{font-size:14px;gap:15px}header .pages .linkedin{display:none}}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:68px 2%}
+.spread figure{margin:0;transform:rotate(-2deg);background:white;padding:12px 12px 16px;box-shadow:0 3px 15px #122d391c,0 1px 2px #142f3d30}
+.spread img{display:block;width:100%;height:clamp(300px,35vw,460px);object-fit:cover}
+.spread figcaption{font:italic 17px Georgia;text-align:center;padding-top:13px}
+.spread .tag{font:13px Menlo,monospace;letter-spacing:.06em;color:#22635f;text-transform:uppercase}
+.spread h2,.spread h1{font:normal clamp(44px,5vw,72px)/1 Georgia;letter-spacing:-.055em;margin:22px 0}
+.spread p,.notes p{font:normal clamp(18px,1.45vw,21px)/1.52 Georgia;margin:0 0 18px}
+.spread a,.notes a{color:#a83b16;text-underline-offset:5px;text-decoration:underline}
+.spread .controls{font:14px Menlo,monospace;display:flex;align-items:center;gap:20px}
+.spread button{padding:4px;font:32px Georgia}
+#album{border-top:1px solid #c7ccc7}
+#album figure{transform:rotate(2deg)}
+#album img{height:clamp(280px,29vw,365px)}
+#album img.portrait{object-position:50% 23%}
+#album article{min-height:390px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:50px 2%;border-top:1px solid #c7ccc7}
+.notes h2{font:normal 36px Georgia;letter-spacing:-.04em;margin:0 0 18px}
+@media(max-width:760px){
+.spread,.notes{display:flex;flex-direction:column;gap:34px;padding:36px 2%}
+.spread figure{width:94%;max-width:410px}
+.spread img{height:auto;max-height:430px}
+#album article{min-height:0;width:100%}
+#album figure{order:-1}
+#album img{height:clamp(205px,57vw,280px)}
+}
+.shortcuts{display:flex;justify-content:flex-end;gap:22px;font:italic 18px Georgia;padding-top:20px}
+.shortcuts a{border-bottom:1px solid;padding-bottom:3px}
+.photo .hero{padding-top:clamp(24px,5vh,65px)}
+@media(max-width:550px){.shortcuts{font-size:16px;justify-content:space-between}}
+#album img.portrait{object-position:50% 12%}
+@media(min-width:761px){.now figure{width:min(100%,385px);justify-self:center}.now img{height:auto}}
+.row details{max-width:640px;margin-top:10px}
+.row summary{font:14px Menlo,monospace;color:#22635f;cursor:pointer}
+.row details p{font:18px/1.5 Georgia;margin:14px 0 0}
