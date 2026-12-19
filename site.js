@@ -181,33 +181,33 @@ drawFilmLines()
 
 // Keep the portraits in sequence. Draw the other frames without replacement.
 const memories = [
-  ['grembiuli', 'A shopfront in Brescia', 'Brescia. Aprons for women and children.'],
-  ['pendolo', 'Handwritten notes on squared paper', 'A commuter’s notebook.'],
-  ['beach', 'A blue boat pulled up on the sand', 'A boat on the beach.'],
-  ['workshop', 'A wall of colourful sticky notes', 'A workshop. Before we ran out of wall.'],
-  ['wordcamp', 'Audience facing the screen at WordCamp', 'WordCamp Milano · 2011'],
-  ['summit', 'Carlo on stage at the Employee Engagement Summit', 'Employee Engagement Summit · London, 2024', 'Photo by Lily Doyle'],
-  ['london', 'A statue balancing on a bell', 'London. A balancing act.'],
-  ['lab', 'The Circolab hacklab', 'Circolab · Brescia', 'Linux and free internet on Sundays.'],
-  ['cadorna', 'A giant needle and thread in the square', 'Milano Cadorna · 2012', 'There’s that thread again.'],
-  ['books-pig', 'A toy pig on a pile of books', 'At the office · 2012', 'The pig was in charge of Kanban.']
+  ['grembiuli', 'A shopfront in Brescia', null, 'Italy'],
+  ['pendolo', 'Handwritten notes on squared paper', null, null],
+  ['beach', 'A blue boat pulled up on the sand', null, null],
+  ['workshop', 'A wall of colourful sticky notes', null, null],
+  ['wordcamp', 'Audience facing the screen at WordCamp', 2011, 'Italy'],
+  ['summit', 'Carlo on stage at the Employee Engagement Summit', 2024, 'UK'],
+  ['london', 'A statue balancing on a bell', null, 'UK'],
+  ['lab', 'The Circolab hacklab', null, 'Italy'],
+  ['cadorna', 'A giant needle and thread in the square', 2012, 'Italy'],
+  ['books-pig', 'A toy pig on a pile of books', 2012, null]
 ]
 const portraits = [
-  ['camera', 'Carlo photographing his reflection', 'Me, before the front camera.'],
-  ['mug', 'Carlo at a computer behind a blue mug', 'me and my (plastic 😱) mug - Tremembé, BR, 2004'],
-  ['flowers', 'Carlo in front of a yellow landscape', 'Me, in a field of yellow.'],
-  ['firefox', 'Carlo wearing a Firefox T-shirt', 'Me and my browser of choice.'],
-  ['balloons', 'Carlo beside balloons bearing his face', 'Five of me. One was probably enough.'],
-  ['smile', 'Carlo smiling', 'The grey hair is entirely my own.']
+  ['camera', 'Carlo photographing his reflection', null, null],
+  ['mug', 'Carlo at a computer behind a blue mug', 2004, 'Brazil'],
+  ['flowers', 'Carlo in front of a yellow landscape', null, null],
+  ['firefox', 'Carlo wearing a Firefox T-shirt', null, null],
+  ['balloons', 'Carlo beside balloons bearing his face', null, null],
+  ['smile', 'Carlo smiling', null, null]
 ]
 const photoPrint = document.querySelector('#print')
 const enlargement = photoPrint.querySelector('img')
 function showPrint(frame) {
-  const [name, description, caption, detail] = frame
+  const [name, description, year, country] = frame
   enlargement.src = 'art/' + name + '.jpg'
   enlargement.alt = description
-  photoPrint.querySelector('figcaption').textContent = caption
-  photoPrint.querySelector('#print-detail').textContent = detail || ''
+  photoPrint.setAttribute('aria-label', description)
+  photoPrint.querySelector('figcaption').textContent = [year, country].filter(Boolean).join(' · ')
   photoPrint.showModal()
 }
 photoPrint.addEventListener('click', event => {
