@@ -92,18 +92,36 @@ modal.addEventListener('click', event => {
 
 const fragment=document.querySelector('.fragment')
 const pieces=[fragment.textContent,'What drew me to the web was the idea that anyone could have access to a world of knowledge and add to it.','As my hair turns grey, I’ve come to value simplicity over sophistication, honesty over praise, springs over summers, presence over ambition, and kindness above all.']
+function renderFragment(node, index) {
+  node.textContent = pieces[index]
+  if (index !== 2) return
+  const [pairs, ending] = pieces[index].split(', and ')
+  const terms = /(simplicity|sophistication|honesty|praise|springs|summers|presence|ambition)/
+  node.replaceChildren(...pairs.split(terms).map((part, i) => {
+    if (i % 2 === 0) return part
+    const term = document.createElement('em')
+    term.textContent = part
+    return term
+  }))
+  const last = document.createElement('span')
+  last.className = 'kindness'
+  const word = document.createElement('em')
+  word.textContent = 'kindness'
+  last.append('and ', word, ending.slice(word.textContent.length))
+  node.append(', ', last)
+}
 // Keep the arrow still while the fragments change length.
-for(const text of pieces.slice(1)){
+for(let i = 1; i < pieces.length; i++){
  const measure=document.createElement('span')
  measure.className='fragment'
  measure.setAttribute('aria-hidden','true')
- measure.textContent=text
+ renderFragment(measure, i)
  fragment.after(measure)
 }
 let n=0
 document.getElementById('next').onclick=()=>{
  n=(n+1)%pieces.length
- fragment.textContent=pieces[n]
+ renderFragment(fragment, n)
 }
 
 // Keep direct links to the two geographical studies.

@@ -28,7 +28,9 @@ h1{font:normal min(3.25vw,7.2svh,45px) Georgia,serif;letter-spacing:-.045em;marg
 article{width:min(39vw,540px);text-align:left}
 .turn{font:normal min(2vw,3.35svh)/1.44 Georgia,serif;letter-spacing:-.016em;margin:2.7svh 0 0}
 .turn{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px}
-.fragment{margin:0;grid-area:1/1}
+.fragment{margin:0;grid-area:1/1;font-size:.94em}
+.fragment .kindness{display:block}
+.fragment .kindness em{color:#176363}
 .fragment[aria-hidden]{visibility:hidden}
 .turn button{grid-area:1/2;display:grid;place-items:center;color:#b54018;min-width:42px;min-height:44px}
 .turn button svg{width:clamp(22px,2vw,30px);height:auto}
