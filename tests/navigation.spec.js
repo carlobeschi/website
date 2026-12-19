@@ -40,7 +40,11 @@ test('visit the islands, enlarge a photograph and find the attic', { tag: '@quic
   }
   await page.locator('header a[href^="more.html"]').click()
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
-  await page.locator('.inline-photo').first().click()
+  await expect(page.locator('#selection .row')).toHaveCount(12)
+  await expect(page.locator('#remaining')).toBeHidden()
+  await page.locator('#archive summary').click()
+  await expect(page.locator('#remaining')).toContainText('WordCamp Milano')
+  await page.locator('#remaining .inline-photo').first().click()
   await expect(page.locator('dialog img')).toBeVisible()
   await page.keyboard.press('Escape')
   await page.locator('a[href="attic.html"]').click()
