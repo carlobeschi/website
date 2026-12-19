@@ -176,7 +176,7 @@ const memories = [
 ]
 const portraits = [
   ['camera', 'Carlo photographing his reflection', 'Me, before the front camera.'],
-  ['mug', 'Carlo at a computer behind a blue mug', 'The mug, the computer and me.'],
+  ['mug', 'Carlo at a computer behind a blue mug', 'me and my (plastic 😱) mug - Tremembé, BR, 2004'],
   ['flowers', 'Carlo in front of a yellow landscape', 'Me, in a field of yellow.'],
   ['firefox', 'Carlo wearing a Firefox T-shirt', 'Me and my browser of choice.'],
   ['balloons', 'Carlo beside balloons bearing his face', 'Five of me. One was probably enough.'],
