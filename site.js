@@ -181,24 +181,24 @@ drawFilmLines()
 
 // Keep the portraits in sequence. Draw the other frames without replacement.
 const memories = [
-  ['grembiuli', 'A shopfront in Brescia', null, 'Italy'],
-  ['pendolo', 'Handwritten notes on squared paper', null, null],
-  ['beach', 'A blue boat pulled up on the sand', null, null],
-  ['workshop', 'A wall of colourful sticky notes', null, null],
+  ['grembiuli', 'A shopfront in Brescia', 2013, 'Italy'],
+  ['pendolo', 'Handwritten notes on squared paper', 2013, 'Italy'],
+  ['beach', 'A blue boat pulled up on the sand', 2005, 'Brazil'],
+  ['workshop', 'A wall of colourful sticky notes', 'c. 2014', 'Italy'],
   ['wordcamp', 'Audience facing the screen at WordCamp', 2011, 'Italy'],
   ['summit', 'Carlo on stage at the Employee Engagement Summit', 2024, 'UK'],
-  ['london', 'A statue balancing on a bell', null, 'UK'],
-  ['lab', 'The Circolab hacklab', null, 'Italy'],
+  ['london', 'A statue balancing on a bell', 2014, 'UK'],
+  ['lab', 'The Circolab hacklab', 'c. 2005', 'Italy'],
   ['cadorna', 'A giant needle and thread in the square', 2012, 'Italy'],
-  ['books-pig', 'A toy pig on a pile of books', 2012, null]
+  ['books-pig', 'A toy pig on a pile of books', 'c. 2012', 'Italy']
 ]
 const portraits = [
-  ['camera', 'Carlo photographing his reflection', null, null],
+  ['camera', 'Carlo photographing his reflection', 2004, 'Brazil'],
   ['mug', 'Carlo at a computer behind a blue mug', 2004, 'Brazil'],
-  ['flowers', 'Carlo in front of a yellow landscape', null, null],
-  ['firefox', 'Carlo wearing a Firefox T-shirt', null, null],
-  ['balloons', 'Carlo beside balloons bearing his face', null, null],
-  ['smile', 'Carlo smiling', null, null]
+  ['flowers', 'Carlo in front of a yellow landscape', 'c. 2016', 'England'],
+  ['firefox', 'Carlo wearing a Firefox T-shirt', 'c. 2010', 'Italy'],
+  ['balloons', 'Carlo beside balloons bearing his face', 'c. 2018', 'England'],
+  ['smile', 'Carlo smiling', 2017, 'England']
 ]
 const photoPrint = document.querySelector('#print')
 const enlargement = photoPrint.querySelector('img')
