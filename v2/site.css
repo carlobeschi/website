@@ -334,3 +334,9 @@ dialog[data-place="communities"]{border-radius:10px 10px 44px 10px}
   dialog[data-place="cordel"]{border-radius:70px 18px 46px 22px}
   dialog[data-place="ai"]{border-radius:52px 0 0 52px}
 }
+
+/* Pencil strokes pass behind both strips of film. */
+main{position:relative;isolation:isolate}
+.film-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:none;stroke:#365266;stroke-width:1.55;stroke-linecap:round;opacity:.55}
+.film-lines path:nth-child(even){stroke-width:.85;opacity:.65}
+@media(max-width:700px){.film-lines{stroke-width:1.15;opacity:.45}}

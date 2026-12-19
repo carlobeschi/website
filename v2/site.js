@@ -119,3 +119,44 @@ if (layout === 'both' || layout === 'cities') {
     }
   }
 }
+
+// Keep the two loose ends under the photographs as the layout changes.
+const filmLines = document.querySelector('.film-lines')
+function drawFilmLines(){
+  const rect = selector => document.querySelector(selector).getBoundingClientRect()
+  const box = filmLines.getBoundingClientRect()
+  const first = rect('.faces'), last = rect('.places')
+  const tree = rect('.tree'), text = rect('.bio article')
+  const y = first.top + first.height * .53 - box.top
+  const h = last.top + last.height * .52 - box.top - y
+  if(h <= 0) return
+  const strokes = filmLines.querySelectorAll('path')
+  for(const side of [0,1]){
+    const edge = side ? box.right : box.left
+    const distance = r => side ? edge-r.right : r.left-edge
+    const from = distance(first)+first.width*.035
+    const to = distance(last)+last.width*.035
+    const margin = Math.max(12,Math.min(154,distance(tree)*.81,distance(text)*.86))
+    const x = v => side ? box.width-v : v
+    const point = (a,b) => x(a*margin)+' '+(y+h*b)
+    const p = point
+    const start = 'M'+x(from)+' '+y
+    const end = x(to)+' '+(y+h)
+    const left = start+
+      ' C'+p(.66,.015)+' '+p(.18,.078)+' '+p(.39,.254)+
+      ' S'+p(.93,.513)+' '+p(.46,.652)+
+      ' C'+p(.05,.775)+' '+p(.08,.98)+' '+end
+    const right = start+
+      ' C'+p(.28,.055)+' '+p(.06,.15)+' '+p(.55,.36)+
+      ' C'+p(1.54,.72)+' '+p(-.12,.55)+' '+p(.48,.41)+
+      ' C'+p(1,.283)+' '+p(.72,.58)+' '+p(.38,.71)+
+      ' Q'+p(-.13,.933)+' '+end
+    strokes[side*2].setAttribute('d',side?right:left)
+    strokes[side*2+1].setAttribute('d',side?
+      'M'+p(.38,.74)+' Q'+p(.02,.91)+' '+x(to*.84)+' '+(y+h*.99):
+      'M'+p(.46,.65)+' C'+p(.18,.73)+' '+p(.09,.83)+' '+p(.57,.893))
+  }
+}
+const filmLayout = new ResizeObserver(drawFilmLines)
+for(const node of document.querySelectorAll('main,.faces,.places,.bio,.tree,.bio article'))filmLayout.observe(node)
+drawFilmLines()
