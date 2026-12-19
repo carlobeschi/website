@@ -21,9 +21,13 @@ test('v2: visit the islands, enlarge a photograph and find the attic', { tag: '@
   await expect(page.locator('dialog[open]')).toHaveCount(0)
   await page.locator('header a[href="now.html"]').click()
   await expect(page.locator('#tide')).toBeVisible()
-  await page.locator('.sign[data-note="dora"]').click()
-  await expect(page.locator('dialog a')).toHaveText(/slides/)
-  await page.locator('dialog form button').click()
+  for (const slug of ['performance','move','software-and-ai','humans-and-ai']) {
+    await page.locator('.sign[href="'+slug+'.html"]').click()
+    await expect(page.locator('.reader h1')).toBeVisible()
+    await expect(page.locator('.reader .tile[aria-current]')).toHaveAttribute('href',slug+'.html')
+    await page.getByText('Back to the islands',{exact:false}).click()
+    await expect(page.locator('.sign')).toHaveCount(4)
+  }
   await page.locator('header a[href^="more.html"]').click()
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
   await page.locator('.inline-photo').first().click()

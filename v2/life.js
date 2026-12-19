@@ -32,7 +32,7 @@
     if(!bare.hidden||dialog.open||e.target===less)return
     quiet=false
     const x=e.clientX,y=e.clientY
-    const button=e.target.closest('button')
+    const button=e.target.closest('button,.sign')
     let next=y>=sea?'fish':'birds'
     if(button?.matches('.sign')){
       signs.add(button.dataset.note)
@@ -60,7 +60,7 @@
   main.addEventListener('pointerleave',leave)
   main.addEventListener('pointercancel',leave)
   main.addEventListener('click',e=>{
-    const b=e.target.closest('button')
+    const b=e.target.closest('button,.sign')
     if(b&&b!==less)add(b.id==='boat'?'fleet':b.closest('.west')?'light':b.closest('.east')?'stars':'flags')
   },true)
   function reset(plain){

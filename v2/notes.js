@@ -26,7 +26,7 @@ const notes={
 ,
 boat:['','','Both islands keep bringing me back to the same question. How do people build technology together, and how does that technology change the way they work together?']}
 const modal=document.querySelector('dialog')
-document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('button[data-note]').forEach(b=>b.onclick=()=>{
  const [tag,title,body,label,url]=notes[b.dataset.note]
  for(const [sel,txt] of [['small',tag],['h2',title],['p',body]]) modal.querySelector(sel).textContent=txt
  modal.setAttribute('aria-labelledby',title?'title':'body')
@@ -43,3 +43,18 @@ if(new URLSearchParams(location.search).has('sun')){
  document.querySelector('.west img').src='art/sea3.webp'
  document.querySelector('.west').style.setProperty('--trim','-10.1%')
 }
+
+const signSky=document.querySelector('.sky')
+function placePoles(){
+ if(!signSky.offsetWidth)return
+ const lines=[...signSky.querySelectorAll('.sign')].map((sign,i)=>{
+   const x=1000*sign.offsetLeft/signSky.offsetWidth
+   const y=260*sign.offsetTop/signSky.offsetHeight
+   const anchor=signSky.querySelectorAll('.poles circle')[i]
+   const ax=Number(anchor.getAttribute('cx')),ay=Number(anchor.getAttribute('cy'))
+   return 'M'+x+' '+y+' L'+((x+ax)/2)+' '+y+' L'+ax+' '+ay
+ })
+ signSky.querySelector('.poles path').setAttribute('d',lines.join(' '))
+}
+new ResizeObserver(placePoles).observe(signSky)
+placePoles()
