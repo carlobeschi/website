@@ -1,0 +1,57 @@
+// Sample the actual photograph or illustration at progressively finer resolutions.
+// Keep the original in the layout, including its alt text and CSS entrance.
+(()=>{
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  if(motion.matches || new URLSearchParams(location.search).has('smooth'))return
+  function develop(img){
+    const tv=img.closest('.screen')
+    const animation=img.getAnimations?.().find(a=>['growth','landfall','warm-up'].includes(a.animationName))
+    if(!animation || !img.naturalWidth)return
+    const canvas=document.createElement('canvas')
+    canvas.className='developing'
+    canvas.setAttribute('aria-hidden','true')
+    const ctx=canvas.getContext('2d')
+    if(!ctx)return
+    const source=img.currentSrc
+    const widths=tv?[12,21,36,58,96,162,260]:[22,32,49,74,114,175,265]
+    const {duration,delay}=animation.effect.getTiming()
+    let stage=-1,frame
+    function finish(){
+      cancelAnimationFrame(frame)
+      canvas.remove()
+      img.style.removeProperty('visibility')
+      window.removeEventListener('pointerdown',finish,true)
+      window.removeEventListener('pagehide',finish)
+      window.removeEventListener('keydown',finish)
+    }
+    function paint(){
+      const t=(animation.currentTime-delay)/duration
+      const fraction=tv?(t-.28)/.72:t/.95
+      if(motion.matches||img.currentSrc!==source||animation.playState==='finished'||animation.playState==='idle'||fraction>=1||document.hidden)return finish()
+      const index=Math.max(0,Math.floor(fraction*widths.length))
+      if(stage!==index){
+        stage=index
+        canvas.width=widths[index]
+        canvas.height=Math.max(1,Math.round(canvas.width*img.naturalHeight/img.naturalWidth))
+        ctx.imageSmoothingQuality='high'
+        ctx.drawImage(img,0,0,canvas.width,canvas.height)
+      }
+      const css=getComputedStyle(img)
+      canvas.style.clipPath=css.clipPath
+      canvas.style.opacity=css.opacity
+      canvas.style.filter=tv?'sepia(.58) grayscale(.35) contrast(1.3)':'contrast(1.18)'
+      frame=requestAnimationFrame(paint)
+    }
+    img.after(canvas)
+    img.style.visibility='hidden'
+    window.addEventListener('pointerdown',finish,true)
+    window.addEventListener('keydown',finish)
+    window.addEventListener('pagehide',finish)
+    paint()
+    setTimeout(finish,duration+delay+300)
+  }
+  for(const image of document.querySelectorAll('.tree>img,.island>img,.screen>img')){
+    if(image.complete)develop(image)
+    else image.addEventListener('load',()=>develop(image),{once:true})
+  }
+})()

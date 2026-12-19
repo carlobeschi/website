@@ -20,7 +20,7 @@ for (const file of base) {
 }
 for (const file of [
   'index.html', 'now.html', 'more.html', 'pages.css', 'me.html',
-  'site.css', 'site.js', 'islands.css', 'notes.js', 'life.js', 'tide.js',
+  'site.css', 'site.js', 'islands.css', 'notes.js', 'life.js', 'tide.js', 'develop.js',
   'art/ai0.webp', 'art/ai1.webp', 'art/sea0.webp', 'art/sea3.webp',
   'art/20131207-copertina-scrum.webp',
   'art/20170510_145911.webp',
