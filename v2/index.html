@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-<header><a class="name" href="index.html">Carlo Beschi</a><nav aria-label="Pages" class="pages"><a aria-current="page" href="index.html">Me</a><a href="now.html">Now</a><a href="more.html?tv=photo">More</a><a class="linkedin" href="https://www.linkedin.com/in/carlobeschi/">LinkedIn <i aria-hidden="true">↗</i></a></nav></header>
+<header><a class="name" href="index.html">Carlo Beschi</a><nav aria-label="Pages" class="pages"><a aria-current="page" href="index.html">Me</a><a href="now.html">Meanwhile…</a><a href="more.html?tv=photo">So far <span>(so good)</span></a></nav></header>
 <main>
 <div class="film faces" role="img" aria-label="Six portraits, from a pocket camera to grey hair">
 <div><img src="art/camera.jpg" alt=""><img src="art/mug.jpg" alt=""><img src="art/flowers.jpg" alt=""><img src="art/firefox.jpg" alt=""><img src="art/balloons.jpg" alt=""><img src="art/smile.jpg" alt=""></div>
@@ -19,37 +19,27 @@
 <div class="bio">
 <div class="tree">
 <img src="art/tree.webp" alt="Growth rings tracing a journey from Brescia to London">
-<svg class="invitation" viewBox="0 0 143 48" role="img" aria-label="Pick a ring">
-  <g transform="translate(4 7) rotate(-5 50 12)" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Hand-lettered Pick a ring -->
-    <path d="M7 2Q5 12 3 22 M2 5C21 -6 22 10 6 12
-      M21 10Q18 23 24 18 M23 4l-.4 1
-      M34 12C34 5 23 17 28 20Q31 22 37 16
-      M38 20L43 1 M47 9L39 15Q45 21 48 19
-      M66 12C64 5 53 18 57 20Q60 22 66 11Q63 22 69 18
-      M78 11L77 20Q81 8 86 11
-      M90 10Q87 23 93 18 M92 4l-.4 1
-      M97 10L95 20C100 10 105 6 103 15Q101 22 107 18
-      M118 12C116 5 105 18 109 20Q113 22 118 11C117 24 111 35 106 29Q103 25 123 19"/>
-    <path d="M71 28Q55 43 29 35 M38 31L28 35L35 42"/>
-  </g>
-</svg>
 <svg viewBox="0 0 100 100" aria-hidden="true">
-<g data-ring="brescia"><path d="M35 36L46 47"/><circle cx="46" cy="47" r=".95"/></g>
-<g data-ring="cordel"><path d="M65 34L57 41"/><circle cx="57" cy="41" r=".95"/></g>
+<g data-ring="cordel"><path d="M41 36L46 47"/><circle cx="46" cy="47" r=".95"/></g>
+<g data-ring="brescia"><path d="M61 34L57 41"/><circle cx="57" cy="41" r=".95"/></g>
 <g data-ring="london"><path d="M17 63L29 48"/><circle cx="29" cy="48" r=".95"/></g>
 <g data-ring="agile"><path d="M66 87L73 68"/><circle cx="73" cy="68" r=".95"/></g>
 <g data-ring="ai"><path d="M84 6L59 13"/><circle cx="59" cy="13" r=".95"/></g>
 </svg>
-<button data-note="brescia">Media activism</button>
-<button data-note="cordel">Literature &amp; culture</button>
-<button data-note="london">Software engineering</button>
-<button data-note="agile">Communities &amp; change</button>
+<a class="thread" href="#communities" aria-label="Follow the red thread: communities" aria-haspopup="dialog">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<defs><path id="strand" pathLength="1" d="M49 50 C45 48 49 43 53 46 C60 51 52 60 44 56 C31 50 43 39 55 41 C74 44 68 64 54 69 C43 73 32 69 34 78 C36 84 45 78 40 75 C34 71 25 83 20 87 S6 93 2 90"/></defs>
+<use class="target" href="#strand"/><use class="edge" href="#strand"/><use class="yarn" href="#strand"/>
+</svg><span>Communities</span></a>
+<button data-note="cordel">Poetry</button>
+<button data-note="brescia">Hacking</button>
+<button data-note="london">Agile Software Development</button>
+<button data-note="agile">Engineering Leadership</button>
 <button data-note="ai">Humans &amp; AI</button>
 </div>
 <article>
 <h1>An I with an eye on <i>AI.</i></h1>
-<p class="today">These days, I help people at Treatwell build better software and figure out what to do with AI.</p>
+
 <p class="fragment" aria-live="polite">I’ve spent a good part of my working life trying to understand how people build technology together, and how technology changes the way people work together.</p>
 <div class="turn"><button id="prev" aria-label="Previous fragment">←</button><small>01 / 03</small><button id="next" aria-label="Next fragment">→</button></div>
 <a class="cv" href="https://www.linkedin.com/in/carlobeschi/">Lovely tree, C. <span aria-hidden="true">🌳</span> Where’s your CV? <i>↗</i></a>
@@ -69,6 +59,34 @@
 <a hidden data-story="agile" href="https://agilecambridge.net/sites/default/files/resources/Agile%20Cambridge%202023%20%20-%20Improving%20Engineering%20Performance%2C%20the%20DORA%20way%20%20%281%29.pdf" target="_blank" rel="noopener noreferrer">DORA · Agile Cambridge 2023 slides ↗</a>
 <a hidden data-story="ai" href="https://carlobeschi.github.io/model-behaviour/motion/" target="_blank" rel="noopener noreferrer">The Motion · Read the debates ↗</a>
 <a hidden data-story="ai" href="https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md" target="_blank" rel="noopener noreferrer">PairBench · Read the research report ↗</a>
+<div id="memories" hidden>
+<section>
+<img loading="lazy" src="art/DSC04430.webp" alt="A speaker facing a room full of participants at the first Agile Lean Europe unconference in Berlin">
+<h3>ALE Network · Berlin, 2011</h3>
+<p>I helped organise the first Agile Lean Europe unconference. In my application I wrote that I wanted to meet people I’d only ever talked to online.</p>
+<p>Here we are.</p>
+<a href="https://carl0z.wordpress.com/2011/06/05/carloz-a-ale2011-berlino-ecco-why/" target="_blank" rel="noopener noreferrer">What I wrote before we met ↗</a>
+</section>
+<section>
+<h3>Circolab · Brescia</h3>
+<p>We installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.</p>
+<img loading="lazy" src="art/lab.jpg" alt="Circolab, the hacklab in Brescia">
+</section>
+<section>
+<h3>WebDeBS · Brescia</h3>
+<img class="poster" loading="lazy" src="art/20131207-copertina-scrum.webp" alt="WebDeBS poster for Scrum. In un giorno. in Brescia on 7 December 2013">
+<p>I started WebDeBS with friends in Brescia. One Saturday we gave ourselves a day to teach Scrum. We even put the deadline in the title.</p>
+</section>
+<section>
+<h3>Italian Agile Movement</h3>
+<p>In 2009 I was delighted just to get off the waiting list for Italian Agile Day in Bologna. A few years later I was chairing the conference. I became the first president of the Italian Agile Movement.</p>
+<a href="https://carl0z.wordpress.com/2009/11/16/agile-day-a-bologna/" target="_blank" rel="noopener noreferrer">My very excited blog post ↗</a>
+</section>
+<section>
+<h3>ASOS · London</h3>
+<p>There were 35 of us, Agile Delivery Managers working across 65 teams. We got together to practise coaching. Listening. Asking better questions. Resisting the urge to jump in with a solution.</p>
+</section>
+</div>
 <nav hidden aria-label="More stories">
 <button id="previous-story"><span aria-hidden="true">←</span><span></span></button>
 <button id="next-story"><span></span><span aria-hidden="true">→</span></button>

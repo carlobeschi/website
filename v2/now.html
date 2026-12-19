@@ -1,35 +1,64 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Now · Carlo Beschi</title>
-<link rel="icon" href="art/tree.webp">
-<style>
-*{box-sizing:border-box}body{margin:0;color:#142f3d;background:#fdfbf6;font:16px Arial,sans-serif}
-header,main{width:min(1140px,90%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid #c7ccc7}
-header>a{font-size:23px;letter-spacing:-1px;font-weight:bold;color:inherit;text-decoration:none}i{color:#bf451a}
-@media(max-width:550px){header>a{font-size:20px}}
-</style>
-<link rel="stylesheet" href="pages.css">
-<body>
-<header><a class="name" href="index.html">Carlo Beschi</a><nav aria-label="Pages" class="pages"><a href="index.html">Me</a><a aria-current="page" href="now.html">Now</a><a href="more.html?tv=photo">More</a><a class="linkedin" href="https://www.linkedin.com/in/carlobeschi/">LinkedIn <i aria-hidden="true">↗</i></a></nav></header>
-<main>
-<div class="spread now">
-<figure><img src="art/who-am-i.webp" alt="A visitor facing a screen where coloured dots form a human silhouette under the question Who am I?"><figcaption>From my photo album, years before ChatGPT.</figcaption></figure>
-<article>
-<small class="tag">London · December 2026</small>
-<h1>Who’s studying <i>whom?</i></h1>
-<p>I’m experimenting with AI agents as research assistants. Their subject? Other AI agents.</p>
-<p>At Treatwell, I help teams build software. Lately I’ve been wondering about the time we save with AI. When writing software takes less time, what happens to the conversations we used to have while we were writing it?</p>
-<p>Imagine two teams working on the same change. One finishes in an afternoon. The other still thinks they have a week to talk.</p>
-</article>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meanwhile… · Carlo Beschi</title>
+<link rel="stylesheet" href="islands.css">
+<meta name="robots" content="noindex"><link rel="stylesheet" href="pages.css"><header><a class="name" href="index.html">Carlo Beschi</a><nav aria-label="Pages" class="pages"><a href="index.html">Me</a><a aria-current="page" href="now.html">Meanwhile…</a><a href="more.html?tv=photo">So far <span>(so good)</span></a></nav></header><main><h1 hidden>What I’m working on now</h1>
+<div class="heads">
+<section><h2>High-performing <i>engineering teams</i></h2></section>
+<section><h2>in the age of <i>AI</i></h2></section>
 </div>
-<section class="notes" aria-label="Current experiments">
-<article><h2>Two programmers, both machines.</h2>
-<p>Would two AI agents working together write better code than one? I compared them on 71 problems. The results were inconclusive.</p>
-<a href="https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md">Read the PairBench study ↗</a></article>
-<article><h2>Did you change your mind?</h2>
-<p>In The Motion, two agents argue opposite sides of a question from the week’s tech news. The part I’m most curious about happens offstage. Each writes down its own view in private, before and after the debate.</p>
-<a href="https://carlobeschi.github.io/model-behaviour/motion/">Read the debates ↗</a></article>
-</section>
-</main></body></html>
+<div class="world">
+<div class="sky">
+<button data-note="outcomes" class="island west"><img src="art/sea0.webp" alt="Visit the lighthouse. Did it help?"></button>
+<button data-note="time" class="island east"><img src="art/ai0.webp" alt="Visit the observatory. Whose time did AI save?"></button>
+<svg class="poles" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+<path d="M130 96L172 96L203 173 M395 54L344 54L319 150 M615 69L653 69L697 171 M879 104L837 104L805 178"/>
+<circle cx="203" cy="173" r="4"/><circle cx="319" cy="150" r="4"/><circle cx="697" cy="171" r="4"/><circle cx="805" cy="178" r="4"/>
+</svg>
+<button class="sign" data-note="dora">DORA</button>
+<button class="sign" data-note="outcomes">Did it help?</button>
+<button class="sign" data-note="time">Time saved?</button>
+<button class="sign" data-note="experiments">Pairing</button>
+<button data-note="boat" id="boat" aria-label="What connects the two islands?"><svg viewBox="0 0 70 34" aria-hidden="true"><path d="M3 11L52 20L34 2L18 21L66 10L51 30L19 31Z" fill="#ff7845" stroke="#233c4d" stroke-linejoin="round"/><path d="M34 2L30 20L18 21Z" fill="white" stroke="#233c4d"/><path d="M18 21L66 10L50 30L19 31Z" fill="#ed521c" stroke="#233c4d"/><path d="M4 32h56m-39 2h46" stroke="#386c7b"/></svg></button>
+</div>
+<div class="water">
+<canvas id="tide" aria-hidden="true"></canvas>
+<svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-label="Two islands joined by a single submerged ridge" role="img">
+<defs>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#cceeed"/><stop offset="1" stop-color="#f3faf9"/></linearGradient>
+<pattern id="marks" width="15" height="21" patternUnits="userSpaceOnUse"><path d="M0 7l4-3m6 14l2-2" stroke="#19475c" stroke-width=".8" opacity=".3"/></pattern>
+<path id="ridge" d="M0 129 Q25 125 62 90T130 48L165 0H445C475 9 472 53 512 62S569 98 624 91S687 54 704 47L733 0H1057L1079 31L1090 32Q1145 110 1200 101V270H0Z"/>
+<clipPath id="rock"><use href="#ridge"/></clipPath>
+<g id="shoal" fill="#165367"><path id="fish" d="M0 0q8-5 16 0q-8 6-16 0l-5 4v-8Z"/><use href="#fish" x="28" y="-8"/><use href="#fish" x="17" y="11"/><use href="#fish" x="52" y="4"/></g>
+</defs>
+<path fill="url(#water)" d="M0 0H1200V260H0Z"/>
+<g clip-path="url(#rock)">
+<path fill="#70c6ba" d="M0 0H1200V260H0Z"/>
+<path fill="#249fa3" d="M0 153 Q87 122 161 52T379 30 C469 56 533 119 622 110S810 -23 958 12S1106 140 1200 125V260H0Z"/>
+<path fill="#ffd3a0" d="M0 180C102 154 124 66 264 53S495 152 621 138S785 54 913 42S1092 150 1200 148V260H0Z"/>
+<path fill="#ed7952" d="M0 199C144 145 125 97 260 80S528 182 628 161S811 59 912 69S1109 183 1200 165V260H0Z"/>
+<path fill="#395e77" d="M0 213C135 167 184 75 339 111S502 184 630 180S855 31 993 116S1130 181 1200 182V260H0Z"/>
+<path fill="#15374c" d="M0 245C179 208 184 111 354 146S580 242 739 181S879 113 967 133S1110 205 1200 202V261H0Z"/>
+<use href="#ridge" fill="url(#marks)"/>
+<g fill="none" stroke="#fff" opacity=".66"><path id="line" d="M-10 170C120 122 168 11 329 37S504 137 633 122S812 9 939 27S1113 154 1210 133"/><use href="#line" y="4"/><use href="#line" y="7"/><use href="#line" y="57"/><use href="#line" y="78"/><use href="#line" y="84"/></g>
+</g>
+<use href="#shoal" x="561" y="43"/><use href="#shoal" transform="translate(1143,39) scale(-.65 .65)"/>
+
+<path d="M10 9h75m-54 6h21M477 13h73m56-7h96m-32 9h22M1082 8h85" stroke="white" stroke-width="2"/>
+</svg>
+
+
+
+</div></div>
+
+<canvas id="life" aria-hidden="true"></canvas>
+<button hidden id="less">A bit much, Carlo. Simplify.</button>
+</main>
+<div id="bare" hidden>
+<h1>High-performing engineering teams in the age of AI</h1>
+<p>Two islands. One boat.</p>
+<p>Both islands keep bringing me back to the same question. How do people build technology together, and how does that technology change the way they work together?</p>
+<button id="undo">Too simple. Bring back the islands.</button>
+</div>
+<dialog aria-labelledby="title" aria-describedby="body"><form method="dialog"><button aria-label="Close">×</button></form><small></small><h2 id="title"></h2><p id="body"></p><div></div></dialog>
+<script src="notes.js"></script><script src="tide.js"></script><script src="life.js"></script></html>

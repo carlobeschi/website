@@ -1,0 +1,336 @@
+*{box-sizing:border-box}
+body{margin:auto;color:#132f40;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;padding:0}
+button:hover,a:hover,dialog a,footer button:hover{color:#c9491f}
+:focus-visible{outline:3px dashed #d9521e;outline-offset:4px}
+header,.name{display:flex;align-items:center}
+header{max-width:1480px;margin:auto;padding:clamp(22px,4vh,54px) 6%;justify-content:space-between}
+.name{font-size:23px;font-weight:650;letter-spacing:-1.1px;gap:11px}
+main{max-width:1600px;margin:auto;text-align:center}
+h2{margin:0;font:normal clamp(36px,5.35vw,88px)/1.1 Georgia,serif;letter-spacing:-.055em}
+i{color:#e85923}
+dialog{border:0;width:min(540px,94vw);color:inherit;text-align:left;padding:clamp(28px,5vw,58px);border-top:5px solid #ee612f}
+dialog::backdrop{background:#0c283f99}
+dialog form{position:absolute;right:14px;top:8px;font-size:30px}
+dialog small{font:13px Menlo,monospace;color:#246772}
+dialog h2{font-size:clamp(33px,4vw,48px);margin:25px 0}
+dialog p{line-height:1.6;font-size:18px}
+:root{--head:clamp(56px,12svh,110px)}
+header{height:var(--head);padding-block:0}
+main{min-height:calc(100svh - var(--head) - var(--foot-gap) - 40px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+h1{font:normal min(3.98vw,7.2svh,57px) Georgia,serif;letter-spacing:-.055em;margin:0}
+.bio{display:flex;align-items:center;justify-content:space-evenly;width:100%;flex:1}
+.tree{position:relative;width:min(45vw,64svh);aspect-ratio:1}
+.tree img{width:100%;filter:contrast(1.12);display:block}
+.tree svg{position:absolute;inset:0;stroke:#173449;stroke-width:.28;fill:none;width:100%}
+.tree circle{fill:white;stroke-width:.42}
+.tree button{position:absolute;background:white;padding:6px 10px;font:italic clamp(16px,1.5vw,24px) Georgia,serif;box-shadow:0 2px #ed642c}
+.tree button:nth-of-type(1){left:1%;bottom:72%;transform:rotate(-5deg)}
+.tree button:nth-of-type(2){right:1%;bottom:82%;transform:rotate(4deg)}
+.tree button:nth-of-type(3){left:-1%;bottom:24%;transform:rotate(-3deg)}
+.tree button:nth-of-type(4){right:0;bottom:16%;transform:rotate(4deg)}
+article{width:min(39vw,540px);text-align:left}
+.fragment{font:normal min(2vw,3.35svh)/1.44 Georgia,serif;letter-spacing:-.016em;min-height:7.2em;margin:2.7svh 0 0}
+.turn{display:flex;align-items:center;gap:15px}
+.turn button{font-size:24px;padding:3px}
+.turn small{font:12px Menlo,monospace}
+.cv{border-bottom:1px solid #8aa4ac;padding:6px 0;font-size:clamp(14px,1.2vw,19px)}
+.cv{margin-top:4svh}
+.film{width:min(100%,105svh);background:url(art/film.webp) center/100% 100%;aspect-ratio:7.3;margin:1svh auto 4svh}
+.film div{height:100%;display:grid;grid-template-columns:repeat(8,1fr);padding:2.36% 0;mix-blend-mode:multiply;filter:grayscale(1) sepia(.36)}
+.film img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
+.film div{grid-template-rows:100%}
+@media(max-height:530px) and (orientation:landscape){
+:root{--head:46px}
+.name{font-size:16px}
+.tree{width:60svh}.tree button{font-size:14px;padding:2px 5px}
+.cv{margin-top:0}.fragment{margin:5px 0 0;font-size:clamp(13px,3.35svh,16px)}
+.film{margin:0 auto 1svh;width:92svh}
+article{width:43vw}
+.turn button{font-size:18px}
+}
+@media(max-width:700px) and (orientation:portrait){
+:root{--head:68px}
+header{padding:0 5%}.name{font-size:19px}
+main{height:auto;min-height:calc(100svh - var(--head) - var(--foot-gap) - 40px);gap:12px}
+.bio{flex-direction:column;gap:16px}
+.tree{width:min(79vw,40svh)}
+article{width:86vw;text-align:center}
+h1{font-size:clamp(26px,8.4vw,50px)}
+.fragment{font-size:clamp(17px,4.6vw,24px);min-height:0;margin:12px 0 6px}
+.turn{justify-content:center}
+.cv{margin-top:6px}
+.film{margin-bottom:2svh}
+}
+/* Keep the perforations clear of the prints. */
+.film{position:relative;flex:none}
+.film div{position:absolute;inset:14% 0;height:auto;padding:0}
+.tree img{clip-path:ellipse(49% 47% at 50% 49%)}
+@media(max-height:530px) and (orientation:landscape){
+ .tree{width:56svh}
+ .fragment{min-height:0}
+}
+.cv{display:inline-block}
+footer{max-width:1480px;margin:auto;text-align:right;padding:0 6% var(--foot-gap)}
+footer button{font:13px Menlo,monospace;color:#365669;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.film{margin-bottom:0}
+dialog p{white-space:pre-line;margin-bottom:0}
+dialog form button{min-width:40px;min-height:40px}
+.turn button{min-width:38px;min-height:38px}
+@media(max-height:530px) and (orientation:landscape){
+  .film{width:74svh}
+  .tree{width:52svh}
+  footer button{min-height:32px}
+  main{min-height:calc(100svh - var(--head) - var(--foot-gap) - 32px)}
+}
+@media(max-width:700px) and (orientation:portrait){
+  .bio{justify-content:center}
+  .film{width:100%}
+  dialog p{font-size:16px}
+}
+
+/* Each place has a small image behind its heading, leaving the story on white. */
+dialog[data-place="brescia"]{--scene:url(art/lab.jpg);--tint:#954323}
+dialog[data-place="agile"]{--scene:url(art/summit.jpg);--tint:#245967}
+dialog[data-place="ai"]{--scene:url(art/tree.webp);--tint:#623c29}
+dialog[data-place="cordel"]{--scene:url(art/beach.jpg);--tint:#047465}
+dialog[data-place="london"]{--scene:url(art/london.jpg);--tint:#203e5a}
+dialog[data-place]:not([data-place="credits"]){
+  padding:0;
+  border-top:0;
+  border-bottom:4px solid var(--tint);
+  --inset:clamp(23px,4vw,38px);
+}
+dialog:not([data-place="credits"]) small{
+  display:flex;
+  align-items:flex-end;
+  min-height:clamp(86px,16svh,126px);
+  background:linear-gradient(0deg,var(--tint) 10%,transparent 82%),var(--scene) center / cover;
+  color:white;
+  padding:15px var(--inset);
+}
+dialog:not([data-place="credits"]) h2{font-size:clamp(30px,4vw,42px);margin:26px var(--inset) 0}
+dialog:not([data-place="credits"]) p{margin:16px var(--inset) 30px}
+dialog a:not([hidden]){display:block;margin:-10px var(--inset) 28px;text-decoration:underline;text-underline-offset:4px;color:#17616a}
+dialog form button{background:white;border-radius:50%;line-height:1}
+@media(max-height:530px){
+  dialog:not([data-place="credits"]) small{min-height:65px;padding-right:63px}
+  dialog:not([data-place="credits"]) h2{margin-top:14px;font-size:27px}
+  dialog:not([data-place="credits"]) p{font-size:15px;line-height:1.45;margin-block:10px 20px}
+}
+
+/* Two contact prints. Keep the physical frame sizes close. */
+:root{--head:clamp(48px,8svh,76px)}
+.film{width:min(96%,92svh);aspect-ratio:6.45;margin:0}
+.film div{grid-template-columns:repeat(7,1fr);filter:grayscale(1)}
+.faces img:nth-child(2){object-position:50% 20%}
+@media (hover:hover){
+  @media(prefers-reduced-motion:no-preference){.film div{transition:filter .35s}}
+  .film div:hover{filter:none}
+}
+.tree{width:min(45vw,56svh)}
+.tree button small{display:block;font:12px/1.5 Menlo,monospace;color:#526472}
+@media(orientation:portrait) and (max-width:700px){
+  .tree{width:min(79vw,36svh)}
+  .tree button{font-size:15px;padding:3px 6px}
+  .tree button small{font-size:10px}
+  .film{width:100%}
+}
+@media(orientation:landscape) and (max-height:530px){
+  .film{width:68svh}
+  .tree{width:51svh}
+  .tree button small{font-size:10px}
+}
+/* Keep the original perforations visible. */
+.film div{mix-blend-mode:normal;background:#30241b;gap:3px;inset:14% .5%}
+.faces img:nth-child(2){filter:brightness(1.65)}
+.faces img:nth-child(4){object-position:center 28%}
+@media(max-width:400px) and (max-height:740px) and (orientation:portrait){
+  main{gap:6px}
+  .bio{gap:8px}
+  .fragment{font-size:16px;margin-top:5px}
+  .tree{width:33svh}
+}
+/* Reserve space for Credits even when WebKit wraps the first fragment. */
+@media(max-width:700px) and (orientation:portrait) and (min-height:741px){
+  :root{--head:54px}
+  main{gap:8px}
+  .bio{gap:10px}
+  .tree{width:min(79vw,33svh)}
+  .fragment{margin:8px 0 4px}
+}
+
+.film div:active{filter:none}
+.faces img:nth-child(5){object-position:52% 50%}
+
+.tree button{max-width:56%;line-height:1.08;text-wrap:balance}
+.tree button:nth-of-type(1){left:auto;right:52%;bottom:60%;max-width:51%}
+.tree button:nth-of-type(2){left:51%;right:auto;bottom:63%;max-width:51%}
+.tree button:nth-of-type(3){left:-5%;bottom:33%}
+.tree button:nth-of-type(4){right:5%;bottom:6%}
+.tree button:nth-of-type(5){right:-6%;top:2%;bottom:auto;max-width:45%;transform:rotate(3deg)}
+@media(max-height:530px) and (orientation:landscape), (max-height:740px) and (orientation:portrait){
+ .tree button{font-size:13px;padding:3px 4px}
+}
+
+:root{--foot-gap:max(8px,env(safe-area-inset-bottom))}
+.faces div{grid-template-columns:repeat(6,1fr)}
+@media (hover:hover){
+  .tree button:hover{color:#a83c17;box-shadow:0 3px #e85923}
+  @media (prefers-reduced-motion:no-preference){
+    .tree button{transition:translate .16s,color .16s}
+    .tree button:hover{translate:0 -3px}
+  }
+}
+dialog nav:not([hidden]){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  margin:0 var(--inset);padding:8px 0 12px;border-top:1px solid #cad5d7;
+}
+dialog nav button{
+  display:flex;align-items:center;gap:7px;min-height:44px;
+  text-align:left;font:italic clamp(14px,2vw,17px)/1.25 Georgia,serif;
+  overflow-wrap:anywhere
+}
+#next-story{justify-content:flex-end;text-align:right}
+dialog nav [aria-hidden]{font:20px Georgia,serif;color:var(--tint)}
+@media (orientation:landscape) and (min-height:531px) and (max-height:680px){
+  .tree{width:min(45vw,52svh)}
+}
+
+/* Keep the panel in the shallow banner and the presenter in the film frame. */
+dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-position:center,50% 50%}
+.places img[src="art/summit.jpg"]{object-position:90% 55%}
+
+/* The optional combined view needs room for a second line on short screens. */
+@media(max-height:530px) and (orientation:landscape){
+  .tree button:has(small){font-size:11px;padding:2px 3px}
+  .tree button small{font-size:9px;line-height:1.15}
+  .tree button[data-note="cordel"]:has(small){bottom:52%}
+  .tree button[data-note="ai"]:has(small){max-width:52%}
+}
+
+.today{font-size:clamp(14px,1.14vw,18px);line-height:1.4;color:#385864;margin:1.4svh 0 0;max-width:49ch;text-wrap:balance}
+.fragment{margin-top:1.8svh}
+.cv{margin-top:2svh}
+@media (max-width:700px) and (orientation:portrait){
+  .today{font-size:14px;line-height:1.3;margin:7px auto 0}
+  .fragment{margin:10px 0 2px;line-height:1.32}
+  .bio{gap:6px}
+  .cv{margin-top:0}
+  .tree{width:min(77vw,31svh)}
+}
+@media (max-height:530px) and (orientation:landscape){
+  .today{font-size:12px;line-height:1.25;margin-top:4px}
+  .fragment{margin-top:6px;line-height:1.25}
+  .cv{margin-top:0}
+}
+
+/* A thread through the rings, with a loose end below the bark. */
+.thread{position:absolute;inset:0;pointer-events:none;--red:#be2136}
+.thread svg{stroke-linecap:round;stroke-linejoin:round}
+.thread .target{pointer-events:stroke;stroke:transparent;stroke-width:6;cursor:pointer}
+.thread .edge{stroke:white;stroke-width:1.08}
+.thread .yarn{stroke:var(--red);stroke-width:.62}
+.thread span{position:absolute;bottom:0;left:0;pointer-events:auto;cursor:pointer;
+  color:var(--red);font:italic clamp(15px,1.55vw,24px) Georgia,serif;
+  padding:5px 6px;transform:rotate(-5deg);background:white}
+.thread:hover .yarn,.thread:focus-visible .yarn{stroke-width:.87}
+.thread:hover span,.thread:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .thread .edge,.thread .yarn{stroke-dasharray:1 1;animation:unwind 2.3s ease-out both}
+  @keyframes unwind{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+dialog[data-place="communities"]{--tint:#be2136;width:min(610px,94vw)}
+dialog[data-place="communities"]>small{background:white;color:var(--tint);padding:24px var(--inset) 0;min-height:0}
+dialog[data-place="communities"]>h2{margin-top:10px}
+dialog[data-place="communities"]>p{display:none}
+dialog[data-place="communities"] form{position:sticky;top:8px;right:auto;height:0;text-align:right;margin-right:10px;z-index:1}
+#memories{margin:24px var(--inset) 30px;border-left:1.5px solid var(--tint);padding-left:20px}
+#memories section{position:relative;display:flow-root;padding-bottom:24px}
+#memories section:before{content:"";position:absolute;left:-26px;top:6px;width:8px;height:8px;border-radius:50%;background:white;border:1.5px solid var(--tint)}
+#memories img{width:100%;display:block;height:auto;margin-bottom:15px}
+#memories h3{font:italic clamp(21px,3vw,27px) Georgia,serif;margin:0}
+#memories p{font:16px/1.55 Arial,sans-serif;margin:10px 0 14px}
+#memories a{display:inline-block;margin:0 0 6px}
+#memories .poster{float:right;width:42%;margin:12px 0 6px 14px}
+#memories section:last-child{padding-bottom:0}
+
+/* Five silhouettes, one reading layout. */
+dialog[data-place]:not([data-place="credits"]){
+  max-height:90svh;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  color:#132f40;
+  background-color:#fff;
+}
+dialog[data-place]:not([data-place="credits"]) form{
+  position:sticky;top:10px;right:auto;height:0;
+  text-align:right;margin-right:14px;z-index:2;
+}
+dialog[data-place] form button{box-shadow:0 1px 5px #132f4026}
+dialog[data-place]:not([data-place="credits"]):not([data-place="communities"])>small{
+  padding-right:66px;overflow-wrap:anywhere;min-height:clamp(98px,17svh,145px)
+}
+dialog nav:not([hidden]){padding-bottom:18px}
+dialog nav button{min-width:0}
+
+/* Fortaleza: a soft, uneven outline and the curve of the shoreline. */
+dialog[data-place="cordel"]{
+  border-radius:35% 9% 23% 12% / 15% 8% 9% 12%;
+  --tint:#006451;
+}
+dialog[data-place="cordel"]:not([data-place="credits"])>small{
+  border-radius:0 0 58% 29% / 0 0 22% 10%;
+  padding-bottom:28px;padding-top:56px;
+  background-position:center,center 54%;
+}
+dialog[data-place="cordel"] nav:not([hidden]){padding-bottom:32px}
+
+/* Circolab: cut corners, stepped edges and a thin signal line. */
+dialog[data-place="brescia"]{
+  --tint:#283056;
+  --cut:clamp(32px,9vw,58px);
+  clip-path:polygon(var(--cut) 0,57% 0,calc(57% + 10px) 10px,calc(100% - 84px) 10px,
+    calc(100% - 74px) 0,100% 0,100% 22%,calc(100% - 10px) calc(22% + 10px),
+    calc(100% - 10px) 38%,100% calc(38% + 10px),100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,18px 100%,0 calc(100% - 18px),
+    0 66%,9px calc(66% - 9px),9px 54%,0 calc(54% - 9px),0 var(--cut));
+}
+dialog[data-place="brescia"]:not([data-place="credits"])>small{
+  color:#b3fff0;background-image:linear-gradient(0deg,#19213e 5%,#27165266 78%),var(--scene);
+  border-bottom:3px solid #48e6cf;letter-spacing:.03em;padding-top:56px
+}
+dialog[data-place="brescia"] h2::before{content:"> ";font-family:monospace;color:#7050ad}
+dialog[data-place="brescia"] nav:not([hidden]){padding-bottom:31px}
+dialog[data-place="brescia"] form button{border-radius:0;clip-path:polygon(9px 0,100% 0,100% 31px,31px 100%,0 100%,0 9px)}
+
+/* Development: stepped like a pixel. */
+dialog[data-place="london"]{
+  --px:clamp(7px,2vw,11px);
+  --two:calc(2 * var(--px));--three:calc(3 * var(--px));
+  clip-path:polygon(var(--three) 0,100% 0,100% calc(100% - var(--three)),
+    calc(100% - var(--px)) calc(100% - var(--three)),calc(100% - var(--px)) calc(100% - var(--two)),
+    calc(100% - var(--two)) calc(100% - var(--two)),calc(100% - var(--two)) calc(100% - var(--px)),
+    calc(100% - var(--three)) calc(100% - var(--px)),calc(100% - var(--three)) 100%,
+    0 100%,0 var(--three),var(--px) var(--three),var(--px) var(--two),
+    var(--two) var(--two),var(--two) var(--px),var(--three) var(--px));
+}
+/* Leadership: the arch of a stage. */
+dialog[data-place="agile"]{border-radius:50% 50% 14px 14px / 72px 72px 14px 14px}
+dialog[data-place="agile"]:not([data-place="credits"])>small{
+  min-height:clamp(150px,25svh,192px);background-position:center,center 48%;padding-top:76px
+}
+dialog[data-place="agile"]:not([data-place="credits"]) form{top:34px;margin-right:24px}
+
+/* Humans & AI: one curved side, one angular side. */
+dialog[data-place="ai"]{
+  border-radius:clamp(64px,17vw,108px) 0 0 clamp(64px,17vw,108px);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)
+}
+dialog[data-place="ai"]:not([data-place="credits"])>small{padding-top:68px}
+dialog[data-place="ai"] nav:not([hidden]){padding:8px 6px 34px 16px}
+dialog[data-place="communities"]{border-radius:10px 10px 44px 10px}
+@media(max-height:500px){
+  dialog[data-place="cordel"]{border-radius:70px 18px 46px 22px}
+  dialog[data-place="ai"]{border-radius:52px 0 0 52px}
+}

@@ -1,0 +1,22 @@
+const { test, expect } = require('@playwright/test')
+
+test('v2: follow the thread, visit the islands and enlarge a photograph', async ({ page }) => {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('./v2/')
+  await expect(page.locator('.tree button')).toHaveCount(5)
+  await page.locator('.thread span').click()
+  await expect(page.locator('#memories')).toContainText('ALE Network')
+  await page.locator('dialog form button').click()
+  await expect(page.locator('dialog')).not.toBeVisible()
+  await page.locator('header a[href="now.html"]').click()
+  await expect(page.locator('#tide')).toBeVisible()
+  await page.locator('.sign[data-note="dora"]').click()
+  await expect(page.locator('dialog a')).toHaveText(/slides/)
+  await page.locator('dialog form button').click()
+  await page.locator('header a[href^="more.html"]').click()
+  await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
+  await page.locator('.inline-photo').first().click()
+  await expect(page.locator('dialog img')).toBeVisible()
+  expect(errors).toEqual([])
+})

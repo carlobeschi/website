@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+body{margin:auto;color:#132f40;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;padding:0}
+button:hover,a:hover,dialog a{color:#c9491f}
+:focus-visible{outline:3px dashed #d9521e;outline-offset:4px}
+header,nav,.name,.heads,.sky{display:flex;align-items:center}
+.name{font-size:23px;font-weight:650;letter-spacing:-1.1px;gap:11px}
+nav{gap:clamp(16px,3vw,54px);font:17px Menlo,monospace}
+nav a{position:relative;font-weight:bold}
+section,.island{width:50%}
+h2{margin:0;font:normal clamp(36px,5.35vw,88px)/1.1 Georgia,serif;letter-spacing:-.055em}
+i{color:#e85923}
+.island{display:block;overflow:hidden;mix-blend-mode:multiply}
+.island img{display:block;width:100%;margin-bottom:var(--trim);filter:contrast(1.06);transition:filter .4s}
+.island:hover img{filter:contrast(1.1) saturate(1.6)}
+.west{--trim:-8.6%}.east{--trim:-12.5%}
+#boat{position:absolute;width:9%;left:45.5%;bottom:-3px;padding:10px 1.8% 0;z-index:1}
+#boat svg{display:block;animation:drift 7s ease-in-out infinite alternate;transform-origin:center bottom}
+@keyframes drift{from{transform:translateX(-35%) rotate(-3deg)}to{transform:translateX(35%) rotate(4deg)}}
+.water{position:relative}
+dialog{border:0;width:min(540px,94vw);color:inherit;text-align:left;padding:clamp(28px,5vw,58px);border-top:5px solid #ee612f}
+dialog::backdrop{background:#0c283f99}
+dialog form{position:absolute;right:14px;top:8px;font-size:30px}
+dialog small{font:13px Menlo,monospace;color:#246772}
+dialog h2{font-size:clamp(33px,4vw,48px);margin:25px 0}
+dialog p{line-height:1.6;font-size:18px}
+dialog a{display:inline-block;padding:10px 0;border-bottom:1px solid}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{width:min(1140px,90%);margin:auto;padding:clamp(8px,2.8dvh,26px) 0;border-bottom:1px solid #c7ccc7;justify-content:space-between}
+main{flex:1;width:100%;display:flex;flex-direction:column;text-align:center}
+.heads,.sky{width:min(96%,155dvh,1536px);margin-inline:auto}
+.heads{margin-block:auto;padding-block:1.5dvh}
+.heads h2{font-size:min(4vw,6.4dvh,64px);display:flex;flex-direction:column}
+.sky{position:relative;align-items:end;aspect-ratio:1000/260}
+.water svg{display:block;width:100%;height:min(19dvh,14vw,220px);transform:scaleX(-1)}
+.poles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#173449;stroke-width:1.2}
+.poles circle{fill:white;stroke-width:1.8}
+.sign{position:absolute;transform:translate(-50%,-50%) rotate(var(--tilt));background:white;padding:5px 10px;font:italic min(1.6vw,2.5dvh,24px) Georgia,serif;box-shadow:0 2px #ed642c;white-space:nowrap}
+.sign:hover,.sign:focus-visible{transform:translate(-50%,-50%) rotate(0)}
+.sign[data-note=dora]{left:13%;top:37%;--tilt:-5deg}
+.sign[data-note=outcomes]{left:39.5%;top:21%;--tilt:4deg}
+.sign[data-note=time]{left:61.5%;top:26.5%;--tilt:-4deg}
+.sign[data-note=experiments]{left:88%;top:40%;--tilt:5deg}
+.question small,.question h2{display:none}
+.question p{font:italic clamp(21px,2.3vw,30px)/1.35 Georgia,serif;margin:12px 0}
+@media(max-width:740px){
+.name{font-size:18px}
+.heads h2{font-size:min(5.55vw,6.4dvh)}
+.sign{font-size:clamp(13px,2.6vw,17px);padding:5px 3px}
+#boat{padding:15px 0 2px}
+}
+@media(max-aspect-ratio:4/5){
+.heads{margin:0 auto;padding:0}
+main{justify-content:flex-end}.heads{margin-block:auto}
+.sky{aspect-ratio:1000/440}
+.water svg{height:23dvh}
+.sign[data-note=outcomes]{left:36%}
+.sign[data-note=time]{left:64%}
+}
+@media(prefers-reduced-motion:reduce){#boat svg{animation:none}}
+#life{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.sign,#boat,.heads,header{z-index:3}
+.heads,header{position:relative}
+.water{touch-action:pan-y pinch-zoom}
+#less{position:fixed;z-index:4;left:50%;bottom:max(1.5dvh,env(safe-area-inset-bottom));transform:translateX(-50%) rotate(-1deg);background:#fffdf6;color:#143449;font:italic clamp(16px,1.5vw,23px) Georgia,serif;padding:9px 14px;box-shadow:0 3px #ed642c;white-space:nowrap}
+#less:hover{color:#ad401a}
+#bare{width:min(90%,54ch);margin:auto;padding:2em 0}
+body.plain,body.plain header .pages a,body.plain .name,#bare h1,#bare button{color:black;font:16px/1.55 monospace;letter-spacing:normal}
+#bare h1{font-weight:bold}
+#bare button{text-decoration:underline}
+body.plain main{display:none}
+body.plain header{margin-block:0;border-color:black}
+body.plain header .pages [aria-current]{text-decoration-color:black}
+@media(max-width:440px){body.plain header .pages a,body.plain .name{font-size:13px}}
+#tide{position:absolute;top:-16px;left:0;width:100%;height:25px;pointer-events:none;z-index:1}
+#boat{translate:0 var(--swell,0px)}

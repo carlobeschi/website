@@ -16,17 +16,16 @@ for (const file of base) copyFileSync(file, root + '/' + file)
 // The preview shares the production tree and film assets, with its own entry pages.
 mkdirSync(root + '/v2/art', { recursive: true })
 for (const file of base) {
-  if (file !== 'index.html') copyFileSync(file, root + '/v2/' + file)
+  if (file.startsWith('art/')) copyFileSync(file, root + '/v2/' + file)
 }
 for (const file of [
-  'index.html', 'now.html', 'more.html', 'pages.css', 'album.js',
+  'index.html', 'now.html', 'more.html', 'pages.css', 'me.html',
+  'site.css', 'site.js', 'islands.css', 'notes.js', 'life.js', 'tide.js',
+  'art/ai0.webp', 'art/ai1.webp', 'art/sea0.webp', 'art/sea3.webp',
   'art/20131207-copertina-scrum.webp',
   'art/20170510_145911.webp',
   'art/20170615_121431.webp',
   'art/DSC04430.webp',
   'art/awa-feedback.webp',
-  'art/partners.webp',
-  'art/portrait-asos.webp',
   'art/tv-more.webp',
-  'art/who-am-i.webp',
 ]) copyFileSync('v2/' + file, root + '/v2/' + file)
