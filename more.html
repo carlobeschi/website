@@ -11,7 +11,7 @@
 .play{z-index:1;width:16%;aspect-ratio:1;display:grid;place-items:center;background:#d9511f;border-radius:50%;color:white;font-size:clamp(18px,2vw,32px);padding-left:1%;box-shadow:0 2px 16px #1114}
 .panel{width:16%;padding:3% 0;display:flex;flex-direction:column;align-items:center;gap:6%;background:linear-gradient(120deg,#dbc8a5,#b59970);box-shadow:0 0 0 3px #462614,inset 0 0 8px #674827;border-radius:6px}
 .knob{width:65%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#35332e 55%,transparent 56%),repeating-conic-gradient(#28241f 0 5deg,#806e53 5deg 9deg);box-shadow:0 3px 4px #372313;position:relative}.knob:after{content:"";position:absolute;inset:12% 45%;background:#d7c9a9;transform:rotate(33deg);border-radius:5px}.knob+button:after{transform:rotate(-48deg)}.panel div{width:73%;flex:1;background:radial-gradient(#382d22 35%,transparent 42%) 0 0/5px 5px}
-small,.filter,.links,.year{font:13px Menlo,monospace}.tag{color:#246564;letter-spacing:.06em;text-transform:uppercase}h1,h2,h3,p{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(44px,5vw,74px);letter-spacing:-.055em;line-height:1;margin:22px 0}p{font-size:clamp(18px,1.6vw,23px);line-height:1.46;margin:0 0 22px}.watch{color:#a63a11;border-bottom:1px solid;padding-bottom:5px}.controls{margin-top:30px}.controls button{font-size:31px}.controls em{margin-left:10px;transform:rotate(-5deg);color:#22635f;font:20px 'Bradley Hand','Segoe Print',Georgia}
+small,.filter,.links,.year{font:13px Menlo,monospace}.tag{color:#246564;letter-spacing:.06em;text-transform:uppercase}h1,h2,h3,p{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(44px,5vw,74px);letter-spacing:-.055em;line-height:1;margin:22px 0}p{font-size:clamp(18px,1.6vw,23px);line-height:1.46;margin:0 0 22px}.watch,.vimeo{color:#a63a11;border-bottom:1px solid;padding-bottom:5px}.controls{margin-top:30px}.controls button{font-size:31px}.controls em{margin-left:10px;transform:rotate(-5deg);color:#22635f;font:20px 'Bradley Hand','Segoe Print',Georgia}
 section{border-top:1px solid var(--line);padding:32px 0 70px}h2{font-size:42px;margin:0;letter-spacing:-2px}.filter{flex-wrap:wrap;gap:15px}.filter button{padding:10px 0;border-bottom:2px solid transparent}.filter .on{border-color:var(--o)}.row{border-bottom:1px solid var(--line);padding:22px 0}.year{color:#246564;width:54px}.links{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;color:#235d5b}h3{font-size:24px;margin:0 0 5px}.bar{margin-bottom:14px}.row small{color:#53666b}
 @media(max-width:760px){.hero{display:flex;flex-direction:column;padding:58px 0 32px;gap:46px}.tv{width:94%;max-width:450px}.copy{width:100%}.screen{border-width:3px}.case{gap:4%}.bar{align-items:start;flex-direction:column;gap:5px}.row{display:grid;grid-template-columns:44px 1fr;gap:12px}.links{grid-column:2;margin:0}h3{font-size:21px}.jump{font-size:16px}.controls{margin-top:18px}.filter{gap:13px}.controls em{font-size:17px}header a:first-child{font-size:20px}}
 .screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:black}
@@ -76,7 +76,7 @@ main{position:relative;isolation:isolate}
 </svg>
 <div class=hero><div class=tv><svg viewBox="0 0 300 80" aria-hidden=true><path d="M21 7L157 84L271 16" fill="none" stroke="#3c3933" stroke-width="4"/><g fill="#342e22"><circle cx="21" cy="7" r="6"/><circle cx="271" cy="16" r="6"/><ellipse cx="156" cy="83" rx="32" ry="10"/></g></svg>
 <div class=case><div class=screen role=button tabindex=0><img alt=""><span class=play>▶</span></div><div class=panel><button class=knob aria-label="Next channel" onclick="tune(1)"></button><button class=knob aria-label="Previous channel" onclick="tune(-1)"></button><div></div></div></div></div>
-<div class=copy><div aria-live=polite><small class=tag></small><h1></h1><p></p><button class=watch></button><a hidden class=source target=_blank rel=noopener>Original ↗</a></div><div class=controls><button onclick="tune(-1)" aria-label="Previous fragment">←</button><small></small><button onclick="tune(1)" aria-label="Next fragment">→</button><em>↜ change channel</em></div></div></div>
+<div class=copy><div aria-live=polite><small class=tag></small><h1></h1><p></p><button class=watch></button><a class=vimeo hidden target=_blank rel=noopener></a><a hidden class=source target=_blank rel=noopener>Original ↗</a></div><div class=controls><button onclick="tune(-1)" aria-label="Previous fragment">←</button><small></small><button onclick="tune(1)" aria-label="Next fragment">→</button><em>↜ change channel</em></div></div></div>
 
 <section id=index><h2>Mostly talks. <i>I do listen, too.</i></h2>
 <div id="rows">
@@ -153,8 +153,30 @@ function drawCable(){
 const cableLayout = new ResizeObserver(drawCable)
 for(const element of ['.hero','.tv','#index h2']) cableLayout.observe($(element))
 
-function tune(d){stopTV();n=(n+d+3)%3;let [tag,title,copy,time,url,img]=clips[n];$('.hero .tag').textContent=tag;$('h1').innerHTML=title;$('.tv').dataset.channel=n;$('p').textContent=copy;$('.watch').textContent='Watch from '+time;$('.source').href=url;$('.screen').setAttribute('aria-label','Play '+tag);$('img').src=img;$('.hero .controls small').textContent='0'+(n+1)+' / 03';$('.knob').style.transform='rotate('+n*70+'deg)'}
-const tv=$('.screen'), watch=$('.watch')
+const tv=$('.screen'), watch=$('.watch'), vimeoLink=$('.vimeo')
+function tune(d){
+ stopTV()
+ n=(n+d+clips.length)%clips.length
+ const [tag,title,copy,time,url,img]=clips[n]
+ $('.hero .tag').textContent=tag
+ $('h1').innerHTML=title
+ $('.tv').dataset.channel=n
+ $('p').textContent=copy
+ // The Pavia recordings are public on Vimeo but disallow third-party embeds.
+ const onVimeo=new URL(url).hostname==='vimeo.com'
+ watch.hidden=onVimeo
+ watch.textContent='Watch from '+time
+ vimeoLink.hidden=!onVimeo
+ if(onVimeo){
+   vimeoLink.href=url
+   vimeoLink.textContent='Watch on Vimeo from '+time+' ↗'
+ }
+ tv.setAttribute('role',onVimeo?'link':'button')
+ tv.setAttribute('aria-label',onVimeo?'Watch '+tag+' on Vimeo (opens in a new tab)':'Play '+tag)
+ tv.querySelector('img').src=img
+ $('.hero .controls small').textContent='0'+(n+1)+' / 03'
+ $('.knob').style.transform='rotate('+n*70+'deg)'
+}
 function stopTV(){
  tv.querySelector('iframe,video')?.remove()
  tv.classList.remove('active')
@@ -166,14 +188,14 @@ function stopTV(){
 function playTV(url,label){
  stopTV()
  const src=new URL(url)
- const vimeo=src.hostname==='vimeo.com'
+ watch.hidden=false
+ vimeoLink.hidden=true
  const frame=document.createElement('iframe')
  frame.title=label
  frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media'
  frame.allowFullscreen=true
  frame.referrerPolicy='strict-origin-when-cross-origin'
- frame.src=vimeo ? 'https://player.vimeo.com/video/'+src.pathname.slice(1)+'?autoplay=1&dnt=1&playsinline=1'+src.hash :
- 'https://www.youtube-nocookie.com/embed/'+src.searchParams.get('v')+'?autoplay=1&playsinline=1&start='+(parseInt(src.searchParams.get('t'))||0)
+ frame.src='https://www.youtube-nocookie.com/embed/'+src.searchParams.get('v')+'?autoplay=1&playsinline=1&start='+(parseInt(src.searchParams.get('t'))||0)
  tv.removeAttribute('role')
  tv.removeAttribute('tabindex')
  tv.classList.add('active')
@@ -181,8 +203,17 @@ function playTV(url,label){
  $('.source').href=url
  $('.source').hidden=false
  watch.textContent='Stop playback'
+ if(document.activeElement===tv || document.activeElement===document.body)watch.focus({preventScroll:true})
 }
-function toggle(){if(tv.querySelector('iframe,video')){tune(0);return}playTV(clips[n][4],clips[n][0])}
+function toggle(){
+ if(tv.querySelector('iframe,video')){
+   tune(0)
+   if(!vimeoLink.hidden)vimeoLink.focus({preventScroll:true})
+   return
+ }
+ if(!vimeoLink.hidden){vimeoLink.click();return}
+ playTV(clips[n][4],clips[n][0])
+}
 watch.onclick=toggle
 tv.onclick=toggle
 tv.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}}
@@ -205,7 +236,7 @@ $('#rows').onclick=e=>{
    }
    const row=el.closest('.row')
    const [heading,alt,caption]=pieces[el.pathname.split('/').pop()] || [
-     row.querySelector('h3').textContent,el.querySelector('img').alt,
+     row.querySelector('h3').textContent,pictureDescriptions[el.pathname.split('/').pop()] || el.querySelector('img').alt,
      row.querySelector('time').textContent+' · '+row.querySelector('small').textContent
    ]
    $('#piece').textContent=heading
@@ -216,7 +247,7 @@ $('#rows').onclick=e=>{
    exhibit.showModal()
    return
  }
- if(!el || !['www.youtube.com','vimeo.com'].includes(el.hostname) || e.ctrlKey||e.metaKey)return
+ if(!el || el.hostname!=='www.youtube.com' || e.ctrlKey||e.metaKey)return
  e.preventDefault()
  const row=el.closest('.row')
  const title=row.querySelector('h3').textContent
@@ -230,16 +261,30 @@ $('#rows').onclick=e=>{
  watch.focus({preventScroll:true})
 }
 tune(0)
+const pictureDescriptions={
+ 'who-agile.jpg':'Carlo resting his chin on both hands on the cover of Who is Agile? episode 137.',
+ 'summit.jpg':'Four panellists seated on stage under a purple backdrop at the Employee Engagement Summit.',
+ 'polimi.jpg':'Treatwell case study slide on using company values to address intercultural challenges.',
+ 'roundabout.jpg':'Two speaker portraits beside the question “Can you be an Agile purist in the modern day workplace?”',
+ 'bryce.jpg':'Carlo and Bryce Tubbs smiling on a split-screen video call.',
+ 'agile-delivery.jpg':'Agile at ASOS title slide crediting Paul Taylor and Carlo Beschi.',
+ 'cobox.jpg':'Co-Box title slide for day three of Agile Project Management, May 2015.',
+ 'distributed.jpg':'A man at a laptop in front of a wall covered in diagrams and equations.',
+ 'analogies.jpg':'A slide asking what trains, bars, kitchens and highways can tell us about work flow.',
+ 'wordcamp.jpg':'An audience in colourful chairs facing the projection screen at WordCamp Milano.',
+ 'coach-camp.jpg':'A blue sticky note reading “Back from ACC (2nd Agile Night in Brescia)”.',
+ 'riders.jpg':'Riders.dk slide about BuddyPress, 5,000 surfers and a happy community.'
+}
 function renderList(items){
   return items.map(([year,title,desc,links])=>{
     const media=Object.entries(links).map(([label,url])=>{
       if(label==='Manchester')return '<a data-picture href="'+url+'" aria-haspopup="dialog">Manchester</a>'
       if(label==='Photo'||label==='London'){
         const city=label==='London'?'London':''
-        return '<a class="inline-photo" href="'+url+'" aria-haspopup="dialog"><img loading="lazy" src="'+url+'" alt="'+(city?'':title+' · '+year)+'">'+city+'</a>'
+        return '<a class="inline-photo" href="'+url+'" aria-haspopup="dialog"><img loading="lazy" src="'+url+'" alt="'+(city?'':'Enlarge image: '+title+' · '+year)+'">'+city+'</a>'
       }
-      const video=/^https:\/\/(www\.youtube\.com|vimeo\.com)\//.test(url)
-      return '<a target="_blank" rel="noopener" href="'+url+'">'+label+(video?' ▶':' ↗')+'</a>'
+      const video=url.startsWith('https://www.youtube.com/')
+      return '<a target="_blank" rel="noopener" aria-label="'+label+' · '+year+' · '+title.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" href="'+url+'">'+label+(video?' ▶':' ↗')+'</a>'
     }).join('')
     return '<div class="row"><time class="year">'+year+'</time><div><h3>'+title+'</h3><small>'+desc+'</small></div><div class="links">'+media+'</div></div>'
   }).join('')
