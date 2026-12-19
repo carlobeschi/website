@@ -329,7 +329,7 @@ article h1 span{color:#e85923}
 #print img[src="art/mug.jpg"]{filter:brightness(1.65)}
 #print img[src="art/smile.jpg"]{width:245px}
 #print img[src="art/workshop.jpg"]{width:min(220px,35svh)}
-#print figcaption{width:0;min-width:100%;text-align:center;font:italic 19px/1.25 Georgia,serif;padding:15px 5px 6px}
+#print figcaption{width:0;min-width:100%;text-align:center;font:italic 16px/1.25 Georgia,serif;padding:15px 5px 6px}
 #print-detail{display:block;font:13px/1.4 Menlo,monospace;color:#246772;text-align:center;max-width:78vw;margin:0 auto 5px}
 #print-detail:empty{display:none}
 #print form{right:6px;top:6px}
