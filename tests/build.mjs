@@ -28,4 +28,5 @@ for (const file of [
   'art/DSC04430.webp',
   'art/awa-feedback.webp',
   'art/tv-more.webp',
+  'attic.html', 'art/cadorna.jpg', 'art/books-pig.jpg', 'art/grembiuli.jpg', 'art/pendolo.jpg',
 ]) copyFileSync('v2/' + file, root + '/v2/' + file)

@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test')
 
-test('v2: follow the thread, visit the islands and enlarge a photograph', { tag: '@quick' }, async ({ page }) => {
+test('v2: visit the islands, enlarge a photograph and find the attic', { tag: '@quick' }, async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
@@ -8,9 +8,6 @@ test('v2: follow the thread, visit the islands and enlarge a photograph', { tag:
   await expect(page.locator('.tree button')).toHaveCount(5)
   await page.locator('.tree button[data-note="cordel"]').click()
   await expect(page.locator('dialog a:visible')).toHaveCount(2)
-  await page.locator('dialog form button').click()
-  await page.locator('.thread span').click()
-  await expect(page.locator('#memories')).toContainText('ALE Network')
   await page.locator('dialog form button').click()
   await expect(page.locator('dialog')).not.toBeVisible()
   await page.locator('header a[href="now.html"]').click()
@@ -22,5 +19,8 @@ test('v2: follow the thread, visit the islands and enlarge a photograph', { tag:
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
   await page.locator('.inline-photo').first().click()
   await expect(page.locator('dialog img')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.locator('a[href="attic.html"]').click()
+  await expect(page.locator('#communities')).toContainText('ALE Network')
   expect(errors).toEqual([])
 })

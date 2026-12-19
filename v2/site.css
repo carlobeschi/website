@@ -18,7 +18,7 @@ dialog p{line-height:1.6;font-size:18px}
 :root{--head:clamp(56px,12svh,110px)}
 header{height:var(--head);padding-block:0}
 main{min-height:calc(100svh - var(--head) - var(--foot-gap) - 40px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
-h1{font:normal min(3.98vw,7.2svh,57px) Georgia,serif;letter-spacing:-.055em;margin:0}
+h1{font:normal min(3.25vw,7.2svh,45px) Georgia,serif;letter-spacing:-.045em;margin:0}
 .bio{display:flex;align-items:center;justify-content:space-evenly;width:100%;flex:1}
 .tree{position:relative;width:min(45vw,64svh);aspect-ratio:1}
 .tree img{width:100%;filter:contrast(1.12);display:block}
@@ -56,7 +56,7 @@ main{height:auto;min-height:calc(100svh - var(--head) - var(--foot-gap) - 40px);
 .bio{flex-direction:column;gap:16px}
 .tree{width:min(79vw,40svh)}
 article{width:86vw;text-align:center}
-h1{font-size:clamp(26px,8.4vw,50px)}
+h1{font-size:7.15vw}
 .fragment{font-size:clamp(17px,4.6vw,24px);min-height:0;margin:12px 0 6px}
 .turn{justify-content:center}
 .cv{margin-top:6px}
@@ -225,36 +225,6 @@ dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-p
   .cv{margin-top:0}
 }
 
-/* A thread through the rings, with a loose end below the bark. */
-.thread{position:absolute;inset:0;pointer-events:none;--red:#be2136}
-.thread svg{stroke-linecap:round;stroke-linejoin:round}
-.thread .target{pointer-events:stroke;stroke:transparent;stroke-width:6;cursor:pointer}
-.thread .edge{stroke:white;stroke-width:1.08}
-.thread .yarn{stroke:var(--red);stroke-width:.62}
-.thread span{position:absolute;bottom:0;left:0;pointer-events:auto;cursor:pointer;
-  color:var(--red);font:italic clamp(15px,1.55vw,24px) Georgia,serif;
-  padding:5px 6px;transform:rotate(-5deg);background:white}
-.thread:hover .yarn,.thread:focus-visible .yarn{stroke-width:.87}
-.thread:hover span,.thread:focus-visible span{text-decoration:underline;text-underline-offset:4px}
-@media(prefers-reduced-motion:no-preference){
-  .thread .edge,.thread .yarn{stroke-dasharray:1 1;animation:unwind 2.3s ease-out both}
-  @keyframes unwind{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-}
-dialog[data-place="communities"]{--tint:#be2136;width:min(610px,94vw)}
-dialog[data-place="communities"]>small{background:white;color:var(--tint);padding:24px var(--inset) 0;min-height:0}
-dialog[data-place="communities"]>h2{margin-top:10px}
-dialog[data-place="communities"]>p{display:none}
-dialog[data-place="communities"] form{position:sticky;top:8px;right:auto;height:0;text-align:right;margin-right:10px;z-index:1}
-#memories{margin:24px var(--inset) 30px;border-left:1.5px solid var(--tint);padding-left:20px}
-#memories section{position:relative;display:flow-root;padding-bottom:24px}
-#memories section:before{content:"";position:absolute;left:-26px;top:6px;width:8px;height:8px;border-radius:50%;background:white;border:1.5px solid var(--tint)}
-#memories img{width:100%;display:block;height:auto;margin-bottom:15px}
-#memories h3{font:italic clamp(21px,3vw,27px) Georgia,serif;margin:0}
-#memories p{font:16px/1.55 Arial,sans-serif;margin:10px 0 14px}
-#memories a{display:inline-block;margin:0 0 6px}
-#memories .poster{float:right;width:42%;margin:12px 0 6px 14px}
-#memories section:last-child{padding-bottom:0}
-
 /* Five silhouettes, one reading layout. */
 dialog[data-place]:not([data-place="credits"]){
   max-height:90svh;
@@ -268,7 +238,7 @@ dialog[data-place]:not([data-place="credits"]) form{
   text-align:right;margin-right:14px;z-index:2;
 }
 dialog[data-place] form button{box-shadow:0 1px 5px #132f4026}
-dialog[data-place]:not([data-place="credits"]):not([data-place="communities"])>small{
+dialog[data-place]:not([data-place="credits"])>small{
   padding-right:66px;overflow-wrap:anywhere;min-height:clamp(98px,17svh,145px)
 }
 dialog nav:not([hidden]){padding-bottom:18px}
@@ -329,7 +299,6 @@ dialog[data-place="ai"]{
 }
 dialog[data-place="ai"]:not([data-place="credits"])>small{padding-top:68px}
 dialog[data-place="ai"] nav:not([hidden]){padding:8px 6px 34px 16px}
-dialog[data-place="communities"]{border-radius:10px 10px 44px 10px}
 @media(max-height:500px){
   dialog[data-place="cordel"]{border-radius:70px 18px 46px 22px}
   dialog[data-place="ai"]{border-radius:52px 0 0 52px}
@@ -350,3 +319,12 @@ main{position:relative;isolation:isolate}
 }
 .tree button[data-note]:is(:hover,:focus-visible)::after{transform:translateY(-50%) rotate(6deg) scale(1.16)}
 @media(prefers-reduced-motion:no-preference){.tree button[data-note]::after{transition:transform .18s}}
+
+/* Prints from the 2012 archive. */
+.desk{display:none}
+dialog[data-place="london"] .desk{display:flex;align-items:center;gap:18px;margin:0 var(--inset) 30px}
+.desk img{width:46%;max-width:185px;transform:rotate(-3deg);box-shadow:0 4px 10px #15364b27}
+.desk figcaption{font:italic 19px/1.2 Georgia,serif}
+.desk figcaption span{display:block;font:13px/1.4 Menlo,monospace;margin-top:6px}
+
+article h1 span{color:#e85923}

@@ -21,21 +21,22 @@ header .pages a:hover,header .pages [aria-current]{color:#b54018;text-decoration
 }
 .photo .hero{padding-top:clamp(24px,5vh,65px)}
 @media(min-width:761px){.now figure{width:min(100%,385px);justify-self:center}.now img{height:auto}}
-.row details{max-width:640px;margin-top:10px}
-.row summary{font:14px Menlo,monospace;color:#22635f;cursor:pointer}
-.row details p{font:18px/1.5 Georgia;margin:14px 0 0}
 .list-intro{font:italic 19px Georgia,serif;margin:8px 0 16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .inline-photo{cursor:zoom-in}
 dialog img{cursor:zoom-out}
+.row .year{flex:none}
+.row small{line-height:1.5}
+.row .links:empty{display:none}
 .links{align-items:center}
+@media(min-width:761px){.row .links{flex:none}}
+@media(max-width:760px){.row .year{align-self:start;padding-top:5px}}
 .links .inline-photo{border:none;padding:0}
 .inline-photo[hidden]{display:none}
-.inline-photo img{display:block;width:clamp(140px,17vw,200px);height:auto;border:5px solid white;box-shadow:0 2px 6px #132f4026;transform:rotate(-2deg)}
+.inline-photo img{display:block;width:clamp(78px,9vw,108px);height:auto;border:3px solid white;box-shadow:0 2px 6px #132f4026;transform:rotate(-2deg)}
 .inline-photo:hover img{transform:rotate(0)}
 
 .hero{row-gap:18px}
-.hero .copy{grid-column:2;grid-row:1 / span 2}
-.hero .telly-list{grid-column:1;grid-row:2;justify-self:center;align-self:center;font-size:clamp(14px,1.2vw,19px);padding:6px 0;border-bottom:1px solid #8aa4ac}
+.hero .copy{grid-column:2;grid-row:1}
 @media(max-width:760px){.hero .copy{margin-top:22px}}
 
 header .pages a{white-space:nowrap}
@@ -44,8 +45,8 @@ header .pages strong{font-weight:700}
 header .pages b{color:#8a7770;font:700 17px Georgia,serif}
 body.plain header .pages b{color:black}
 @media(max-width:640px){
-  :root{--head:80px}
-  body header{flex-direction:column;justify-content:center;gap:2px;min-height:80px;padding-block:6px}
+  :root{--head:58px}
+  body header{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding-block:6px}
   header .pages{font-size:clamp(12px,3.75vw,15px);gap:clamp(4px,1.45vw,9px)}
   body.plain header .pages a{font-size:inherit}
 }
@@ -76,8 +77,6 @@ body.plain header .pages b{color:black}
   .tree :is([data-ring="london"],[data-note="london"]){--when:.82s}
   .tree :is([data-ring="agile"],[data-note="agile"]){--when:1.02s}
   .tree :is([data-ring="ai"],[data-note="ai"]){--when:1.22s}
-  .tree .thread :is(.edge,.yarn){animation-delay:.82s;animation-duration:2.25s}
-  .thread span{animation:expose .5s 2.43s backwards}
 
   @keyframes landfall {from{clip-path:inset(100% 0 0);opacity:.3}to{clip-path:inset(0);opacity:1}}
   .west img{animation:landfall 1.75s cubic-bezier(.22,.65,.35,1) backwards}
@@ -93,9 +92,8 @@ body.plain header .pages b{color:black}
   }
   .tv .screen img{animation:warm-up 1.55s ease-in-out backwards}
   .tv .screen .play{animation:expose .38s 1.4s backwards}
-  .hero .telly-list{animation:expose .6s 1.15s backwards}
-  .tree button:focus-visible,.thread:focus-visible span,.sky button:focus-visible,
-  .hero .telly-list:focus-visible,.screen:focus-visible .play{animation:none}
+  .tree button:focus-visible,.sky button:focus-visible,
+  .screen:focus-visible .play{animation:none}
 }
 
 .island{position:relative}
@@ -105,3 +103,5 @@ body.plain header .pages b{color:black}
   header .pages,body.plain header .pages a{font-size:13px}
   header .pages{gap:7px}
 }
+
+body header{justify-content:center}

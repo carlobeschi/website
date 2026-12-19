@@ -1,5 +1,4 @@
 const notes = {
-  communities: ['Communities', 'A common thread.', ''],
   brescia: ['Brescia & Bologna  /  Early 2000s', 'Word of mouth.', 'At Circolab, a hacklab in Brescia, we installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.\n\nAt Indymedia Italia anyone could publish a story. Who chose the lead stories? We wrote them together and agreed on them by email. I wrote my thesis on citizen journalism from inside that collective.'],
   cordel: ['Fortaleza  /  Mid-2000s', 'Caboclo roceiro', 'I used to write poetry. In Brazil I spent three years at the Federal University of Ceará studying oral traditions and literatura de cordel.\n\nHow do you say Caboclo roceiro in Italian? I went with Contadino del deserto. I translated several of Patativa do Assaré’s poems and wrote an essay about those choices.'],
   london: ['Brescia, Milan & London  /  2000s onwards', 'Loans, clothes and haircuts.', 'I started out writing software in Brescia. At DevSum and Casa.it, I went from writing code to leading teams and managing technical programmes.\n\nIn London I coached teams through an agile transformation at 4finance (loans), worked on software delivery at ASOS (clothes) and helped connect salons to the Treatwell marketplace (haircuts).'],
@@ -26,7 +25,6 @@ function showNote(key) {
   modal.querySelector('h2').textContent = title
   modal.querySelector('p').textContent = text
   modal.dataset.place = key
-  modal.querySelector('#memories').hidden = key !== 'communities'
   for (const link of modal.querySelectorAll('a[data-story]')) {
     link.hidden = link.dataset.story !== key
   }
@@ -47,7 +45,6 @@ function showNote(key) {
 }
 
 const storyHashes = new Map([
-  ['communities', '#communities'],
   ['brescia', '#media-activism'], ['cordel', '#literature'],
   ['london', '#software-engineering'], ['agile', '#agile'], ['ai', '#humans-and-ai']
 ])
@@ -63,7 +60,7 @@ function openStory(key) {
 }
 
 function syncStory() {
-  if (location.hash === '#communities') return showNote('communities')
+  if (location.hash === '#communities') return location.replace('attic.html#communities')
   const story = themes.find(t => storyHashes.get(t.key) === location.hash)
   if (story) showNote(story.key)
   else if (modal.open) modal.close()
@@ -77,11 +74,7 @@ modal.addEventListener('close', () => {
   if (history.state?.fromTree) history.back()
   else history.replaceState(null, '', location.pathname + location.search)
 })
-document.querySelector('.thread').addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  event.preventDefault()
-  openStory('communities')
-})
+
 window.addEventListener('hashchange', syncStory)
 syncStory()
 modal.addEventListener('keydown', event => {
