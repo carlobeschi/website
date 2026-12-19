@@ -1,6 +1,7 @@
 const { defineConfig } = require('@playwright/test')
 
 module.exports = defineConfig({
+  grep: process.env.QUICK === '1' ? /@quick/ : undefined,
   testDir: 'tests',
   reporter: 'list',
   forbidOnly: !!process.env.CI,
@@ -11,7 +12,7 @@ module.exports = defineConfig({
   },
   projects: [
     { name: 'desktop', use: { browserName: 'chromium', viewport: { width: 1440, height: 900 } } },
-    { name: 'mobile', use: { browserName: 'webkit', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
+    { name: 'mobile', use: { browserName: process.env.QUICK === '1' ? 'chromium' : 'webkit', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
     { name: 'landscape', use: { browserName: 'chromium', viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true } }
   ],
   webServer: {

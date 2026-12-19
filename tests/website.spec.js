@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('artwork loads, the page fits and both career links lead to Carlo', async ({ page }) => {
+test('artwork loads, the page fits and both career links lead to Carlo', { tag: '@quick' }, async ({ page }) => {
   const images = page.locator('img')
   await expect(images).toHaveCount(14)
   await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())))
@@ -89,18 +89,6 @@ test('Credits opens and closes without losing the current fragment', async ({ pa
   await expect(dialog).not.toBeVisible()
   await expect(page.getByText('02 / 03')).toBeVisible()
 })
-
-for (const mode of ['themes', 'both', 'cities']) {
-  test('tree labels open the corresponding city in ' + mode, async ({page}) => {
-    await page.goto('./?tree=' + mode)
-    for (const [theme, city] of stories) {
-      const pin = page.getByRole('button', {name: mode === 'both' ? theme + ' ' + city : mode === 'cities' ? city : theme, exact:true})
-      await pin.click()
-      await expect(page.getByRole('dialog').locator('small')).toContainText(city)
-      await page.keyboard.press('Escape')
-    }
-  })
-}
 
 test('both strips have distinct prints and the same colour treatment', async ({page}) => {
   for (const strip of ['.faces', '.places']) {

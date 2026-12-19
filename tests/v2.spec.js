@@ -1,10 +1,14 @@
 const { test, expect } = require('@playwright/test')
 
-test('v2: follow the thread, visit the islands and enlarge a photograph', async ({ page }) => {
+test('v2: follow the thread, visit the islands and enlarge a photograph', { tag: '@quick' }, async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
+  page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
   await page.goto('./v2/')
   await expect(page.locator('.tree button')).toHaveCount(5)
+  await page.locator('.tree button[data-note="cordel"]').click()
+  await expect(page.locator('dialog a:visible')).toHaveCount(2)
+  await page.locator('dialog form button').click()
   await page.locator('.thread span').click()
   await expect(page.locator('#memories')).toContainText('ALE Network')
   await page.locator('dialog form button').click()

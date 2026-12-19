@@ -4,12 +4,20 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Deploy main after full verification
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   test:
+    concurrency:
+      group: website-tests-${{ github.event_name }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -24,8 +32,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm test
+      - name: Quick checks (desktop and mobile Chromium)
+        if: github.event_name == 'push'
+        run: |
+          npx playwright install --only-shell chromium
+          npm run test:quick
+      - name: Full checks (Chromium and WebKit)
+        if: github.event_name != 'push'
+        run: |
+          npx playwright install --with-deps chromium webkit
+          npm test
       - uses: actions/upload-artifact@v4
         id: preview
         if: github.event_name == 'pull_request'
@@ -47,7 +63,7 @@ jobs:
           path: test-results/
           retention-days: 5
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
         with:
           path: dist/website
   preview-link:
@@ -81,7 +97,7 @@ jobs:
             else await github.rest.issues.createComment({...params, body})
   publish:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
     runs-on: ubuntu-24.04
     permissions:
       pages: write

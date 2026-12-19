@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build": "node tests/build.mjs",
-    "test": "npm run build && playwright test"
+    "test": "npm run build && playwright test",
+    "test:quick": "npm run build && QUICK=1 playwright test --project=desktop --project=mobile"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2"
