@@ -1,13 +1,8 @@
 .jigsaw{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1.55;filter:drop-shadow(0 12px 22px #102a3b42);container-type:inline-size}
-.jigsaw .tile{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:center;color:#17394b;text-decoration:none;border:none;padding:0 14%;transition:translate .22s;min-width:0;isolation:isolate}
+.jigsaw .tile{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:center;color:#17394b;text-decoration:none;border:none;padding:0 14%;min-width:0;isolation:isolate}
 .tile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
-.tile path{fill:var(--paper);stroke:white;stroke-width:2;vector-effect:non-scaling-stroke}
-.tile:nth-child(1){--paper:#d7eeea;--tone:#11605e;--move:-5px -5px}
-.tile:nth-child(2){--paper:#ffe2d0;--tone:#ac3e19;--move:5px -5px}
-.tile:nth-child(3){--paper:#deebf6;--tone:#1c547a;--move:-5px 5px}
-.tile:nth-child(4){--paper:#fff0c6;--tone:#884217;--move:5px 5px}
-.tile:is([aria-current],:hover,:focus-visible){z-index:2;translate:var(--move);filter:drop-shadow(0 5px 5px #15364b42)}
-.tile:is([aria-current],:hover,:focus-visible) path{stroke:var(--tone);stroke-width:2.2}
+.tile path{fill:#faf8f1;stroke:#17394b;stroke-width:1;vector-effect:non-scaling-stroke}
+.tile:is(:hover,:focus-visible) path{fill:#e3efeb}
 .reader{font:clamp(18px,2vw,21px)/1.6 Georgia,serif;width:min(87%,665px);margin:0 auto;padding:30px 0 75px;color:#15364b}
 .reader a{color:#16615f;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .reader a:hover{color:#b14320}
@@ -15,7 +10,7 @@
 .reader .route a{text-decoration:none}
 .reader .jigsaw{width:104px;filter:none;aspect-ratio:1}
 .reader .tile{padding:0;align-items:center;font:13px monospace}
-.reader .tile[aria-current] path{fill:var(--tone)}
+.reader .tile[aria-current] path{fill:#176363}
 .reader .tile[aria-current]{color:white}
 .reader .by{font:13px/1.5 monospace;color:#a53c18}
 .reader h1{font:normal clamp(42px,6.4vw,74px)/1 Georgia,serif;letter-spacing:-.055em;margin:16px 0 36px;text-wrap:balance}
@@ -31,13 +26,7 @@ body.reading> :is(main,header,#bare){display:none!important}
 body.reading{display:block;overflow:auto;background:white}
 .jigsaw,.jigsaw *{box-sizing:border-box}
 .jigsaw .tile path{pointer-events:visiblePainted}
-.jigsaw .tile{pointer-events:auto}
-.jigsaw .tile>span,.jigsaw .tile>strong{pointer-events:auto}
-.jigsaw .tile:focus-visible{outline:2px dashed #15364b;outline-offset:3px}
-.reader h1:focus{outline:none}
-.jigsaw,.jigsaw *{box-sizing:border-box}
-.jigsaw .tile path{pointer-events:visiblePainted}
-.jigsaw .tile{pointer-events:auto}
+.jigsaw .tile{pointer-events:none}
 .jigsaw .tile>span,.jigsaw .tile>strong{pointer-events:auto}
 .jigsaw .tile:focus-visible{outline:2px dashed #15364b;outline-offset:3px}
 .reader h1:focus{outline:none}
@@ -52,15 +41,14 @@ body.reading{display:block;overflow:auto;background:white}
  background:none;box-shadow:none;color:#15364b;
  width:7.9em;height:2.8em;padding:0 1.34em 0 .42em;
  font-size:clamp(12px,min(1.62vw,2.8svh),24px);
- filter:drop-shadow(0 1.7px 0 #d44e1c) drop-shadow(0 3px 3px #17344926)
+ filter:drop-shadow(0 2px 2px #17344920)
 }
 .sky .sign svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
-.sky .sign path{fill:var(--paper);stroke:#173449;stroke-width:1.1;vector-effect:non-scaling-stroke}
-.sky .sign[data-note=dora]{--paper:#e2f5ef}
-.sky .sign[data-note=outcomes]{--paper:#e5eff9}
-.sky .sign[data-note=time]{--paper:#ffe6d7}
-.sky .sign[data-note=experiments]{--paper:#fff3d3}
+.sky .sign path{fill:#faf8f1;stroke:#173449;stroke-width:1.1;vector-effect:non-scaling-stroke}
 .sky a.sign[data-note]::after{right:.54em;width:.87em}
+.sky a.sign[data-note=outcomes]{padding-right:2.1em}
+.sky a.sign[data-note=outcomes]::after{right:1em}
+.sky a.sign[data-note=time]{padding-left:1.05em}
 .sky a.sign[data-note]:is(:hover,:focus-visible){color:#a23613;z-index:5}
 .sky a.sign:is(:hover,:focus-visible) path{fill:white;stroke:#cc4f22}
 @media(prefers-reduced-motion:no-preference){
