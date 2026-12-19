@@ -40,19 +40,17 @@ dialog img{cursor:zoom-out}
 @media(max-width:760px){.hero .copy{margin-top:22px}}
 
 header .pages a{white-space:nowrap}
-header .pages span{font-style:italic}
 header .pages strong{font-weight:700}
 header .pages b{color:#8a7770;font:700 17px Georgia,serif}
 body.plain header .pages b{color:black}
 @media(max-width:640px){
   :root{--head:58px}
   body header{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding-block:6px}
-  header .pages{font-size:clamp(12px,3.75vw,15px);gap:clamp(4px,1.45vw,9px)}
+  header .pages{font-size:15px;gap:12px}
   body.plain header .pages a{font-size:inherit}
 }
 
 @media(max-width:640px){
-  header .pages span{font-family:Georgia,serif}
   header .pages b{font-size:14px}
 }
 
