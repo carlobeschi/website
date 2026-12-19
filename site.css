@@ -211,11 +211,11 @@ dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-p
   .tree button[data-note="ai"]:has(small){max-width:52%}
 }
 
-.today{font-size:clamp(14px,1.14vw,18px);line-height:1.4;color:#385864;margin:1.4svh 0 0;max-width:49ch;text-wrap:balance}
+.today{font:clamp(11px,1.2vw,16px)/1.4 Menlo,monospace;color:#246772;margin:1svh 0 0;text-wrap:balance}
 .turn{margin-top:1.8svh}
 .cv{margin-top:2svh}
 @media (max-width:700px) and (orientation:portrait){
-  .today{font-size:14px;line-height:1.3;margin:7px auto 0}
+  .today{font-size:clamp(11px,2.72vw,14px);line-height:1.3;margin:7px auto 0}
   .turn{margin:10px 0 2px;line-height:1.32}
   .bio{gap:6px}
   .cv{margin-top:0}
@@ -225,7 +225,7 @@ dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-p
   }
 }
 @media (max-height:530px) and (orientation:landscape){
-  .today{font-size:12px;line-height:1.25;margin-top:4px}
+  .today{font-size:11px;line-height:1.25;margin-top:4px}
   .turn{margin-top:6px;line-height:1.25}
   .cv{margin-top:0}
 }
