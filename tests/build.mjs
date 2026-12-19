@@ -39,6 +39,7 @@ for (const file of [
   'art/riders.jpg',
   'art/tv-more.webp',
   'art/attic-suitcase.webp', 'art/attic-boxes.webp', 'art/attic-rabbit.webp', 'art/attic-typewriter.webp',
+  'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp', 'art/essay-chairs.webp',
   'puzzle.css', 'performance.html', 'move.html', 'software-and-ai.html', 'humans-and-ai.html',
   'attic.html', 'art/cadorna.jpg', 'art/books-pig.jpg', 'art/grembiuli.jpg', 'art/pendolo.jpg',
 ]) copyFileSync('v2/' + file, root + '/v2/' + file)

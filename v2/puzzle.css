@@ -75,3 +75,22 @@ body.reading{display:block;overflow:auto;background:white}
  .sky a.sign[data-note=time]{left:60%;top:15%;width:6.7em}
  .sky a.sign[data-note=experiments]{left:85%;top:52%}
 }
+
+.reader .essay-art{
+ display:block;width:min(100%,460px);height:auto;margin:1.25em auto 1.6em;
+ mask-image:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 4% 96%,transparent);
+ mask-composite:intersect
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .reader .essay-art{
+   animation:essay-arrival linear both;
+   animation-timeline:view();
+   animation-range:entry 0% entry 100%
+  }
+  @keyframes essay-arrival{
+   from{transform:translateY(12px) rotate(-1.5deg)}
+   to{transform:none}
+  }
+ }
+}
