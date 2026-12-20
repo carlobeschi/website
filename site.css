@@ -115,13 +115,15 @@ dialog:not([data-place="credits"]) small{
   color:white;
   padding:15px var(--inset);
 }
-dialog:not([data-place="credits"]) h2{font-size:clamp(30px,4vw,42px);margin:26px var(--inset) 0}
+/* Keep each story name available to screen readers and in the static version. */
+dialog:not([data-place="credits"]) h2{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0
+}
 dialog:not([data-place="credits"]) p{margin:16px var(--inset) 30px}
 dialog a:not([hidden]){display:block;margin:-10px var(--inset) 28px;text-decoration:underline;text-underline-offset:4px;color:#17616a}
 dialog form button{background:white;border-radius:50%;line-height:1}
 @media(max-height:530px){
   dialog:not([data-place="credits"]) small{min-height:65px;padding-right:63px}
-  dialog:not([data-place="credits"]) h2{margin-top:14px;font-size:27px}
   dialog:not([data-place="credits"]) p{font-size:15px;line-height:1.45;margin-block:10px 20px}
 }
 
@@ -283,7 +285,6 @@ dialog[data-place="brescia"]:not([data-place="credits"])>small{
   color:#b3fff0;background-image:linear-gradient(0deg,#19213e 5%,#27165266 78%),var(--scene);
   border-bottom:3px solid #48e6cf;letter-spacing:.03em;padding-top:56px
 }
-dialog[data-place="brescia"] h2::before{content:"> ";font-family:monospace;color:#7050ad}
 dialog[data-place="brescia"] nav:not([hidden]){padding-bottom:31px}
 dialog[data-place="brescia"] form button{border-radius:0;clip-path:polygon(9px 0,100% 0,100% 31px,31px 100%,0 100%,0 9px)}
 
@@ -353,15 +354,3 @@ body:has(.tree-stories) :is(.tree button,#next,footer button){display:none}
 .invitation:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:590px){.invitation span{display:none}}
 @media(max-height:530px) and (orientation:landscape){.invitation{line-height:32px}}
-
-/* Compare the opening lines as prose while retaining the dialog headings. */
-dialog.plain-intro:not([data-place="credits"]) h2{
-  font:inherit;font-size:18px;line-height:1.6;letter-spacing:normal
-}
-dialog.plain-intro[data-place="brescia"] h2::before{content:none}
-@media(max-width:700px) and (orientation:portrait){
-  dialog.plain-intro:not([data-place="credits"]) h2{font-size:16px}
-}
-@media(max-height:530px){
-  dialog.plain-intro:not([data-place="credits"]) h2{font-size:15px;line-height:1.45}
-}
