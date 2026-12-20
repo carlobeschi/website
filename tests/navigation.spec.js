@@ -157,3 +157,17 @@ test('the waiting list opens the 2009 blog clipping', async ({ page }) => {
   await expect(clipping).toBeHidden()
   await expect(note).toBeFocused()
 })
+
+test('slide links stay on the site and the deck supports keyboard navigation', async ({page}) => {
+  await page.goto('./more.html#index')
+  const slides = page.locator('#rows a[href^="slides/"][href$=".html"]')
+  await expect(slides).toHaveCount(19)
+  await expect(page.locator('a[href*="slideshare.net"]')).toHaveCount(0)
+  await page.goto('./slides/kanban-webdebs.html')
+  await expect(page.locator('nav span')).toHaveText('1 / 26')
+  await expect(page.locator('main img').first()).toHaveJSProperty('naturalWidth', 2048)
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('nav span')).toHaveText('2 / 26')
+  await page.getByRole('button', { name:'Previous slide' }).click()
+  await expect(page.locator('nav span')).toHaveText('1 / 26')
+})
