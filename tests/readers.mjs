@@ -77,7 +77,7 @@ export function buildReaders(root) {
   const motion = sources.match(/href="([^"]+)">The Motion</)[1]
   save('llms.txt',`# Carlo Beschi
 
-> I’m a Lead Agile Coach at Treatwell in London. I work on engineering effectiveness, organisational change and AI adoption. I also run independent experiments with AI agents.
+> I work on engineering leadership, organisational change and AI transformation. At Treatwell, I lead AI adoption across a 160-person Product Engineering organisation, reporting to the CTO. I also run independent experiments with AI agents.
 
 ## Start here
 
