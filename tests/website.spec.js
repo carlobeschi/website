@@ -42,7 +42,7 @@ test('the three fragments wrap in a cycle', async ({ page }) => {
 })
 
 const stories = [
-  ['Hacking', 'Brescia & Bologna', 'citizen journalism'],
+  ['Hacking', 'Brescia & Bologna', 'Everyone is a journalist.'],
   ['Agile Development', 'Brescia, Milan & London', '4finance'],
   ['Engineering Leadership', 'Italy & UK', 'Italian Agile Movement'],
   ['Humans & AI', 'Independent research', 'Who’s studying whom?']
@@ -56,13 +56,13 @@ test('four stories restore focus on Escape', async ({ page }) => {
     await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
     if (theme === 'Agile Development') {
-      await expect(dialog).toContainText('Loans, clothes and haircuts.')
-      await expect(dialog).toContainText('agile transformation')
+      await expect(dialog).toContainText('Houses, clothes, loans, clothes again.')
+      await expect(dialog.locator('em')).toHaveText('And nails, of course.')
     }
     if (theme === 'Engineering Leadership') {
       await expect(dialog).toContainText('I co-founded WebDeBS')
     }
-    const thesis = dialog.getByRole('link', { name: /Read my thesis/ })
+    const thesis = dialog.getByRole('link', { name: /When hackers do politics/ })
     if (theme === 'Hacking') {
       await expect(thesis).toHaveAttribute('href', 'https://grafton9.net/archive/indy_tesi.pdf')
     } else {
@@ -98,7 +98,7 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
   const pin = page.locator('[data-note="brescia"]')
   await pin.press('Enter')
   const dialog = page.getByRole('dialog')
-  const thesis = dialog.getByRole('link', {name:/Read my thesis/})
+  const thesis = dialog.getByRole('link', {name:/When hackers do politics/})
   await dialog.getByRole('button', {name:'previous story, Humans & AI'}).click()
   await expect(dialog).toContainText('Who’s studying whom?')
   await expect(thesis).toBeHidden()
