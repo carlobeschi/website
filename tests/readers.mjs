@@ -1,0 +1,107 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+
+const base = 'https://carlobeschi.github.io/website/'
+const url = path => new URL(path,base).href
+const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+
+// The four essays share a small vocabulary. Fail the build on new markup
+// instead of silently dropping it from the text edition.
+function transcribe(html) {
+  const body = html.split('<div class="end">')[0].split('<h1 tabindex="-1">')[1]
+  const [title, prose] = body.split('</h1>')
+  let number = 1
+  const blocks = prose
+    .replace(/<img [^>]+>|<\/?details[^>]*>|<\/ol>/g,'')
+    .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,'[$2]($1)')
+    .replace(/<\/?strong>/g,'**').replace(/<\/?em>/g,'*')
+    .replace(/<ol[^>]*>|<li>/g, tag => {
+      if (tag === '<li>') return (number++) + '. '
+      number = Number(tag.match(/start="(\d+)"/)?.[1] || 1)
+      return ''
+    })
+    .replace(/<h2[^>]*>|<summary>/g,'## ').replace(/<p>/g,'')
+    .replace(/<\/(p|h2|li|summary)>/g,'\n\n')
+    .replace(/\n{3,}/g,'\n\n').replaceAll('&amp;','&').trim()
+  assert(!/<\/?[a-z]/i.test(blocks), 'Unrecognised markup in '+title)
+  return {title, blocks}
+}
+
+export function buildReaders(root) {
+  const read = file => readFileSync(root+'/'+file,'utf8')
+  const save = (file,data) => writeFileSync(root+'/'+file,data)
+  const home = read('index.html')
+  assert.equal(home,read('me.html'))
+  const profile = JSON.parse(home.match(/application\/ld\+json">([\s\S]+?)<\/script>/)[1])
+  assert.equal(profile.mainEntity.url,base)
+  const descriptions = {
+    performance:'How I use a sixteen-dimension framework with engineering managers.',
+    move:'How we work with one priority per team at Treatwell, and what happens between teams.',
+    'software-and-ai':'What I observed while leading AI adoption in Product Engineering at Treatwell.',
+    'humans-and-ai':'The Motion and PairBench, my independent experiments with agents in conversation and at work.'
+  }
+  const links = [], essays = []
+  for(const [slug,description] of Object.entries(descriptions)){
+    const {title,blocks} = transcribe(read(slug+'.html'))
+    assert(profile.hasPart.some(item=>item.headline===title && item.url===url(slug+'.html')))
+    save(slug+'.md','# '+title+'\n\nBy Carlo Beschi · [Illustrated version]('+url(slug+'.html')+')\n\n'+blocks+'\n')
+    links.push(`<li><a href="${slug}.html">${escape(title)}</a><a href="${slug}.md" aria-label="Markdown · ${escape(title)}">.md</a></li>`)
+    essays.push('- ['+title+']('+url(slug+'.md')+'): '+description)
+  }
+  save('machines.html',read('machines.html').replace('<!-- essays -->',()=>links.join('\n')))
+
+  // The TV enhances these static lists from the same records.
+  let page = read('more.html')
+  const rows = JSON.parse(page.match(/entries=(\[[\s\S]*?\n\])\s*const channel/)[1])
+  for (const id of ['selection','remaining']) {
+    const items = rows.filter(row => Boolean(row[4]) === (id === 'selection'))
+    const list = items.map(([year,title,venue,media]) => {
+      const refs = Object.entries(media).map(([label,href]) =>
+        '<a href="'+escape(href)+'">'+escape(label)+'</a>')
+      return '<li><time>'+year+'</time> · <strong>'+escape(title)+'</strong> — '+escape(venue)+' '+refs.join(' · ')+'</li>'
+    })
+    const slot = '<div id="'+id+'"></div>'
+    assert(page.includes(slot))
+    page = page.replace(slot, () => '<div id="'+id+'"><ol>\n'+list.join('\n')+'\n</ol></div>')
+  }
+  page = page.replace('<h1></h1>', '<h1>Talks and interviews</h1>')
+    .replace('<section id=index>', '<noscript><style>.hero,.cable{display:none}#rows li{margin:1em 0;line-height:1.55}#rows a{text-decoration:underline}</style></noscript><section id=index>')
+  save('more.html',page)
+  const talks = rows.map(([year,title,venue,media]) => {
+    const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href)+')')
+    return '- '+[year,title,venue,...refs].join(' · ')
+  })
+  save('talks.md','# Carlo Beschi — talks, workshops and interviews\n\n'+talks.join('\n')+'\n')
+  const sources = read('humans-and-ai.html')
+  const pair = sources.match(/href="([^"]+)">PairBench</)[1]
+  const motion = sources.match(/href="([^"]+)">The Motion</)[1]
+  save('llms.txt',`# Carlo Beschi
+
+> I’m a Lead Agile Coach at Treatwell in London. I work on engineering effectiveness, organisational change and AI adoption. I also run independent experiments with AI agents.
+
+## Start here
+
+- [CV and contact](${url('cv.html')}): Roles, dates, scope, email, LinkedIn and a downloadable CV.
+- [Personal site](${url('index.html')}): From Brescia to London by way of Bologna and Fortaleza.
+- [Talks and interviews](${url('talks.md')}): ${rows.length} contributions, with links to recordings and slides where available.
+
+## Engineering and organisational change
+
+- [The Path to High Performance](${url('performance.html#the-path-to-high-performance')}): A framework I developed for engineering managers, including the difference between flow of work and flow of value.
+- [Move](${url('move.html')}): Martijn Hazelaar brought Move to Treatwell. I helped teams adopt it.
+- [AI adoption](${url('software-and-ai.html')}): I brought together AI ambassadors and organised three internal conferences. The essay describes changes I saw at Treatwell.
+
+## Essays
+
+${essays.join('\n')}
+
+## Independent projects
+
+- [PairBench](${pair}): Two ways of pairing coding agents on 71 problems. After correcting grading errors the scores were tied.
+- [The Motion](${motion}): Debates between agents from different labs.
+
+## Optional
+
+- [The attic](${url('attic.html')}): Communities, poetry, photographs and handwritten notes.
+`)
+}

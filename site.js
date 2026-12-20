@@ -1,14 +1,9 @@
-const notes = {
-  brescia: ['Brescia & Bologna  /  Early 2000s', 'Word of mouth.', 'At Circolab, a hacklab in Brescia, we installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.\n\nAt Indymedia Italia anyone could publish a story. Who chose the lead stories? We wrote them together and agreed on them by email. I wrote my thesis on citizen journalism from inside that collective.'],
-  london: ['Brescia, Milan & London  /  2000s onwards', 'Loans, clothes and haircuts.', 'I started out writing software in Brescia. At DevSum and Casa.it, I went from writing code to leading teams and managing technical programmes.\n\nIn London I coached teams through an agile transformation at 4finance (loans), worked on software delivery at ASOS (clothes) and helped connect salons to the Treatwell marketplace (haircuts).'],
-  agile: ['Italy & UK  /  2010s onwards', 'How do we know we’re getting better?', 'I co-founded WebDeBS with friends in Brescia. At Italian Agile Days I went from attendee to conference chair. I was the first president of the Italian Agile Movement.\n\nAn agile transformation is a big undertaking. How do you tell whether it’s helping? At ASOS and Treatwell I explored that question through the DORA research.'],
-  ai: ['Independent research  /  2020s onwards', 'Who’s studying whom?', 'I’ve spent years wondering how people build software together. What happens when neither of the two programmers is human?'],
-  credits: ['December 2026', 'How this grew.', `Carlo in conversation with ChatGPT.
-Claude and Gemini entered the room a few times.
-Carlo’s kids too.
-
-Oh, and Midjourney — thanks, pal.`]
-}
+// Reuse the static reading copy in the interactive tree.
+const stories = document.querySelector('.tree-stories')
+const notes = new Map(Array.from(stories.querySelectorAll('[data-key]'), section => [
+  section.dataset.key, section
+]))
+stories.remove()
 
 const modal = document.querySelector('dialog[aria-labelledby="title"]')
 const navigation = modal.querySelector('nav')
@@ -17,14 +12,14 @@ const themes = Array.from(document.querySelectorAll('.tree button'), pin => ({
 }))
 
 function showNote(key) {
-  const [tag, title, text] = notes[key]
-  modal.querySelector('small').textContent = tag
-  modal.querySelector('h2').textContent = title
-  modal.querySelector('p').textContent = text
+  const story = notes.get(key).cloneNode(true)
+  const title = story.querySelector('h2')
+  title.querySelector('span').remove()
+  title.id = 'title'
+  title.setAttribute('aria-live','polite')
+  modal.querySelectorAll(':scope > small, :scope > h2, :scope > p, :scope > a').forEach(node => node.remove())
+  navigation.before(...story.children)
   modal.dataset.place = key
-  for (const link of modal.querySelectorAll('a[data-story]')) {
-    link.hidden = link.dataset.story !== key
-  }
   const index = themes.findIndex(theme => theme.key === key)
   navigation.hidden = index < 0
   if (!navigation.hidden) {
@@ -41,10 +36,7 @@ function showNote(key) {
   modal.scrollTop = 0
 }
 
-const storyHashes = new Map([
-  ['brescia', '#media-activism'],
-  ['london', '#software-engineering'], ['agile', '#agile'], ['ai', '#humans-and-ai']
-])
+const storyHashes = new Map(themes.map(({key}) => [key, '#' + notes.get(key).id]))
 
 function openStory(key) {
   const hash = storyHashes.get(key)
@@ -126,7 +118,7 @@ document.getElementById('next').onclick=()=>{
 const layout = new URLSearchParams(location.search).get('tree')
 if (layout === 'both' || layout === 'cities') {
   for (const pin of document.querySelectorAll('.tree button')) {
-    const city = notes[pin.dataset.note][0].split('/')[0].trim()
+    const city = notes.get(pin.dataset.note).querySelector('small').textContent.split('/')[0].trim()
     if (layout === 'cities') pin.textContent = city
     else {
       const caption = document.createElement('small')
