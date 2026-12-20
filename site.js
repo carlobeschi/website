@@ -38,6 +38,16 @@ function showNote(key) {
 
 const storyHashes = new Map(themes.map(({key}) => [key, '#' + notes.get(key).id]))
 
+// The thread crosses the four rings, outside their chronological sequence.
+const thread = document.querySelector('.thread')
+storyHashes.set('communities', thread.hash)
+thread.setAttribute('aria-haspopup', 'dialog')
+thread.addEventListener('click', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  event.preventDefault()
+  openStory('communities')
+})
+
 function openStory(key) {
   const hash = storyHashes.get(key)
   if (hash) {
@@ -50,9 +60,8 @@ function openStory(key) {
 
 function syncStory() {
   if (location.hash === '#literature') return location.replace('attic.html#poetry')
-  if (location.hash === '#communities') return location.replace('attic.html#communities')
-  const story = themes.find(t => storyHashes.get(t.key) === location.hash)
-  if (story) showNote(story.key)
+  const story = [...storyHashes].find(([, hash]) => hash === location.hash)
+  if (story) showNote(story[0])
   else if (modal.open) modal.close()
 }
 
