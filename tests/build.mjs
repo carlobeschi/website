@@ -23,7 +23,7 @@ const files = [
   'art/roundabout.jpg',
   'art/bryce.jpg',
   'art/agile-delivery.jpg',
-  'art/cobox.jpg',
+  'art/dora-cover.jpg', 'art/cobox.jpg',
   'art/distributed.jpg',
   'art/analogies.jpg',
   'art/coach-camp.jpg',
