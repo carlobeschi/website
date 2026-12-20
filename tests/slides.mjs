@@ -7,7 +7,7 @@ export function buildSlides(root, rows) {
   const out = root + '/slides'
   mkdirSync(out, { recursive: true })
   copyFileSync('slides/dora-agile-cambridge.pdf', out+'/dora-agile-cambridge.pdf')
-  for (const [year, title, venue, links] of rows) {
+  for (const [year, title, venue, links, , returnTo] of rows) {
     for (const [label, link] of Object.entries(links)) {
       assert(!link.includes('slideshare.net'), 'Use a local copy for '+title)
       const slug = link.match(/^slides\/([a-z0-9-]+)\.html$/)?.[1]
@@ -46,7 +46,7 @@ main img:last-child{margin-bottom:max(24px,calc(100svh - 66px - min(94vw,1120px)
 @media print{nav,h1,p{display:none}body{width:100%}img,main img:last-child{max-height:95vh;box-shadow:none;margin:0;break-inside:avoid;break-after:page}}
 </style>
 <nav aria-label="Slides">
-<a href="../more.html#index">← and before</a>
+<a href="${returnTo || '../more.html#index'}">← and before</a>
 <button hidden aria-label="Previous slide">←</button>
 <span>${pages.length} slides</span>
 <button hidden aria-label="Next slide">→</button>
