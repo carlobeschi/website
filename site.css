@@ -308,7 +308,7 @@ dialog[data-place="agile"]:not([data-place="credits"])>small{
 }
 dialog[data-place="agile"]:not([data-place="credits"]) form{top:34px;margin-right:24px}
 
-/* Humans & AI: one curved side, one angular side. */
+/* Humans & AIs: one curved side, one angular side. */
 dialog[data-place="ai"]{
   border-radius:clamp(64px,17vw,108px) 0 0 clamp(64px,17vw,108px);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)
