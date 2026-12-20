@@ -17,9 +17,9 @@ test('visit the islands, enlarge a photograph and find the attic', { tag: '@quic
   await expect(page.locator('#print-caption')).toHaveText('2004 · Brazil')
   await page.keyboard.press('Escape')
   await expect(page.locator('#print')).toBeHidden()
-  await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Humans & AI'])
+  await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Software & AI'])
   await page.locator('.tree button[data-note="ai"]').click()
-  await expect(page.locator('dialog a:visible')).toHaveAttribute('href', 'humans-and-ai.html')
+  await expect(page.locator('dialog a:visible')).toHaveAttribute('href', 'now.html')
   await page.locator('dialog[open] form button').click()
   await expect(page.locator('dialog[open]')).toHaveCount(0)
   await page.locator('header a[href="now.html"]').click()
@@ -79,14 +79,16 @@ test('simplify the scene and bring the islands back', { tag: '@quick' }, async (
 test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }, async ({page}) => {
   await page.goto('./v2/?from=old#humans-and-ai')
   await expect(page).toHaveURL(/\/website\/\?from=old#humans-and-ai$/)
-  await expect(page.locator('dialog[open]')).toContainText('Who’s studying whom?')
+  await expect(page.locator('dialog[open]')).toContainText('The plot thickens.')
   await page.goto('./v2/software-and-ai.html')
   await expect(page).toHaveURL(/\/website\/software-and-ai\.html$/)
   await expect(page.locator('.essay-art')).toBeVisible()
 })
 
-test('the tree links to the full research story and its sources', async ({ page }) => {
+test('the tree leads to the islands and on to the research sources', async ({ page }) => {
   await page.goto('./#humans-and-ai')
+  await page.getByRole('link', {name:/What I’m up to these days/}).click()
+  await expect(page).toHaveURL(/now\.html$/)
   await page.getByRole('link', {name:/What I do in the evenings/}).click()
   await expect(page.getByRole('link',{name:'The Motion'})).toHaveAttribute('href','https://carlobeschi.github.io/model-behaviour/motion/')
   await expect(page.getByRole('link',{name:'PairBench'})).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md')

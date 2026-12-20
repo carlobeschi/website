@@ -79,7 +79,9 @@ h1{font-size:7.15vw}
 }
 .cv{display:inline-block}
 footer{max-width:1480px;margin:auto;text-align:right;padding:0 6% var(--foot-gap)}
-footer button{font:13px Menlo,monospace;color:#365669;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+footer button,.invitation{font:12px Menlo,monospace;color:#647477;text-decoration:none;text-underline-offset:4px}
+footer button{min-height:40px}
+footer button:hover,.invitation:hover{text-decoration:underline}
 .film{margin-bottom:0}
 dialog p{white-space:pre-line;margin-bottom:0}
 dialog form button{min-width:40px;min-height:40px}
@@ -115,13 +117,15 @@ dialog:not([data-place="credits"]) small{
   color:white;
   padding:15px var(--inset);
 }
-dialog:not([data-place="credits"]) h2{font-size:clamp(30px,4vw,42px);margin:26px var(--inset) 0}
+/* Keep each story name available to screen readers and in the static version. */
+dialog:not([data-place="credits"]) h2{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0
+}
 dialog:not([data-place="credits"]) p{margin:16px var(--inset) 30px}
 dialog a:not([hidden]){display:block;margin:-10px var(--inset) 28px;text-decoration:underline;text-underline-offset:4px;color:#17616a}
 dialog form button{background:white;border-radius:50%;line-height:1}
 @media(max-height:530px){
   dialog:not([data-place="credits"]) small{min-height:65px;padding-right:63px}
-  dialog:not([data-place="credits"]) h2{margin-top:14px;font-size:27px}
   dialog:not([data-place="credits"]) p{font-size:15px;line-height:1.45;margin-block:10px 20px}
 }
 
@@ -240,7 +244,7 @@ dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-p
 .thread .target{pointer-events:stroke;stroke:transparent;stroke-width:6;cursor:pointer}
 .thread .edge{stroke:white;stroke-width:.86}
 .thread .yarn{stroke:var(--red);stroke-width:.48}
-.thread span{position:absolute;bottom:0;left:0;pointer-events:auto;cursor:pointer;
+.thread span{position:absolute;bottom:0;left:min(0px, 42% - 9em);white-space:nowrap;pointer-events:auto;cursor:pointer;
   color:var(--red);font:italic clamp(14px,1.35vw,21px) Georgia,serif;
   padding:5px 6px;transform:rotate(-5deg);background:white}
 .thread:hover .yarn,.thread:focus-visible .yarn{stroke-width:.72}
@@ -283,7 +287,6 @@ dialog[data-place="brescia"]:not([data-place="credits"])>small{
   color:#b3fff0;background-image:linear-gradient(0deg,#19213e 5%,#27165266 78%),var(--scene);
   border-bottom:3px solid #48e6cf;letter-spacing:.03em;padding-top:56px
 }
-dialog[data-place="brescia"] h2::before{content:"> ";font-family:monospace;color:#7050ad}
 dialog[data-place="brescia"] nav:not([hidden]){padding-bottom:31px}
 dialog[data-place="brescia"] form button{border-radius:0;clip-path:polygon(9px 0,100% 0,100% 31px,31px 100%,0 100%,0 9px)}
 
@@ -348,8 +351,5 @@ article h1 span{color:#e85923}
 .tree-stories small{font:14px Menlo,monospace;color:#246772}
 .tree-stories a{color:#155f60;text-decoration:underline;text-underline-offset:3px}
 body:has(.tree-stories) :is(.tree button,#next,footer button){display:none}
-.invitation{float:left;display:block;font:13px/40px Menlo,monospace;color:#246772}
-.invitation span{font:italic 16px Georgia,serif}
-.invitation:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:590px){.invitation span{display:none}}
+.invitation{float:left;display:block;line-height:40px}
 @media(max-height:530px) and (orientation:landscape){.invitation{line-height:32px}}

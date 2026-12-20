@@ -14,7 +14,7 @@ const themes = Array.from(document.querySelectorAll('.tree button'), pin => ({
 function showNote(key) {
   const story = notes.get(key).cloneNode(true)
   const title = story.querySelector('h2')
-  title.querySelector('span').remove()
+  if (key === 'credits') title.querySelector('span').remove()
   title.id = 'title'
   title.setAttribute('aria-live','polite')
   modal.querySelectorAll(':scope > small, :scope > h2, :scope > p, :scope > a').forEach(node => node.remove())
