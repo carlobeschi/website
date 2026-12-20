@@ -353,3 +353,4 @@ body:has(.tree-stories) :is(.tree button,#next,footer button){display:none}
 .invitation em{font:italic 16px Georgia,serif}
 .invitation:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-height:530px) and (orientation:landscape){.invitation{line-height:32px}}
+@media(max-width:360px){.invitation{font-size:12px}.invitation em{font-size:14px}}
