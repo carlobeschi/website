@@ -6,7 +6,7 @@
   const found=new Map()
   const ink='#15374c', orange='#e65728', teal='#007d81'
   const {sin,cos,PI}=Math
-  let W,H,L,R,sea,top,unit,frame,zone='',timer,clock=0,last=0,quiet=false
+  let W,H,L,R,sea,top,unit,frame,zone='',timer,clock=0,last=0,duskTimer
   let target=.5, ripples=[],previous=0,travel=0,signs=new Set()
   function measure(){
     W=innerWidth;H=innerHeight
@@ -22,15 +22,15 @@
     if(!frame&&!document.hidden&&!dialog.open&&bare.hidden&&found.size)frame=requestAnimationFrame(draw)
   }
   function add(name){
-    if(found.has(name)||!bare.hidden||dialog.open||document.hidden)return
+    if(main.hasAttribute('data-quiet')||found.has(name)||!bare.hidden||dialog.open||document.hidden)return
+    if(name==='dusk')return document.body.classList.add('dusk')
     found.set(name,clock)
     if(found.size>=3)less.hidden=false
     wake()
   }
-  function leave(){clearTimeout(timer);zone='';travel=0}
+  function leave(){clearTimeout(timer);clearTimeout(duskTimer);duskTimer=0;zone='';travel=0}
   function explore(e){
-    if(!bare.hidden||dialog.open||e.target===less)return
-    quiet=false
+    if(main.hasAttribute('data-quiet')||!bare.hidden||dialog.open||e.target===less)return
     const x=e.clientX,y=e.clientY
     const button=e.target.closest('button,.sign')
     let next=y>=sea?'fish':'birds'
@@ -41,9 +41,15 @@
     }else if(button?.id==='boat')next='fleet'
     else if(y<sea && y>sea-L.width*.38 && Math.abs(x-L.left-L.width*.57)<L.width*.24)next='light'
     else if(y<sea && y>sea-R.width*.32 && Math.abs(x-R.left-R.width*.56)<R.width*.25)next='stars'
+    const inSky=next==='birds' && y<top
+    if(!inSky){clearTimeout(duskTimer);duskTimer=0}
     if(next!==zone){
       leave();zone=next;previous=x
       if(next)timer=setTimeout(()=>add(next),next==='birds'?1600:1000)
+    }
+    if(inSky&&!document.body.classList.contains('dusk')){
+      if(e.type==='pointerdown')add('dusk')
+      else if(!duskTimer)duskTimer=setTimeout(()=>add('dusk'),4200)
     }
     if(next==='fish'){
       target=x/W
@@ -64,7 +70,9 @@
     if(b&&b!==less)add(b.id==='boat'?'fleet':b.closest('.west')?'light':b.closest('.east')?'stars':'flags')
   },true)
   function reset(plain){
-    leave();found.clear();signs.clear();ripples=[];clock=last=0;quiet=true
+    leave();found.clear();signs.clear();ripples=[];clock=last=0
+    main.setAttribute('data-quiet','')
+    document.body.classList.remove('dusk')
     clearInterval(patience)
     cancelAnimationFrame(frame);frame=0;pen.clearRect(0,0,W,H)
     less.hidden=true;bare.hidden=!plain;document.body.classList.toggle('plain',plain)
@@ -82,7 +90,7 @@
   reduced.addEventListener('change',wake)
   let watched=0
   const patience=setInterval(()=>{
-    if(document.hidden||dialog.open||quiet||reduced.matches)return
+    if(document.hidden||dialog.open||main.hasAttribute('data-quiet')||reduced.matches)return
     if(++watched%14===0){
       const next=['birds','fish','fleet','stars','light','flags','whale'].find(k=>!found.has(k))
       if(next)add(next)

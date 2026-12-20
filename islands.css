@@ -91,3 +91,34 @@ body.plain header .pages [aria-current]{text-decoration-color:black}
   .heads{padding-block:.5dvh}
   .water svg{height:13dvh}
 }
+
+/* Bring back the islands, not the circus. */
+main[data-quiet] .island img,main[data-quiet] #boat,main[data-quiet] #boat svg{
+  animation:none;transition:none
+}
+main[data-quiet] .island:hover img{filter:contrast(1.06)}
+main[data-quiet] .sky a.sign[data-note]:hover{translate:none;transform:translate(-50%,-50%) rotate(var(--tilt))}
+main[data-quiet] .sky a.sign[data-note]::after{transition:none;transform:translateY(-50%)}
+
+/* A wash of evening colour, fading into the white paper at the horizon. */
+body.dusk::before,body.dusk::after{
+  content:"";position:fixed;pointer-events:none;z-index:-1;
+}
+body.dusk::before{
+  inset:0 0 22%;
+  background:
+    radial-gradient(ellipse 58% 50% at 50% 0%,#e2e7f8 6%,transparent 100%),
+    linear-gradient(#7587b1,#c8cfe7 27%,#fff0dd 66%,white 96%);
+}
+body.dusk::after{
+  top:clamp(12px,3vh,32px);right:6%;width:clamp(26px,4vw,54px);aspect-ratio:1;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%23fff5cd' d='M30 2C4 4 0 40 26 46Q42 48 49 31C28 42 12 16 30 2Z'/%3E%3C/svg%3E");
+}
+body.dusk main::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:top center / 100% 25% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none' fill='%23fffef1'%3E%3Cpath d='M76 56l2 7 6 2-6 2-2 8-2-8-6-2 6-2ZM821 97l2 6 6 2-6 2-2 7-2-7-6-2 6-2ZM177 32l1 5 5 1-5 2-1 5-2-5-5-2 5-1Z'/%3E%3Ccircle cx='37' cy='22' r='2'/%3E%3Ccircle cx='137' cy='108' r='2'/%3E%3Ccircle cx='224' cy='75' r='1.6'/%3E%3Ccircle cx='775' cy='33' r='2'/%3E%3Ccircle cx='863' cy='62' r='2'/%3E%3Ccircle cx='967' cy='112' r='2'/%3E%3C/svg%3E");
+}
+@media(prefers-reduced-motion:no-preference){
+  body.dusk::before{animation:expose 3s ease-out both}
+  body.dusk::after,body.dusk main::before{animation:expose 2s 1s ease-out both}
+}

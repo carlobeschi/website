@@ -24,7 +24,7 @@ test('visit the islands, enlarge a photograph and find the attic', { tag: '@quic
   await expect(page.locator('dialog[open]')).toHaveCount(0)
   await page.locator('header a[href="now.html"]').click()
   await expect(page.locator('#tide')).toBeVisible()
-  const labels = ['Performance', 'Move', 'AI & code', 'Humans & AIs']
+  const labels = ['Engineering Effectiveness', 'Ways of Working', 'AI in Software Development', 'Humans & AIs']
   await expect(page.locator('.sign')).toHaveText(labels)
   expect(await page.locator('.sign').evaluateAll(signs => signs.every(s => getComputedStyle(s).opacity === '1' && !s.getAnimations().some(a => a.animationName === 'expose')))).toBe(true)
   let index = 0
@@ -70,10 +70,28 @@ test('simplify the scene and bring the islands back', { tag: '@quick' }, async (
   await page.locator('#less').click()
   await expect(page.locator('#bare')).toBeVisible()
   await expect(page.locator('main')).toBeHidden()
-  await page.locator('#undo').click()
+  await page.getByRole('button', { name: 'Bring back the islands, not the circus.' }).click()
   await expect(page.locator('#bare')).toBeHidden()
   await expect(page.locator('#boat')).toBeVisible()
   await expect(page.locator('#less')).toBeHidden()
+  const sky = page.locator('.now-intro')
+  await sky.click()
+  await page.locator('.water').click()
+  await page.locator('#boat').click()
+  await expect(page.locator('dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#less')).toBeHidden()
+  await expect(page.locator('body')).not.toHaveClass(/dusk/)
+  await expect(page.locator('#boat svg')).toHaveCSS('animation-name','none')
+})
+
+test('the evening sky is an optional discovery', async ({ page }) => {
+  await page.goto('./now.html')
+  await expect(page.locator('body')).not.toHaveClass(/dusk/)
+  await page.locator('.now-intro').click()
+  await expect(page.locator('body')).toHaveClass(/dusk/)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('body')).not.toHaveClass(/dusk/)
 })
 
 test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }, async ({page}) => {
@@ -110,4 +128,20 @@ test('Pavia opens on Vimeo and the other channels keep their timestamps', async 
   await expect(page.locator('dialog img')).toHaveAttribute('alt', /chin on both hands/)
   await page.keyboard.press('Escape')
   await expect(page.locator('#selection .inline-photo').first()).toBeFocused()
+})
+
+test('the red thread opens a story before the attic', async ({ page }) => {
+  await page.goto('./')
+  await page.getByText('a community guy', {exact:true}).click()
+  const story = page.getByRole('dialog', {name:'a community guy'})
+  await expect(story).toContainText('WebDeBS')
+  await expect(page).toHaveURL(/#communities$/)
+  await page.reload()
+  await story.getByRole('link', {name:/Follow the red thread/}).click()
+  await expect(page).toHaveURL(/attic\.html#communities$/)
+  await expect(page.locator('#communities')).toContainText('WebDeBS')
+  await page.goBack()
+  await expect(story).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(story).toBeHidden()
 })

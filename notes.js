@@ -1,6 +1,6 @@
 const notes={
   "experiments": [
-    "As AI joins in",
+    "As AIs join in",
     "Two programmers, both machines.",
     "Would two AI agents working together write better code than one? I compared them on 71 problems. The results were inconclusive.",
     "Read the study",
@@ -14,7 +14,7 @@ const notes={
     "https://agilecambridge.net/sites/default/files/resources/Agile%20Cambridge%202023%20%20-%20Improving%20Engineering%20Performance%2C%20the%20DORA%20way%20%20%281%29.pdf"
   ],
   "time": [
-    "As AI joins in",
+    "As AIs join in",
     "Time saved. Whose time?",
     "Imagine two teams working on the same change. With AI, one finishes in an afternoon. The other still thinks they have a week to talk. When writing software takes less time, what happens to the conversations we used to have while we were writing it?"
   ],

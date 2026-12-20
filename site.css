@@ -102,6 +102,8 @@ dialog form button{min-width:40px;min-height:40px}
 dialog[data-place="brescia"]{--scene:url(art/lab.jpg);--tint:#954323}
 dialog[data-place="agile"]{--scene:url(art/summit.jpg);--tint:#245967}
 dialog[data-place="ai"]{--scene:url(art/tree.webp);--tint:#623c29}
+dialog[data-place="communities"]{--scene:url(art/cadorna.jpg);--tint:#832337;border-radius:28px 6px 28px 6px}
+dialog[data-place="communities"] a[data-story]{color:var(--tint)}
 dialog[data-place="london"]{--scene:url(art/london.jpg);--tint:#203e5a}
 dialog[data-place]:not([data-place="credits"]){
   padding:0;

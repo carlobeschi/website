@@ -53,8 +53,9 @@
     const d=Math.min(2,devicePixelRatio||1)
     canvas.width=width*d;canvas.height=25*d;ctx.setTransform(d,0,0,d,0,0)
     paint(0)
-    if(!reduced.matches)frame=requestAnimationFrame(tick)
+    if(!reduced.matches&&!main.hasAttribute('data-quiet'))frame=requestAnimationFrame(tick)
   }
+  new MutationObserver(fit).observe(main,{attributeFilter:['data-quiet']})
   new ResizeObserver(fit).observe(main)
   document.addEventListener('visibilitychange',fit)
   reduced.addEventListener('change',fit)
