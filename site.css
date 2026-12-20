@@ -339,3 +339,17 @@ article h1 span{color:#e85923}
 #print figcaption:empty{display:none}
 #print form{right:6px;top:6px;z-index:1}
 #print button{width:40px;height:40px;background:white;border-radius:50%;box-shadow:0 2px 6px #132f4033;line-height:1}
+
+/* The stories follow the tree when scripting is unavailable. */
+.tree-stories{width:min(88%,650px);margin:2rem auto 5rem;font:19px/1.55 Georgia,serif}
+.tree-stories section,.tree-stories nav{padding-top:2rem;border-top:1px solid #cbdedb;margin-top:2rem}
+.tree-stories h2{font-size:clamp(26px,4vw,39px);margin:.4em 0}
+.tree-stories p{white-space:pre-line}
+.tree-stories small{font:14px Menlo,monospace;color:#246772}
+.tree-stories a{color:#155f60;text-decoration:underline;text-underline-offset:3px}
+body:has(.tree-stories) :is(.tree button,#next,footer button){display:none}
+.invitation{float:left;display:block;font:13px/40px Menlo,monospace;color:#246772}
+.invitation span{font:italic 16px Georgia,serif}
+.invitation:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:590px){.invitation span{display:none}}
+@media(max-height:530px) and (orientation:landscape){.invitation{line-height:32px}}
