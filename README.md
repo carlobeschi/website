@@ -1,6 +1,6 @@
 # Carlo Beschi
 
-[Live site](https://carlobeschi.github.io/website/) · [Test and publish](https://github.com/carlobeschi/website/actions/workflows/site.yml)
+[Live site](https://carlobeschi.com/) · [Test and publish](https://github.com/carlobeschi/website/actions/workflows/site.yml)
 
 The site is static. All links to local assets are relative. The first public version is tagged `v0.11`.
 
@@ -10,7 +10,7 @@ GitHub Pages is the official site. The site source lives at the repository root.
 
 1. Start a feature branch from the latest origin/main. Test and commit locally. Run `npm run preview` at [the fixed local address](http://127.0.0.1:64412/) and rebuild after edits. Keep private material outside the public repository.
 2. On approval to push, push the branch and open a pull request for full checks. The branch is public. Pages remains unchanged.
-3. An explicit request to publish on GitHub Pages authorises the push and release. Merge the verified pull request into main, check the deployment and [live site](https://carlobeschi.github.io/website/), then remove the merged branch.
+3. An explicit request to publish on GitHub Pages authorises the push and release. Merge the verified pull request into main, check the deployment and [live site](https://carlobeschi.com/), then remove the merged branch.
 
 ## Preview and test
 

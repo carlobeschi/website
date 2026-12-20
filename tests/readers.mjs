@@ -2,7 +2,7 @@ import { buildSlides } from './slides.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
-const base = 'https://carlobeschi.github.io/website/'
+const base = 'https://carlobeschi.com/'
 const url = path => new URL(path,base).href
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 
