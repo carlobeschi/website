@@ -7,6 +7,7 @@ stories.remove()
 
 const modal = document.querySelector('dialog[aria-labelledby="title"]')
 const navigation = modal.querySelector('nav')
+modal.classList.toggle('plain-intro', new URLSearchParams(location.search).get('titles') === 'plain')
 const themes = Array.from(document.querySelectorAll('.tree button'), pin => ({
   key: pin.dataset.note, label: pin.textContent
 }))

@@ -353,3 +353,15 @@ body:has(.tree-stories) :is(.tree button,#next,footer button){display:none}
 .invitation:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:590px){.invitation span{display:none}}
 @media(max-height:530px) and (orientation:landscape){.invitation{line-height:32px}}
+
+/* Compare the opening lines as prose while retaining the dialog headings. */
+dialog.plain-intro:not([data-place="credits"]) h2{
+  font:inherit;font-size:18px;line-height:1.6;letter-spacing:normal
+}
+dialog.plain-intro[data-place="brescia"] h2::before{content:none}
+@media(max-width:700px) and (orientation:portrait){
+  dialog.plain-intro:not([data-place="credits"]) h2{font-size:16px}
+}
+@media(max-height:530px){
+  dialog.plain-intro:not([data-place="credits"]) h2{font-size:15px;line-height:1.45}
+}
