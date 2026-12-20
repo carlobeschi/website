@@ -79,7 +79,9 @@ h1{font-size:7.15vw}
 }
 .cv{display:inline-block}
 footer{max-width:1480px;margin:auto;text-align:right;padding:0 6% var(--foot-gap)}
-footer button{font:13px Menlo,monospace;color:#365669;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+footer button,.invitation{font:12px Menlo,monospace;color:#647477;text-decoration:none;text-underline-offset:4px}
+footer button{min-height:40px}
+footer button:hover,.invitation:hover{text-decoration:underline}
 .film{margin-bottom:0}
 dialog p{white-space:pre-line;margin-bottom:0}
 dialog form button{min-width:40px;min-height:40px}
@@ -349,8 +351,5 @@ article h1 span{color:#e85923}
 .tree-stories small{font:14px Menlo,monospace;color:#246772}
 .tree-stories a{color:#155f60;text-decoration:underline;text-underline-offset:3px}
 body:has(.tree-stories) :is(.tree button,#next,footer button){display:none}
-.invitation{float:left;display:block;font:13px/40px Menlo,monospace;color:#246772}
-.invitation em{font:italic 16px Georgia,serif}
-.invitation:hover{text-decoration:underline;text-underline-offset:4px}
+.invitation{float:left;display:block;line-height:40px}
 @media(max-height:530px) and (orientation:landscape){.invitation{line-height:32px}}
-@media(max-width:360px){.invitation{font-size:12px}.invitation em{font-size:14px}}
