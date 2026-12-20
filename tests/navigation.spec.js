@@ -24,7 +24,7 @@ test('visit the islands, enlarge a photograph and find the attic', { tag: '@quic
   await expect(page.locator('dialog[open]')).toHaveCount(0)
   await page.locator('header a[href="now.html"]').click()
   await expect(page.locator('#tide')).toBeVisible()
-  const labels = ['Performance', 'Move', 'AI & code', 'Humans & AI']
+  const labels = ['Performance', 'Move', 'AI & code', 'Humans & AIs']
   await expect(page.locator('.sign')).toHaveText(labels)
   expect(await page.locator('.sign').evaluateAll(signs => signs.every(s => getComputedStyle(s).opacity === '1' && !s.getAnimations().some(a => a.animationName === 'expose')))).toBe(true)
   let index = 0
