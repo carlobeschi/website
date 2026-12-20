@@ -350,7 +350,6 @@ article h1 span{color:#e85923}
 .tree-stories a{color:#155f60;text-decoration:underline;text-underline-offset:3px}
 body:has(.tree-stories) :is(.tree button,#next,footer button){display:none}
 .invitation{float:left;display:block;font:13px/40px Menlo,monospace;color:#246772}
-.invitation span{font:italic 16px Georgia,serif}
+.invitation em{font:italic 16px Georgia,serif}
 .invitation:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:590px){.invitation span{display:none}}
 @media(max-height:530px) and (orientation:landscape){.invitation{line-height:32px}}
