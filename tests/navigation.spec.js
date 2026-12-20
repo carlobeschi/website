@@ -97,7 +97,7 @@ test('the evening sky is an optional discovery', async ({ page }) => {
 test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }, async ({page}) => {
   await page.goto('./v2/?from=old#humans-and-ai')
   await expect(page).toHaveURL(/\/website\/\?from=old#humans-and-ai$/)
-  await expect(page.locator('dialog[open]')).toContainText('The plot thickens.')
+  await expect(page.locator('dialog[open]')).toContainText('Then along came AI.')
   await page.goto('./v2/software-and-ai.html')
   await expect(page).toHaveURL(/\/website\/software-and-ai\.html$/)
   await expect(page.locator('.essay-art')).toBeVisible()
@@ -144,4 +144,16 @@ test('the red thread opens a story before the attic', async ({ page }) => {
   await expect(story).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(story).toBeHidden()
+})
+
+test('the waiting list opens the 2009 blog clipping', async ({ page }) => {
+  await page.goto('./attic.html#italian-agile-movement')
+  const note = page.getByRole('link', { name: 'the waiting list' })
+  await note.click()
+  const clipping = page.getByRole('dialog', { name: /Agile Day a Bologna/ })
+  await expect(clipping).toContainText('Venerdì :-))')
+  await expect(clipping.getByRole('link')).toHaveAttribute('href', await note.getAttribute('href'))
+  await page.keyboard.press('Escape')
+  await expect(clipping).toBeHidden()
+  await expect(note).toBeFocused()
 })

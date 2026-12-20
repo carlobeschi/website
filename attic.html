@@ -58,6 +58,23 @@ body{overflow-x:clip}
 #notebook .pair a:last-of-type img{transform:rotate(2deg)}
 #notebook .pair figcaption{grid-column:1/-1;margin-top:.25em}
 @media(max-width:560px){#notebook .pair{grid-template-columns:1fr}}
+#italian-agile-movement{scroll-margin-top:20vh}
+#waiting-list{white-space:nowrap;font:inherit;color:#95382d;text-decoration:underline dotted;text-underline-offset:4px}
+#clipping{padding:0;border:none;background:transparent;width:min(92vw,470px);max-height:90dvh;color:#402917;filter:drop-shadow(0 9px 12px #140d0660)}
+#clipping::backdrop{background:#102334a8}
+#clipping .sheet{
+  position:relative;margin:8px;padding:clamp(28px,8vw,54px) clamp(25px,7vw,42px);transform:rotate(-1deg);
+  clip-path:polygon(0 4%,3% 3%,4% 1%,11% 1.4%,12% .7%,76% 1%,89% .4%,96% 1%,97% 3%,100% 5%,99.6% 53%,98% 54%,99.8% 55%,99% 93%,96% 94%,95% 97%,91% 99%,72% 98.6%,71% 99.5%,26% 99%,23% 98%,21% 99%,1% 98%,.5% 69%,2% 68%,0 67%);
+  background:linear-gradient(176deg,transparent 48%,#98662817 50%,#fff8da85 50.3%,transparent 53%),
+    radial-gradient(ellipse at 0 100%,#ac67304a,transparent 38%),radial-gradient(ellipse at 86% 0,#bf82332b,transparent 35%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.22' d='M0 0H150V150H0z'/%3E%3C/svg%3E"),#faeac0;
+  box-shadow:inset 0 0 40px #a5692857
+}
+#clipping button{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit;font:30px Georgia}
+#clipping time,#clipping a{font:13px/1.5 'Courier New',monospace;color:#783325}
+#clipping h2{font-size:clamp(25px,6vw,34px);margin:.6em 0 1em}
+#clipping p{font:20px/1.45 Georgia;margin:1em 0}
+#clipping a{display:inline-block;margin-top:1em}
 </style>
 <main>
 <nav aria-label="Back to the site"><a href="index.html">← Back to the tree</a><a href="more.html?tv=photo#index">and before →</a></nav>
@@ -83,9 +100,9 @@ body{overflow-x:clip}
 <p>I started WebDeBS with friends in Brescia. One Saturday we gave ourselves a day to teach Scrum. We even put the deadline in the title.</p>
 </section>
 <img class="loose rabbit" loading="lazy" src="art/attic-rabbit.webp" alt="">
-<section>
+<section id="italian-agile-movement">
 <h2>Italian Agile Movement</h2>
-<p>In 2009 I was delighted just to get off the waiting list for Italian Agile Day in Bologna. A few years later I was chairing the conference. I became the first president of the Italian Agile Movement.</p>
+<p>In 2009 I was delighted just to get off <a id="waiting-list" href="https://carl0z.wordpress.com/2009/11/16/agile-day-a-bologna/">the waiting list</a> for Italian Agile Day in Bologna. A few years later I was chairing the conference. I became the first president of the Italian Agile Movement.</p>
 
 </section>
 <section>
@@ -142,4 +159,29 @@ body{overflow-x:clip}
 </article>
 <footer><a href="index.html">← Back to the tree</a><img loading="lazy" src="art/attic-typewriter.webp" alt=""></footer>
 </main>
+<dialog id="clipping" lang="it" aria-labelledby="post-title">
+  <div class="sheet">
+    <button type="button" aria-label="Chiudi" autofocus>×</button>
+    <time datetime="2009-11-16">16 novembre 2009</time>
+    <h2 id="post-title">Agile Day a Bologna …</h2>
+    <p>Mi hanno ripescato, dalla lista d’attesa, su eventbrite.</p>
+    <p>Sono contentissimo di andarci. Venerdì :-))</p>
+    <a href="https://carl0z.wordpress.com/2009/11/16/agile-day-a-bologna/">Come Quando Fuori Piove ↗</a>
+  </div>
+</dialog>
+<script>
+const clipping = document.querySelector('#clipping')
+const note = document.querySelector('#waiting-list')
+if (clipping.showModal) {
+  note.setAttribute('aria-haspopup', 'dialog')
+  note.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+    event.preventDefault()
+    clipping.showModal()
+  })
+  clipping.addEventListener('click', event => {
+    if (event.target === clipping || event.target.closest('button')) clipping.close()
+  })
+}
+</script>
 </html>
