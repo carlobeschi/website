@@ -170,6 +170,7 @@ for(const node of document.querySelectorAll('main,.faces,.places,.bio,.tree,.bio
 drawFilmLines()
 
 // Keep the portraits in sequence. Draw the other frames without replacement.
+const keynote = ['we-win-together', document.querySelector('[data-keynote]').alt, 2026]
 const memories = [
   ['grembiuli', 'A shopfront in Brescia', 2013, 'Italy'],
   ['pendolo', 'Handwritten notes on squared paper', 2013, 'Italy'],
@@ -204,9 +205,9 @@ photoPrint.addEventListener('click', event => {
   if (event.target === photoPrint) photoPrint.close()
 })
 for (const strip of document.querySelectorAll('.film div')) {
-  const buttons = Array.from(strip.children, (_, index) => {
+  const buttons = Array.from(strip.children, (image, index) => {
     const portrait = index % 2 === (strip.closest('.faces') ? 0 : 1)
-    const frame = portrait ? portraits.shift() : memories.splice(Math.floor(Math.random()*memories.length), 1)[0]
+    const frame = image.hasAttribute('data-keynote') ? keynote : portrait ? portraits.shift() : memories.splice(Math.floor(Math.random()*memories.length), 1)[0]
     const button = document.createElement('button')
     button.setAttribute('aria-haspopup', 'dialog')
     button.setAttribute('aria-label', 'Enlarge photo: ' + frame[1])
