@@ -17,7 +17,7 @@ test('visit the islands, enlarge a photograph and find the attic', { tag: '@quic
   await expect(page.locator('#print-caption')).toHaveText('2004 · Brazil')
   await page.keyboard.press('Escape')
   await expect(page.locator('#print')).toBeHidden()
-  await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Humans & AI'])
+  await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Software & AI'])
   await page.locator('.tree button[data-note="ai"]').click()
   await expect(page.locator('dialog a:visible')).toHaveAttribute('href', 'humans-and-ai.html')
   await page.locator('dialog[open] form button').click()
