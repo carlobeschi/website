@@ -70,7 +70,7 @@ test('simplify the scene and bring the islands back', { tag: '@quick' }, async (
   await page.locator('#less').click()
   await expect(page.locator('#bare')).toBeVisible()
   await expect(page.locator('main')).toBeHidden()
-  await page.locator('#undo').click()
+  await page.getByRole('button', { name: 'Bring back the islands, not the circus.' }).click()
   await expect(page.locator('#bare')).toBeHidden()
   await expect(page.locator('#boat')).toBeVisible()
   await expect(page.locator('#less')).toBeHidden()
