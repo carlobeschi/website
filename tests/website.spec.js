@@ -45,7 +45,7 @@ const stories = [
   ['Hacking', 'Brescia & Bologna', 'Free internet. Free software. Everyone is a journalist.'],
   ['Agile Development', 'Brescia, Milan & London', 'Houses, clothes, loans, clothes again. And haircuts.'],
   ['Engineering Leadership', 'London', 'The software was the easy bit.'],
-  ['Software & AI', 'London / 2020s', 'The plot thickens.']
+  ['Software & AI', 'London / 2020s', 'Then along came AI.']
 ]
 test('four stories restore focus on Escape', async ({ page }) => {
   for (const [theme, place, text] of stories) {
@@ -61,7 +61,7 @@ test('four stories restore focus on Escape', async ({ page }) => {
       await expect(dialog.locator('em')).toHaveText('And nails, of course.')
     }
     if (theme === 'Engineering Leadership') {
-      await expect(dialog).toContainText('And how on earth you measure that.')
+      await expect(dialog).toContainText('And how on earth do you measure that?')
     }
     const thesis = dialog.getByRole('link', { name: /When hackers do politics/ })
     if (theme === 'Hacking') {
@@ -101,7 +101,7 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
   const dialog = page.getByRole('dialog')
   const thesis = dialog.getByRole('link', {name:/When hackers do politics/})
   await dialog.getByRole('button', {name:'previous story, Software & AI'}).click()
-  await expect(dialog).toContainText('The plot thickens.')
+  await expect(dialog).toContainText('Then along came AI.')
   await expect(thesis).toBeHidden()
   const article = dialog.getByRole('link', {name:/What I’m up to these days/})
   await expect(article).toHaveAttribute('href','now.html')
@@ -185,7 +185,7 @@ test('the introduction and four dated stories are accessible by direct link', as
     await expect(dialog.locator('small')).toContainText(/20\d0s/)
   }
   await page.reload()
-  await expect(dialog).toContainText('The plot thickens.')
+  await expect(dialog).toContainText('Then along came AI.')
   await page.keyboard.press('ArrowRight')
   await expect(page).toHaveURL(/#media-activism$/)
   await dialog.getByRole('button',{name:'Close',exact:true}).click()
@@ -195,7 +195,7 @@ test('the introduction and four dated stories are accessible by direct link', as
   await page.goBack()
   await expect(dialog).not.toBeVisible()
   await page.goForward()
-  await expect(dialog).toContainText('The plot thickens.')
+  await expect(dialog).toContainText('Then along came AI.')
 })
 
 test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, async ({page, request}) => {
