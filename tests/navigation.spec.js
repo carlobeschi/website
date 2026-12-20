@@ -74,6 +74,24 @@ test('simplify the scene and bring the islands back', { tag: '@quick' }, async (
   await expect(page.locator('#bare')).toBeHidden()
   await expect(page.locator('#boat')).toBeVisible()
   await expect(page.locator('#less')).toBeHidden()
+  const sky = page.locator('.now-intro')
+  await sky.click()
+  await page.locator('.water').click()
+  await page.locator('#boat').click()
+  await expect(page.locator('dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#less')).toBeHidden()
+  await expect(page.locator('body')).not.toHaveClass(/dusk/)
+  await expect(page.locator('#boat svg')).toHaveCSS('animation-name','none')
+})
+
+test('the evening sky is an optional discovery', async ({ page }) => {
+  await page.goto('./now.html')
+  await expect(page.locator('body')).not.toHaveClass(/dusk/)
+  await page.locator('.now-intro').click()
+  await expect(page.locator('body')).toHaveClass(/dusk/)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('body')).not.toHaveClass(/dusk/)
 })
 
 test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }, async ({page}) => {
