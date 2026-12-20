@@ -124,7 +124,8 @@ dialog:not([data-place="credits"]) h2{
   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0
 }
 dialog:not([data-place="credits"]) p{margin:16px var(--inset) 30px}
-dialog a:not([hidden]){display:block;margin:-10px var(--inset) 28px;text-decoration:underline;text-underline-offset:4px;color:#17616a}
+dialog > a:not([hidden]){display:block;margin:-10px var(--inset) 28px}
+dialog a:not([hidden]){text-decoration:underline;text-underline-offset:4px;color:#17616a}
 dialog form button{background:white;border-radius:50%;line-height:1}
 @media(max-height:530px){
   dialog:not([data-place="credits"]) small{min-height:65px;padding-right:63px}

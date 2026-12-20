@@ -43,7 +43,7 @@ test('the three fragments wrap in a cycle', async ({ page }) => {
 
 const stories = [
   ['Hacking', 'Brescia & Bologna', 'Free internet. Free software. Everyone is a journalist.'],
-  ['Agile Development', 'Brescia, Milan & London', 'Houses, clothes, loans, clothes again. And haircuts.'],
+  ['Agile Development', 'Brescia, Milan & London', 'I had found my people.'],
   ['Engineering Leadership', 'London', 'The software was the easy bit.'],
   ['Software & AI', 'London / 2020s', 'Then along came AI.']
 ]
@@ -57,8 +57,8 @@ test('four stories restore focus on Escape', async ({ page }) => {
     await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
     if (theme === 'Agile Development') {
-      await expect(dialog).not.toContainText('Casa.it')
-      await expect(dialog.locator('em')).toHaveText('And nails, of course.')
+      await expect(dialog).toContainText('Joe recommended a book.')
+      await expect(dialog.locator('em')).toHaveText('It’s 2027 and we are still uncovering better ways of developing software.')
     }
     if (theme === 'Engineering Leadership') {
       await expect(dialog).toContainText('And how on earth do you measure that?')
@@ -170,8 +170,9 @@ test('poetry PDFs in the attic and performance essay on the tree', async ({page,
   }
   await page.goto('./#software-engineering')
   const dialog = page.getByRole('dialog')
-  await expect(dialog).toContainText('Houses, clothes, loans, clothes again. And haircuts.')
-  await expect(dialog.getByRole('link')).toHaveCount(0)
+  await expect(dialog).toContainText('I had found my people.')
+  await expect(dialog.getByRole('link')).toHaveCount(5)
+  await expect(dialog.locator('em a')).toHaveAttribute('href', 'https://agilemanifesto.org/')
   await page.keyboard.press('ArrowRight')
   await expect(dialog.getByRole('link', {name:/When the numbers and the engineers disagree/})).toHaveAttribute('href', 'performance.html')
 })
