@@ -1,9 +1,14 @@
 const { test, expect } = require('@playwright/test')
 
-test('visit the islands, enlarge a photograph and find the attic', { tag: '@quick' }, async ({ page }) => {
+function watchErrors(page) {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
+  return errors
+}
+
+test('visit the islands and read all four essays', { tag: '@quick' }, async ({ page }) => {
+  const errors = watchErrors(page)
   await page.goto('./')
   const frames = page.locator('.film button')
   await expect(frames).toHaveCount(13)
@@ -36,6 +41,12 @@ test('visit the islands, enlarge a photograph and find the attic', { tag: '@quic
     await page.getByText('Back to the islands',{exact:false}).click()
     await expect(page.locator('.sign')).toHaveCount(4)
   }
+  expect(errors).toEqual([])
+})
+
+test('from Focus to Talks, enlarge a photograph and find the attic', { tag: '@quick' }, async ({page}) => {
+  const errors = watchErrors(page)
+  await page.goto('./now.html')
   await page.locator('header a[href^="more.html"]').click()
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
   await expect(page.locator('#selection .row')).toHaveCount(10)
@@ -259,4 +270,20 @@ test('five main destinations and the illustrated attic', async ({page}) => {
       await page.keyboard.press('Escape')
     }
   }
+})
+
+test.describe('Readers without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+  test('the agent page leads to essays, talks and contacts', { tag: '@quick' }, async ({page}) => {
+    await page.goto('./')
+    await page.locator('a[href="machines.html"]').click()
+    await expect(page.locator('main a[href$=".md"][aria-label^="Markdown"]')).toHaveCount(4)
+    await expect(page.locator('a[href="contacts.html"]')).toBeVisible()
+    await page.locator('a[href^="more.html"]').click()
+    await expect(page.locator('#selection li')).toHaveCount(10)
+    await expect(page.locator('#selection')).toContainText('Staying agile')
+    await page.locator('#archive summary').click()
+    await expect(page.locator('#remaining')).toBeVisible()
+    await expect(page.locator('#remaining')).toContainText('WordCamp Milano')
+  })
 })

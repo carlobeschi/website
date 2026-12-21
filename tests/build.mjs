@@ -1,3 +1,4 @@
+import { checkReaders } from "./check-readers.mjs"
 import { buildReaders } from './readers.mjs'
 import { copyFileSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -66,3 +67,4 @@ ${robots}
 `)
 }
 buildReaders(root)
+checkReaders(root)
