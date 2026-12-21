@@ -1,0 +1,104 @@
+.illustrated #room{display:flex;justify-content:safe center;align-items:center;overflow-x:auto;overscroll-behavior-x:contain}
+.illustrated #scene{flex:none;width:min(100vw,calc(2 * var(--space)));height:auto;aspect-ratio:2;container-type:normal}
+.panorama{display:block;width:100%;height:auto}
+.spot{position:absolute;border-radius:48%;background:transparent}
+.spot::after{content:'+';position:absolute;top:5%;right:3%;width:clamp(22px,2vw,30px);aspect-ratio:1;display:grid;place-items:center;font: bold 20px/1 Georgia;color:#9b3215;background:#fffdf4;border:1px solid;box-shadow:1px 2px 3px #40291755;border-radius:50%;transition:transform .16s}
+.spot:is(:hover,:focus-visible)::after{background:#a1391c;color:white;transform:scale(1.15)}
+.spot:is(:hover,:focus-visible){background:radial-gradient(#fff7bb33,transparent 70%);outline:2px dashed white;box-shadow:0 0 0 3px #5e331ba6}
+.spot:last-child::after{right:-14%;top:-10%}
+#contents .prints button{grid-template-columns:1fr;justify-items:center;padding:14px 0}
+#contents .prints small{display:none}
+#contents .prints img{width:100%;height:18vh;object-fit:contain}
+@media(max-aspect-ratio: 6/5){
+ .illustrated #scene{width:min(260vw,calc(2 * var(--space) - 80px))}
+ .illustrated #room::after{content:'←   Scroll to explore   →';position:fixed;bottom:3vh;width:100%;left:0;text-align:center;font:14px Menlo,monospace;pointer-events:none}
+}
+/* The same perspective drawing, printed lightly under the coloured cutouts. */
+.ink .panorama{filter:grayscale(1) contrast(1.55) brightness(1.24);opacity:.57}
+.ink .cut{position:absolute;inset:0;background:url(art/attic-room.png) center/100% 100% no-repeat;pointer-events:none}
+.ink{--box-edge:27% 74%,30% 66%,37% 61%,37% 59%,41.5% 56.5%,42.5% 62%,45% 62%,45.4% 59%,53.5% 61.5%,53.4% 63%,57.7% 68.5%,55.9% 75.3%,54.8% 74%,54.8% 85.5%,52.3% 93%,34.7% 95.5%,30% 87.7%,30% 77%}
+.ink .rust{filter:url(#rust);clip-path:polygon(var(--box-edge))}
+.ink .petrol{filter:url(#petrol);clip-path:polygon(63.3% 67%,63.3% 57%,61.5% 57%,63% 52%,64.7% 51%,64.3% 49%,67% 48%,67% 46.5%,70.6% 45%,71% 50%,72% 50%,72.6% 46%,79.5% 46.5%,78.8% 53%,79% 61.5%,83% 61%,87% 64%,89% 71%,89% 81%,87% 88%,84% 92%,80% 93%,76% 90%,74% 94%,66% 96%,65% 89%,68% 86%,72% 87%,73% 82%,73% 70%)}
+.ink .paper{position:absolute;height:auto;pointer-events:none;mask-image:radial-gradient(ellipse closest-side,#000 64%,transparent 100%)}
+.ink .pig{width:22%;left:5%;bottom:3%;transform:rotate(-6deg)}
+.ink .mac{width:12%;left:31%;top:31%}
+.ink .bunny{width:10%;left:77.6%;top:37%;height:27%;object-fit:contain}
+.ink .journal{width:18%;left:55%;top:65%;transform:rotate(6deg)}
+.ink .spot::after{background:white;box-shadow:none;top:10%;right:5%}
+.ink .spot[aria-label="Books & pig"]::after{top:75%;right:14%}
+.ink .spot:is(:hover,:focus-visible)::after{background:#b54018}
+.ink .spot:is(:hover,:focus-visible){box-shadow:none;outline:2px dashed #b54018;background:none}
+
+/* 10 — ink on paper */
+.refined #room[hidden],.refined #room::after,.refined .spot::after,.pocket{display:none}
+.refined #scene:not(.drawn){visibility:hidden}
+.refined .cut{background-image:url(art/attic-room.jpg)}
+.refined .rust{filter:url(#rust) saturate(.68) hue-rotate(8deg) brightness(.94)}
+.refined .petrol{filter:url(#petrol) saturate(.53) hue-rotate(-19deg) brightness(.94)}
+.refined .cut.lit{opacity:.84}
+.refined .paper{mask-image:none;mix-blend-mode:multiply;filter:contrast(1.05);transition:translate .18s}
+.refined .paper.lit{translate:0 -2px}
+.refined .pig{width:22%;left:4%;bottom:4%;transform:rotate(-4deg);mix-blend-mode:normal;clip-path:polygon(45% 10%,59% 8%,56% 19%,61% 22%,59% 28%,65% 30%,58% 33%,64% 39%,60% 42%,60% 49%,63% 50%,61% 57%,64% 63%,64% 79%,62% 82%,62% 92%,39% 93%,40% 76%,37% 70%,42% 61%,38% 58%,39% 55%,34% 55%,41% 42%,39% 34%,43% 33%,42% 23%,47% 19%)}
+.refined .mac{width:12%;left:31%;top:30%;mix-blend-mode:normal;clip-path:polygon(26% 59%,26% 34%,36% 28%,39% 22%,58% 22%,59% 14%,69% 13%,72% 30%,71% 63%,90% 67%,95% 74%,46% 83%,23% 74%,22% 61%)}
+.refined .bunny{width:11%;height:auto;left:77%;top:35%;mix-blend-mode:normal;mask-image:radial-gradient(ellipse 40% 50% at 50% 48%,black 55%,transparent 97%),radial-gradient(ellipse 43% 10% at 50% 81%,black 70%,transparent)}
+.refined .journal{width:18%;left:55%;top:65%;transform:rotate(7deg) scaleY(.87)}
+.refined .ink::before,.refined .ink::after{content:'';position:absolute;pointer-events:none;background:radial-gradient(ellipse,#22333c65,transparent 69%);width:13%;height:4%;left:9%;bottom:4%;transform:rotate(-5deg)}
+.refined .ink::after{left:56%;bottom:12.4%;width:16%;transform:rotate(8deg)}
+.refined .spot{border-radius:8%;min-width:30px;min-height:34px;--tilt:-7deg}
+.refined .spot:nth-of-type(even){--tilt:8deg}
+.refined .spot svg{position:absolute;top:4%;right:1%;width:clamp(15px,1.6vw,23px);color:#a14020;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:2;transform:rotate(var(--tilt));transition:transform .18s}
+.refined .spot:is(:hover,:focus-visible){outline:none;box-shadow:none}
+.refined .spot:is(:hover,:focus-visible) svg{transform:rotate(0) scale(1.22);stroke-width:2.6}
+.refined .spot:focus-visible{outline:2px solid #15364b;outline-offset:3px;box-shadow:0 0 0 3px white}
+.refined .spot:first-of-type svg{top:22%;right:16%}
+.refined .spot:nth-of-type(2) svg{top:14%;right:7%}
+.refined .spot:nth-of-type(7) svg{top:15%;right:14%}
+.refined .spot:nth-of-type(5) svg{right:-5%}
+.pocket.fallback{display:block}
+.pocket.fallback>button,.pocket>span{display:none}
+.pocket{width:min(89%,620px);margin:10px auto 38px;text-align:center}
+.pocket>button,.pocket>span{font:14px/1.5 Menlo,monospace}
+.pocket>button{color:#a14020;text-decoration:underline;padding:10px}
+.close-up+.pocket>span{display:inline;color:#236460}
+.pocket h2{font:italic 25px Georgia;text-align:left;margin:14px 0 6px;color:#236460}
+.shelf button{display:flex;align-items:center;gap:16px;min-height:44px;text-align:left;border-bottom:1px dotted #23646063;width:100%;font:17px Georgia}
+.shelf small{font:13px Menlo,monospace;color:var(--rust)}
+@media(max-aspect-ratio:6/5){
+ body.refined{overflow:auto}
+ .refined #room{height:auto;margin-top:2vh}
+ .refined #scene{width:100vw}
+ .refined #room.close-up #scene{width:min(255vw,135svh)}
+ .refined .pocket{display:block}
+ .refined:has(dialog[open]){overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ .refined .paper,.refined .spot svg{transition:none}
+ .refined .paper.lit{translate:none}
+}
+
+/* Keep the parcel label and the coloured cutout in the same room coordinates. */
+.refined #scene.brazil{container-type:inline-size}
+.brazil .panorama{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,27% 74%,var(--box-edge),27% 74%,0 0)}
+.brazil .rust{transform-origin:42% 78%;transform:scale(.85)}
+.brazil .parcel{
+ position:absolute;left:37.8%;top:74.3%;width:10.4%;height:14.7%;
+ display:grid;place-items:center;pointer-events:none;transform:rotate(-4deg);
+ font: bold 3.25cqw/1 'Bradley Hand','Segoe Print',cursive;color:#272427;
+ background:linear-gradient(145deg,#fff5d9,#f4dfb5);box-shadow:0 .12cqw .2cqw #54270957;
+ clip-path:polygon(1% 2%,32% 0,69% 2%,100% 0,99% 52%,100% 98%,62% 100%,19% 99%,0 100%,1% 68%,0 20%)
+}
+.brazil .panorama{mask-image:radial-gradient(ellipse 19% 26% at 42% 78%,transparent 77%,#000 110%)}
+.brazil .parcel{box-shadow:none}
+.brazil .ground{position:absolute;left:25%;top:78%;width:35%;height:20%;transform:rotate(-4deg);background:radial-gradient(ellipse at 50% 60%,#32313975 0%,#41414742 34%,transparent 68%);pointer-events:none}
+
+/* In portrait the full inventory is already visible below the room. */
+@media(max-aspect-ratio:6/5){
+ body.refined #inventory{display:none}
+}
+@media(max-width:920px) and (max-aspect-ratio:6/5){
+ body.refined:has(.attic-bar){--bar:86px}
+ body.refined header.site-header.attic-bar{display:grid;grid-template:46px 40px / 1fr}
+ body.refined .attic-bar .pages{grid-area:1/1;justify-self:center}
+ body.refined .attic-bar h1{grid-area:2/1;justify-self:center;font-size:29px}
+ body.refined #room{margin-top:6px}
+}

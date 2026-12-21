@@ -54,9 +54,7 @@ export function buildReaders(root) {
   // The TV enhances these static lists from the same records.
   let page = read('more.html')
   const rows = JSON.parse(page.match(/entries=(\[[\s\S]*?\n\])\s*const channel/)[1])
-  buildSlides(root, [...rows,
-    ['2014', 'The marshmallow challenge', 'miniIAD, Trento', {Slides:'slides/marshmallow.html'}, false, '../attic.html#marshmallow']
-  ])
+  buildSlides(root, rows)
   for (const id of ['selection','remaining']) {
     const items = rows.filter(row => Boolean(row[4]) === (id === 'selection'))
     const list = items.map(([year,title,venue,media,,note]) => {
