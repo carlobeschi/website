@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 test('artwork loads, the page fits and the career link leads to the CV', { tag: '@quick' }, async ({ page }) => {
   const images = page.locator('main img')
-  await expect(images).toHaveCount(14)
+  await expect(images).toHaveCount(13)
   await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())))
   for (const strip of ['.faces', '.places']) {
     expect(await page.locator(strip).evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toContain('film.webp')
@@ -90,7 +90,7 @@ test('both strips have distinct prints and the same colour treatment', async ({p
   for (const strip of ['.faces', '.places']) {
     const prints = page.locator(strip + ' div')
     const sources = await prints.locator('img').evaluateAll(images => images.map(img => img.src))
-    expect(new Set(sources).size).toBe(strip === '.faces' ? 6 : 7)
+    expect(new Set(sources).size).toBe(6)
     await expect(prints).toHaveCSS('filter', 'grayscale(1)')
   }
 })
@@ -210,4 +210,30 @@ test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, as
   const response = await request.get(await pdf.evaluate(a => a.href))
   expect(response.ok()).toBeTruthy()
   expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-')
+})
+
+test('the same twelve prints appear in order and spare prints open in Photos', { tag: '@quick' }, async ({page}) => {
+  const names = ['firefox','tagliatelle','around-the-table','flowers','squirrel','beach',
+    'snow','workshop','we-win-together','windowsill','books-pig','paper-ears']
+  const sequence = () => page.locator('.film img').evaluateAll(images => images.map(i => i.getAttribute('src')))
+  const sources = names.map(name => 'art/' + name + '.jpg')
+  expect(await sequence()).toEqual(sources)
+  await page.reload()
+  expect(await sequence()).toEqual(sources)
+  await page.goto('./me.html')
+  expect(await sequence()).toEqual(sources)
+  await page.goto('./attic.html')
+  await page.getByRole('button', {name:'Photos',exact:true}).click()
+  const album = page.locator('#contents .index')
+  await expect(album.locator('button')).toHaveCount(19)
+  await album.locator('img').evaluateAll(images => Promise.all(images.map(i => i.decode())))
+  const previews = await album.locator('img').evaluateAll(images => images.map(i => i.src.split('/').pop()))
+  expect(previews).toEqual(expect.arrayContaining(['camera.webp','under-the-eaves.webp','summit.webp','smile.webp']))
+  expect(previews.filter(name => names.includes(name.replace(/\.webp$/, '')))).toEqual([])
+  await album.getByRole('button',{name:'Behind the blue mug'}).click()
+  await expect(page.locator('#contents img')).toHaveAttribute('src','art/mug.jpg')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('#contents img')).toHaveAttribute('src','art/pendolo.jpg')
+  await page.locator('#all').click()
+  await expect(album).toBeVisible()
 })
