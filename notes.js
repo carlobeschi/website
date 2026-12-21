@@ -1,18 +1,4 @@
 const notes={
-  "experiments": [
-    "As AIs join in",
-    "Two programmers, both machines.",
-    "Would two AI agents working together write better code than one? I compared them on 71 problems. The results were inconclusive.",
-    "Read the study",
-    "https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md"
-  ],
-  "dora": [
-    "Engineering effectiveness",
-    "How do we know we’re getting better?",
-    "A talk I gave at Agile Cambridge in 2023 about using DORA metrics to improve how we build software.",
-    "See the slides",
-    "https://agilecambridge.net/sites/default/files/resources/Agile%20Cambridge%202023%20%20-%20Improving%20Engineering%20Performance%2C%20the%20DORA%20way%20%20%281%29.pdf"
-  ],
   "time": [
     "As AIs join in",
     "Time saved. Whose time?",
@@ -25,15 +11,31 @@ const notes={
   ]
 ,
 boat:['','','Both islands keep bringing me back to the same question. How do people build technology together, and how does that technology change the way they work together?']}
+const reading={
+ outcomes:[
+  ['Measuring engineering effectiveness','performance.html'],
+  ['How teams work together','move.html']
+ ],
+ time:[
+  ['AI adoption at Treatwell','software-and-ai.html'],
+  ['The Motion · agents in conversation','humans-and-ai.html#a-room-with-two-seats'],
+  ['PairBench · agents writing code','humans-and-ai.html#a-room-with-a-keyboard']
+ ]
+}
 const modal=document.querySelector('dialog')
 document.querySelectorAll('button[data-note]').forEach(b=>b.onclick=()=>{
- const [tag,title,body,label,url]=notes[b.dataset.note]
+ const [tag,title,body]=notes[b.dataset.note]
  for(const [sel,txt] of [['small',tag],['h2',title],['p',body]]) modal.querySelector(sel).textContent=txt
  modal.setAttribute('aria-labelledby',title?'title':'body')
  modal.classList.toggle('question',!title)
  const box=modal.querySelector('div')
  box.replaceChildren()
- if(url){const a=document.createElement('a');a.href=url;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener noreferrer';box.append(a)}
+ for(const [label,href] of reading[b.dataset.note] || []){
+  const a=document.createElement('a')
+  a.href=href
+  a.textContent=label+' →'
+  box.append(a)
+ }
  modal.showModal()
 })
 modal.onclick=e=>{if(e.target===modal&&!modal.matches(':hover'))modal.close()}
