@@ -13,8 +13,9 @@ function transcribe(html) {
   const [title, prose] = body.split('</h1>')
   let number = 1
   const blocks = prose
+    .replace(/<div class="subtitle">([^<]+)<\/div>/g,'*$1*\n\n')
     .replace(/<img [^>]+>|<\/?details[^>]*>|<\/ol>/g,'')
-    .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,'[$2]($1)')
+    .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,(_,href,label) => '['+label+']('+url(href)+')')
     .replace(/<\/?strong>/g,'**').replace(/<\/?em>/g,'*')
     .replace(/<ol[^>]*>|<li>/g, tag => {
       if (tag === '<li>') return (number++) + '. '
@@ -83,7 +84,9 @@ export function buildReaders(root) {
 
 ## Start here
 
-- [CV and contact](${url('cv.html')}): Roles, dates, scope, email, LinkedIn and a downloadable CV.
+- [Focus](${url('now.html')}): Engineering effectiveness, ways of working and AI.
+- [Contacts](${url('contacts.html')}): Email and LinkedIn.
+- [CV](${url('cv.html')}): Roles, dates, scope and a downloadable CV.
 - [Personal site](${url('index.html')}): From Brescia to London by way of Bologna and Fortaleza.
 - [Talks and interviews](${url('talks.md')}): ${rows.length} contributions, with links to recordings and slides where available.
 

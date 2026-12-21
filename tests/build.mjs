@@ -1,3 +1,4 @@
+import { checkReaders } from "./check-readers.mjs"
 import { buildReaders } from './readers.mjs'
 import { copyFileSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -10,7 +11,7 @@ const files = [
   'art/tree.webp', 'art/film.webp',
   'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/smile.jpg', 'art/lab.jpg', 'art/summit.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/we-win-together.jpg', 'art/wordcamp.jpg', 'art/london.jpg',
   'machines.html', 'cv.html', 'Carlo-Beschi-CV.pdf',
-  'index.html', 'contacts.html', 'navigation.css', 'now.html', 'more.html', 'pages.css', 'me.html',
+  'index.html', 'contacts.html', 'art/contacts-watercolour.webp', 'art/contacts-conversation.webp', 'navigation.css', 'now.html', 'more.html', 'pages.css', 'me.html',
   'site.css', 'site.js', 'islands.css', 'notes.js', 'life.js', 'tide.js', 'develop.js',
   'art/ai0.webp', 'art/ai1.webp', 'art/sea0.webp', 'art/sea3.webp',
   'art/20131207-copertina-scrum.webp',
@@ -66,3 +67,4 @@ ${robots}
 `)
 }
 buildReaders(root)
+checkReaders(root)
