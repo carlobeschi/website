@@ -178,55 +178,23 @@ const filmLayout = new ResizeObserver(drawFilmLines)
 for(const node of document.querySelectorAll('main,.faces,.places,.bio,.tree,.bio article'))filmLayout.observe(node)
 drawFilmLines()
 
-// Keep the portraits in sequence. Draw the other frames without replacement.
-const keynote = ['we-win-together', document.querySelector('[data-keynote]').alt, 2026]
-const memories = [
-  ['grembiuli', 'A shopfront in Brescia', 2013, 'Italy'],
-  ['pendolo', 'Handwritten notes on squared paper', 2013, 'Italy'],
-  ['beach', 'A blue boat pulled up on the sand', 2005, 'Brazil'],
-  ['workshop', 'A wall of colourful sticky notes', 'c. 2014', 'Italy'],
-  ['wordcamp', 'Audience facing the screen at WordCamp', 2011, 'Italy'],
-  ['summit', 'Carlo on stage at the Employee Engagement Summit', 2024, 'UK', 'Lily Doyle'],
-  ['london', 'A statue balancing on a bell', 2014, 'UK'],
-  ['lab', 'The Circolab hacklab', 'c. 2005', 'Italy'],
-  ['cadorna', 'A giant needle and thread in the square', 2012, 'Italy'],
-  ['books-pig', 'A toy pig on a pile of books', 'c. 2012', 'Italy']
-]
-const portraits = [
-  ['camera', 'Carlo photographing his reflection', 2004, 'Brazil'],
-  ['mug', 'Carlo at a computer behind a blue mug', 2004, 'Brazil'],
-  ['flowers', 'Carlo in front of a yellow landscape', 'c. 2016', 'UK'],
-  ['firefox', 'Carlo wearing a Firefox T-shirt', 'c. 2010', 'Italy'],
-  ['balloons', 'Carlo beside balloons bearing his face', 'c. 2018', 'UK'],
-  ['smile', 'Carlo smiling', 2017, 'UK']
-]
+// The two strips in the HTML are also the photo sequence without JavaScript.
 const photoPrint = document.querySelector('#print')
 const enlargement = photoPrint.querySelector('img')
-function showPrint(frame) {
-  const [name, description, year, country, photographer] = frame
-  enlargement.src = 'art/' + name + '.jpg'
-  enlargement.alt = description
-  photoPrint.setAttribute('aria-label', description)
-  photoPrint.querySelector('figcaption').textContent = [year, country, photographer && 'Photo by ' + photographer].filter(Boolean).join(' · ')
-  photoPrint.showModal()
-}
 photoPrint.addEventListener('click', event => {
   if (event.target === photoPrint) photoPrint.close()
 })
-for (const strip of document.querySelectorAll('.film div')) {
-  const buttons = Array.from(strip.children, (image, index) => {
-    const portrait = index % 2 === (strip.closest('.faces') ? 0 : 1)
-    const frame = image.hasAttribute('data-keynote') ? keynote : portrait ? portraits.shift() : memories.splice(Math.floor(Math.random()*memories.length), 1)[0]
-    const button = document.createElement('button')
-    button.setAttribute('aria-haspopup', 'dialog')
-    button.setAttribute('aria-label', 'Enlarge photo: ' + frame[1])
-    const thumb = new Image()
-    thumb.alt = ''
-    thumb.srcset = 'art/thumbs/' + frame[0] + '.webp'
-    thumb.src = 'art/' + frame[0] + '.jpg'
-    button.append(thumb)
-    button.onclick = () => showPrint(frame)
-    return button
-  })
-  strip.replaceChildren(...buttons)
+for (const image of document.querySelectorAll('.film img')) {
+  const button = document.createElement('button')
+  button.setAttribute('aria-haspopup', 'dialog')
+  button.setAttribute('aria-label', 'Enlarge photo: ' + image.alt)
+  button.onclick = () => {
+    enlargement.src = image.src
+    enlargement.alt = image.alt
+    photoPrint.setAttribute('aria-label', image.alt)
+    photoPrint.querySelector('figcaption').textContent = image.dataset.caption
+    photoPrint.showModal()
+  }
+  image.replaceWith(button)
+  button.append(image)
 }

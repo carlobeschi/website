@@ -145,20 +145,15 @@ function browse(title='Inventory',ids=items.map(item=>item[0])){
   const i=items.findIndex(item=>item[0]===id)
   const [,label,n]=items[i]
   const b=document.createElement('button')
-  b.innerHTML='<small>'+number(i)+'</small><img alt="" src="'+src(n)+'"><span></span>'
+  const photo=document.getElementById(id).querySelector('img')
+  const image=photo && (themed || title==='Photos' || !n) ? photo.getAttribute('src').replace(/^art\/([\w-]+)\.jpg$/, 'art/thumbs/$1.webp') : src(n)
+  b.innerHTML='<small>'+number(i)+'</small><img alt="" src="'+image+'"><span></span>'
   b.querySelector('span').textContent=label
-  if(themed){
-   b.querySelector('small').remove()
-   const photo=document.getElementById(id).querySelector('img')
-   if(photo)b.querySelector('img').src=photo.src
-  }
+  if(themed)b.querySelector('small').remove()
   b.onclick=()=>openAt(i);list.append(b)
  })
  if(title==='Photos' && !themed){
   list.classList.add('prints')
-  for(const [i,b] of Array.from(list.children).entries()){
-   b.querySelector('img').src=document.getElementById(ids[i]).querySelector('img').src
-  }
  }
  contents.append(list);show(title)
 }
@@ -193,6 +188,9 @@ function deepLink(){
 }
 const tour=tourMode && startAtticTour({scene,items,objects,drawer,openAt})
 if(illustrated){
+ // Loose prints share the Photos box instead of adding hotspots to the room.
+ const prints = [...document.querySelectorAll('#papers .loose-print')]
+ for(const print of prints)items.push([print.id, print.querySelector('h2').textContent])
  document.body.classList.add('illustrated')
  scene.setAttribute('aria-label','Explore the attic')
  if(refined)document.body.classList.add('refined')
@@ -223,7 +221,7 @@ if(illustrated){
  const places=[
   ['Books & pig',7,24,18,55,['books-pig']],
   ['2000–2005',30,59,26,36,['circolab','poetry']],
-  ['Photos',63,46,15,22,['berlin','cadorna','books-pig','circolab','webdebs']],
+  ['Photos',63,46,15,22,['berlin','cadorna','circolab','webdebs','wordcamp',...prints.map(print=>print.id)]],
   ['Old Talks',73,63,16,29,['kanban','wordcamp','predictions','italian-agile-movement']],
   ['A rabbit hole',80,47,5,13,['kindness','resolutions','asos']]
  ]

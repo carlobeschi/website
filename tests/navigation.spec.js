@@ -11,15 +11,15 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   const errors = watchErrors(page)
   await page.goto('./')
   const frames = page.locator('.film button')
-  await expect(frames).toHaveCount(13)
+  await expect(frames).toHaveCount(12)
   const sources = await frames.locator('img').evaluateAll(images => images.map(image => image.src))
-  expect(new Set(sources).size).toBe(13)
+  expect(new Set(sources).size).toBe(12)
   await frames.first().click()
-  await expect(page.locator('#print img')).toHaveAttribute('src', 'art/camera.jpg')
-  await expect(page.locator('#print')).toHaveAccessibleName('Carlo photographing his reflection')
+  await expect(page.locator('#print img')).toHaveAttribute('src', 'art/firefox.jpg')
+  await expect(page.locator('#print')).toHaveAccessibleName('Carlo wearing a Firefox T-shirt')
   await page.keyboard.press('Escape')
-  await page.locator('.film button:has(img[src="art/mug.jpg"])').click()
-  await expect(page.locator('#print-caption')).toHaveText('2004 · Brazil')
+  await page.locator('.film button:has(img[src="art/tagliatelle.jpg"])').click()
+  await expect(page.locator('#print-caption')).toHaveText('2025')
   await page.keyboard.press('Escape')
   await expect(page.locator('#print')).toBeHidden()
   await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Software & AI'])
@@ -196,13 +196,13 @@ test('the attic inventory reaches every item in the room', async ({page}) => {
   if(await page.locator('#inventory').isVisible()){
     await page.locator('#inventory').click()
   }else{
-    await expect(page.locator('.shelf button')).toHaveCount(13)
+    await expect(page.locator('.shelf button')).toHaveCount(27)
     await page.locator('.shelf button').first().click()
     await page.locator('#all').click()
   }
   const entries = page.locator('#drawer .index button')
-  await expect(entries).toHaveCount(13)
-  for (let i = 0; i < 13; i++) {
+  await expect(entries).toHaveCount(27)
+  for (let i = 0; i < 27; i++) {
     const label = await entries.nth(i).locator('span').innerText()
     await entries.nth(i).click()
     await expect(page.locator('#drawer-title')).toContainText(label)
