@@ -38,7 +38,7 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
     await expect(page.locator('.reader .by')).toContainText(labels[index])
     await expect(page.locator('.end a').last()).toContainText(labels[(index + 1) % labels.length])
     index++
-    await page.getByText('Back to the islands',{exact:false}).click()
+    await page.getByText('Focus · The islands',{exact:false}).click()
     await expect(page.locator('.sign')).toHaveCount(4)
   }
   expect(errors).toEqual([])
@@ -286,4 +286,16 @@ test.describe('Readers without JavaScript', () => {
     await expect(page.locator('#remaining')).toBeVisible()
     await expect(page.locator('#remaining')).toContainText('WordCamp Milano')
   })
+})
+
+test('each essay works as a direct entry to the site', async ({page}) => {
+  for (const slug of ['performance','move','software-and-ai','humans-and-ai']) {
+    await page.goto('./'+slug+'.html')
+    await expect(page.locator('a[rel=author]')).toHaveAttribute('href','index.html')
+    await expect(page.locator('.route a[href="now.html"]')).toContainText('Focus')
+    await expect(page.getByRole('link',{name:'Care to compare notes?'})).toHaveAttribute('href','contacts.html')
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+  await page.getByRole('link',{name:'Care to compare notes?'}).click()
+  await expect(page.locator('address a[href^="mailto:"]')).toBeVisible()
 })

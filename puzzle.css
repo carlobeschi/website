@@ -90,3 +90,8 @@ body.reading{display:block;overflow:auto;background:white}
 .reader .dimensions summary{cursor:pointer;font-style:italic;width:fit-content}
 .reader .dimensions summary:hover{color:#b14320}
 .reader .dimensions p{margin:.6em 0 0;color:#15364b;font-size:.92em}
+
+.reader .by a{color:inherit;white-space:nowrap}
+.reader .end{flex-wrap:wrap}
+.reader .end .compare{flex-basis:100%;margin-bottom:12px;font:italic 20px/1.4 Georgia,serif}
+.reader .end a:last-child{flex:1}
