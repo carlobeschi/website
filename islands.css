@@ -125,3 +125,6 @@ body.dusk main::before{
 
 .focus-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:0}
 @media(max-width:600px),(max-height:500px){.heads i{color:#bc4217}}
+
+dialog div a{display:block;width:fit-content;color:#176363;line-height:1.5;min-height:44px}
+dialog div a:hover{color:#a23613}
