@@ -9,7 +9,7 @@ const root = 'dist/website'
 rmSync(root, { recursive: true, force: true })
 mkdirSync(root + '/art', { recursive: true })
 const files = [
-  'art/pig-timer.jpg', 'art/webdebs-shirt.jpg',
+  'art/pig-timer.jpg', 'art/webdebs-shirt.jpg', 'art/boat-print.jpg',
   'art/tagliatelle.jpg', 'art/under-the-eaves.jpg', 'art/aged-four.jpg', 'art/paper-ears.jpg', 'art/snow.jpg', 'art/four-verbs.jpg', 'art/windowsill.jpg', 'art/squirrel.jpg', 'art/around-the-table.jpg', 'art/circle.jpg', 'art/timeline.jpg', 'art/window-display.jpg', 'art/pencil-map.jpg',
   'art/caboclo-roceiro.pdf', 'art/patativa-pt.pdf',
   'art/tree.webp', 'art/film.webp',
