@@ -214,7 +214,7 @@ test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, as
 
 test('the same twelve prints appear in order and spare prints open in Photos', { tag: '@quick' }, async ({page}) => {
   const names = ['firefox','tagliatelle','around-the-table','flowers','squirrel','beach',
-    'snow','workshop','we-win-together','windowsill','books-pig','paper-ears']
+    'snow','workshop','we-win-together','windowsill','books-pig','aged-four']
   const sequence = () => page.locator('.film img').evaluateAll(images => images.map(i => i.getAttribute('src')))
   const sources = names.map(name => 'art/' + name + '.jpg')
   expect(await sequence()).toEqual(sources)
@@ -225,10 +225,10 @@ test('the same twelve prints appear in order and spare prints open in Photos', {
   await page.goto('./attic.html')
   await page.getByRole('button', {name:'Photos',exact:true}).click()
   const album = page.locator('#contents .index')
-  await expect(album.locator('button')).toHaveCount(21)
+  await expect(album.locator('button')).toHaveCount(22)
   await album.locator('img').evaluateAll(images => Promise.all(images.map(i => i.decode())))
   const previews = await album.locator('img').evaluateAll(images => images.map(i => i.src.split('/').pop()))
-  expect(previews).toEqual(expect.arrayContaining(['camera.webp','under-the-eaves.webp','summit.webp','smile.webp','pig-timer.webp','webdebs-shirt.webp']))
+  expect(previews).toEqual(expect.arrayContaining(['camera.webp','under-the-eaves.webp','summit.webp','smile.webp','pig-timer.webp','webdebs-shirt.webp','paper-ears.webp']))
   expect(previews.filter(name => names.includes(name.replace(/\.webp$/, '')))).toEqual([])
   await album.getByRole('button',{name:'Behind the blue mug'}).click()
   await expect(page.locator('#contents img')).toHaveAttribute('src','art/mug.jpg')
