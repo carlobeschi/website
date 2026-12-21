@@ -171,10 +171,11 @@ test('the waiting list opens the 2009 blog clipping', async ({ page }) => {
   await expect(note).toBeFocused()
 })
 
-test('slide links stay on the site and the deck supports keyboard navigation', async ({page}) => {
+test('Talks links to the Brainpirlo deck and local slides support keyboard navigation', async ({page}) => {
   await page.goto('./more.html#index')
   const slides = page.locator('#rows a[href^="slides/"][href$=".html"]')
   await expect(slides).toHaveCount(18)
+  await expect(page.locator('#rows a[href="'+u+'"]')).toHaveCount(1)
   await expect(page.locator('a[href*="slideshare.net"]')).toHaveCount(0)
   await page.goto('./attic.html')
   await expect(page.locator('#leonardo,#marshmallow,#writing')).toHaveCount(0)
