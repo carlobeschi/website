@@ -32,7 +32,7 @@
 /* 10 — ink on paper */
 .refined #room[hidden],.refined #room::after,.refined .spot::after,.pocket{display:none}
 .refined #scene:not(.drawn){visibility:hidden}
-.refined .cut{background-image:url(art/attic-room.jpg)}
+.refined .cut{background-image:url(art/attic-room.webp)}
 .refined .rust{filter:url(#rust) saturate(.68) hue-rotate(8deg) brightness(.94)}
 .refined .petrol{filter:url(#petrol) saturate(.53) hue-rotate(-19deg) brightness(.94)}
 .refined .cut.lit{opacity:.84}

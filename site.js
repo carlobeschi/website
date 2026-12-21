@@ -222,6 +222,7 @@ for (const strip of document.querySelectorAll('.film div')) {
     button.setAttribute('aria-label', 'Enlarge photo: ' + frame[1])
     const thumb = new Image()
     thumb.alt = ''
+    thumb.srcset = 'art/thumbs/' + frame[0] + '.webp'
     thumb.src = 'art/' + frame[0] + '.jpg'
     button.append(thumb)
     button.onclick = () => showPrint(frame)

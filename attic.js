@@ -196,7 +196,7 @@ if(illustrated){
  document.body.classList.add('illustrated')
  scene.setAttribute('aria-label','Explore the attic')
  if(refined)document.body.classList.add('refined')
- scene.innerHTML='<img class="panorama" fetchpriority="high" src="art/attic-room.'+(refined?'jpg':'png')+'" alt="A sunlit attic with a bookshelf, two boxes and a film tin. A toy train winds past an old Macintosh.">'
+ scene.innerHTML='<img class="panorama" width="1774" height="887" fetchpriority="high" src="art/attic-room.'+(refined?'webp':'png')+'" alt="A sunlit attic with a bookshelf, two boxes and a film tin. A toy train winds past an old Macintosh.">'
  if(ink){
   scene.classList.add('ink')
   scene.insertAdjacentHTML('beforeend',`

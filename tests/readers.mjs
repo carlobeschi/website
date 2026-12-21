@@ -47,7 +47,7 @@ export function buildReaders(root) {
     const {title,blocks} = transcribe(read(slug+'.html'))
     assert(profile.hasPart.some(item=>item.headline===title && item.url===url(slug+'.html')))
     save(slug+'.md','# '+title+'\n\nBy Carlo Beschi · [Illustrated version]('+url(slug+'.html')+')\n\n'+blocks+'\n')
-    links.push(`<li><a href="${slug}.html">${escape(title)}</a><a href="${slug}.md" aria-label="Markdown · ${escape(title)}">.md</a></li>`)
+    links.push(`<li><a href="${slug}.html">${escape(title)}</a><a href="${slug}.md" aria-label=".md · Markdown · ${escape(title)}">.md</a></li>`)
     essays.push('- ['+title+']('+url(slug+'.md')+'): '+description)
   }
   save('machines.html',read('machines.html').replace('<!-- essays -->',()=>links.join('\n')))

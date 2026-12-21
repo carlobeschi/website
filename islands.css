@@ -122,3 +122,6 @@ body.dusk main::before{
   body.dusk::before{animation:expose 3s ease-out both}
   body.dusk::after,body.dusk main::before{animation:expose 2s 1s ease-out both}
 }
+
+.focus-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:0}
+@media(max-width:600px),(max-height:500px){.heads i{color:#bc4217}}
