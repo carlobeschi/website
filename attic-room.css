@@ -96,8 +96,8 @@
  body.refined #inventory{display:none}
 }
 @media(max-width:920px) and (max-aspect-ratio:6/5){
- body.refined:has(.attic-bar){--bar:82px}
- body.refined header.site-header.attic-bar{display:grid;grid-template:42px 40px / 1fr}
+ body.refined:has(.attic-bar){--bar:86px}
+ body.refined header.site-header.attic-bar{display:grid;grid-template:46px 40px / 1fr}
  body.refined .attic-bar .pages{grid-area:1/1;justify-self:center}
  body.refined .attic-bar h1{grid-area:2/1;justify-self:center;font-size:29px}
  body.refined #room{margin-top:6px}
