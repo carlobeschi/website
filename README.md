@@ -36,9 +36,11 @@ Add any new public assets to the allowlist in `tests/build.mjs`. Keep unpublishe
 
 Pull requests run Playwright without deploying. On main, GitHub Actions deploys the tested files from `dist/website` only if the tests pass. Keep Pages set to GitHub Actions. On failure, download the screenshot and trace from that run within five days. Open the trace locally with `npx playwright show-trace path/to/trace.zip`.
 
-Pushes to main run `npm run test:quick` on desktop and touch-sized mobile Chromium. The quick checks cover the homepage, island articles, talks, attic and old bookmarks. A newer push cancels superseded tests without interrupting an active Pages deployment.
+Pushes to main run the `test:quick` checks on desktop and touch-sized mobile Chromium. The quick checks cover the homepage, island articles, talks, attic and old bookmarks. A newer push cancels superseded tests without interrupting an active Pages deployment.
 
 Pull requests and manual runs use the full suite. Before a release, choose **Test and publish → Run workflow**. Leave the publish checkbox off for a test-only run. Only main can be deployed.
+
+Chromium and WebKit run on separate runners. Each builds once while installing Chromium or pulling the official Playwright image matching the installed package. The preview combines the Chromium build with screenshots from both jobs. Pushes to main run a single Chromium job and publish the exact directory it checked.
 
 The full suite covers desktop Chromium, mobile WebKit and landscape Chromium. It checks navigation, images, layout and dialogue behaviour. LinkedIn destinations are checked without sending requests to LinkedIn.
 
