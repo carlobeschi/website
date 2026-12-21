@@ -236,16 +236,19 @@ test('attic keepsakes can be turned, unfolded and tuned without losing the archi
   await expect(drawer.locator('.postcard')).toHaveCount(0)
 })
 
-test('four main destinations and the illustrated attic', async ({page}) => {
+test('five main destinations and the illustrated attic', async ({page}) => {
   await page.goto('./')
   const nav=page.getByRole('navigation',{name:'Pages'})
-  for(const label of ['Contacts','Talks','Misc','Home']){
-    await expect(nav.getByRole('link')).toHaveText(['Home','Contacts','Talks','Misc'])
+  for(const label of ['Focus','Contacts','Talks','Misc','Home']){
+    await expect(nav.getByRole('link')).toHaveText(['Home','Focus','Contacts','Talks','Misc'])
     await nav.getByRole('link',{name:label,exact:true}).click()
     await expect(nav.locator('[aria-current]')).toHaveText(label)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex')
     await expect(nav).toBeInViewport({ratio:.99})
-    if(label==='Contacts')await expect(page.locator('address a')).toHaveCount(2)
+    if(label==='Contacts'){
+      await expect(page.locator('address a')).toHaveCount(3)
+      await expect(page.locator('address a').last()).toHaveAttribute('href','cv.html')
+    }
     if(label==='Misc'){
       const room=page.locator('#scene')
       await room.getByRole('button',{name:'Brazil'}).click()

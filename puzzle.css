@@ -13,7 +13,8 @@
 .reader .tile[aria-current] path{fill:#176363}
 .reader .tile[aria-current]{color:white}
 .reader .by{font:13px/1.5 monospace;color:#a53c18}
-.reader h1{font:normal clamp(42px,6.4vw,74px)/1 Georgia,serif;letter-spacing:-.055em;margin:16px 0 36px;text-wrap:balance}
+.reader h1{font:normal clamp(42px,6.4vw,74px)/1 Georgia,serif;letter-spacing:-.055em;margin:16px 0 12px;text-wrap:balance}
+.reader .subtitle{color:#176363;font:italic clamp(21px,2.7vw,28px)/1.25 Georgia,serif;margin-bottom:32px;text-wrap:balance}
 .reader h2{font:italic 1.55em/1.12 Georgia,serif;color:#176363;letter-spacing:-.025em;margin:1.6em 0 .55em;text-align:left}
 .reader p{margin:0 0 1em}
 .reader>p:first-of-type{font-size:1.17em;line-height:1.42}

@@ -13,6 +13,7 @@ function transcribe(html) {
   const [title, prose] = body.split('</h1>')
   let number = 1
   const blocks = prose
+    .replace(/<div class="subtitle">([^<]+)<\/div>/g,'*$1*\n\n')
     .replace(/<img [^>]+>|<\/?details[^>]*>|<\/ol>/g,'')
     .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,'[$2]($1)')
     .replace(/<\/?strong>/g,'**').replace(/<\/?em>/g,'*')
