@@ -175,6 +175,7 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
   await page.goto('./more.html#index')
   const slides = page.locator('#rows a[href^="slides/"][href$=".html"]')
   await expect(slides).toHaveCount(18)
+  await expect(page.locator('#rows .row').filter({hasText:'Transforming the A in ASOS to Agile'}).locator('a[href="slides/aginext-2018.pdf"]')).toHaveCount(1)
   await expect(page.locator('#remaining .row').filter({hasText:'Agile guerrilla'}).locator('a')).toHaveAttribute('href', 'https://docs.google.com/presentation/d/1JS3a5Trf48oJiX3wLCihvNC8urK3fUHFW0-nobKEmFk/view')
   await expect(page.locator('a[href*="slideshare.net"]')).toHaveCount(0)
   await page.goto('./attic.html')
