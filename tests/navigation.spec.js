@@ -47,6 +47,13 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
 test('from Focus to Talks, enlarge a photograph and find the attic', { tag: '@quick' }, async ({page}) => {
   const errors = watchErrors(page)
   await page.goto('./now.html')
+  const title = 'High-performing organizations as AIs join in'
+  await expect(page.locator('.focus-title')).toHaveText(title)
+  await expect(page.locator('#bare h1')).toHaveText(title)
+  const heading = page.locator('.heads section').first()
+  await expect(heading).toHaveText('High-performing organizations')
+  await expect(heading.locator('i')).toBeVisible()
+  expect(await heading.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
   await page.locator('header a[href^="more.html"]').click()
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
   await expect(page.locator('#selection .row')).toHaveCount(10)
