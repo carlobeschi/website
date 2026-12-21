@@ -189,7 +189,7 @@ for (const image of document.querySelectorAll('.film img')) {
   button.setAttribute('aria-haspopup', 'dialog')
   button.setAttribute('aria-label', 'Enlarge photo: ' + image.alt)
   button.onclick = () => {
-    enlargement.src = image.src
+    enlargement.src = image.getAttribute('src')
     enlargement.alt = image.alt
     photoPrint.setAttribute('aria-label', image.alt)
     photoPrint.querySelector('figcaption').textContent = image.dataset.caption
