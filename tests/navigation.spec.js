@@ -192,19 +192,20 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
 
 test('the attic inventory reaches every item in the room', async ({page}) => {
   await page.goto('./attic.html')
+  const inventorySize = 13 + await page.locator('#papers .loose-print').count()
   const objects = page.locator('#scene button')
   await expect(objects).toHaveCount(7)
   await expect(objects.first()).toBeVisible()
   if(await page.locator('#inventory').isVisible()){
     await page.locator('#inventory').click()
   }else{
-    await expect(page.locator('.shelf button')).toHaveCount(27)
+    await expect(page.locator('.shelf button')).toHaveCount(inventorySize)
     await page.locator('.shelf button').first().click()
     await page.locator('#all').click()
   }
   const entries = page.locator('#drawer .index button')
-  await expect(entries).toHaveCount(27)
-  for (let i = 0; i < 27; i++) {
+  await expect(entries).toHaveCount(inventorySize)
+  for (let i = 0; i < inventorySize; i++) {
     const label = await entries.nth(i).locator('span').innerText()
     await entries.nth(i).click()
     await expect(page.locator('#drawer-title')).toContainText(label)
