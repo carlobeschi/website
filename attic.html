@@ -3,113 +3,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>The attic · Carlo Beschi</title>
-<style>
-body{margin:0 auto;width:min(86%,660px);padding:6vh 0;color:#15364b;font:18px/1.55 Georgia,serif}
-a,small{font:14px/1.5 Menlo,monospace;color:#236460;text-underline-offset:4px}
-a:hover{color:#b54018}
-h1{font:normal clamp(52px,9vw,86px)/1 Georgia;letter-spacing:-.06em;margin:5vh 0 .65em}
-i{color:#b54018}
-nav{display:flex;justify-content:space-between;align-items:center}
-#communities{scroll-margin-top:40vh;border-color:#b83840}
-#communities>small{color:#ab2633}
-article{scroll-margin-top:6vh;border-left:1px solid #adbfbd;padding-left:clamp(22px,5vw,48px)}
-section{display:flow-root;margin:0 0 2.25em}
-h2{font:italic 26px/1.2 Georgia;margin:.4em 0}
-img{float:right;width:41%;margin:8px 0 18px 6%;padding:5px;background:white;box-shadow:0 2px 10px #15364b29;transform:rotate(2deg)}
-section:last-child{margin-bottom:3.5em}
-section:nth-of-type(even) img{transform:rotate(-2deg)}
-@media(max-width:560px){section{display:flex;flex-direction:column}img{float:none;order:1;width:80%;margin:1em auto}p{margin:.4em 0}}
-.papers{display:grid;gap:10px;clear:both;padding-top:12px}
-header,footer{display:flex;align-items:center;justify-content:space-between}
-header{margin:2em 0 2.6em}
-header h1{margin:0;white-space:nowrap}
-header img,.loose,footer img{float:none;padding:0;background:none;box-shadow:none;margin:0;transform:none;pointer-events:none;mix-blend-mode:multiply}
-header img{width:49%;transform:rotate(3deg)}
-article{position:relative}
-.loose{position:absolute;width:min(320px,calc((100vw - 680px)/2));z-index:-1}
-.boxes{right:100%;top:-2em;transform:rotate(-6deg);transform-origin:bottom}
-.rabbit{left:100%;top:57%;transform:rotate(5deg)}
-footer img{width:49%}
-body{overflow-x:clip}
-@media(max-width:960px){
-  header{margin:2em 0}
-  header h1{font-size:min(10vw,76px)}
-  .loose{position:relative;float:right;width:27%;inset:auto;margin:0 0 0 1em}
-  #communities section:first-of-type,#communities section:nth-of-type(4){display:block}
-  #communities section:first-of-type img{float:left;margin:8px 5% 10px 0;width:35%}
-  #communities section:nth-of-type(2),#communities section:nth-of-type(5){clear:both}
-  footer img{width:42%}
-}
-@media(max-width:560px){
-  #communities section:first-of-type{display:flex;clear:both}
-  #communities section:first-of-type img{width:80%;margin:1em auto}
-  #communities section:first-of-type p:first-of-type{padding-right:18%}
-  .boxes{position:absolute;top:-1.8em;right:-5%;width:26%}
-  #communities section:first-of-type h2{width:75%}
-  .rabbit{width:32%;margin:0 -3% 0 6px}
-  footer a{font-size:12px}
-}
-#notebook figure{margin:1.4em auto 3em;max-width:400px}
-#notebook img{display:block;float:none;width:100%;box-sizing:border-box;margin:0;transform:rotate(-1.5deg)}
-#notebook a{display:block}
-#notebook figcaption{text-align:center;margin-top:1.3em;font-style:italic}
-#notebook .pair{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:1em}
-#notebook .pair a:last-of-type img{transform:rotate(2deg)}
-#notebook .pair figcaption{grid-column:1/-1;margin-top:.25em}
-@media(max-width:560px){#notebook .pair{grid-template-columns:1fr}}
-#italian-agile-movement{scroll-margin-top:20vh}
-#waiting-list{white-space:nowrap;font:inherit;color:#95382d;text-decoration:underline dotted;text-underline-offset:4px}
-#clipping{padding:0;border:none;background:transparent;width:min(92vw,470px);max-height:90dvh;color:#402917;filter:drop-shadow(0 9px 12px #140d0660)}
-#clipping::backdrop{background:#102334a8}
-#clipping .sheet{
-  position:relative;margin:8px;padding:clamp(28px,8vw,54px) clamp(25px,7vw,42px);transform:rotate(-1deg);
-  clip-path:polygon(0 4%,3% 3%,4% 1%,11% 1.4%,12% .7%,76% 1%,89% .4%,96% 1%,97% 3%,100% 5%,99.6% 53%,98% 54%,99.8% 55%,99% 93%,96% 94%,95% 97%,91% 99%,72% 98.6%,71% 99.5%,26% 99%,23% 98%,21% 99%,1% 98%,.5% 69%,2% 68%,0 67%);
-  background:linear-gradient(176deg,transparent 48%,#98662817 50%,#fff8da85 50.3%,transparent 53%),
-    radial-gradient(ellipse at 0 100%,#ac67304a,transparent 38%),radial-gradient(ellipse at 86% 0,#bf82332b,transparent 35%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.22' d='M0 0H150V150H0z'/%3E%3C/svg%3E"),#faeac0;
-  box-shadow:inset 0 0 40px #a5692857
-}
-#clipping button{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit;font:30px Georgia}
-#clipping time,#clipping a{font:13px/1.5 'Courier New',monospace;color:#783325}
-#clipping h2{font-size:clamp(25px,6vw,34px);margin:.6em 0 1em}
-#clipping p{font:20px/1.45 Georgia;margin:1em 0}
-#clipping a{display:inline-block;margin-top:1em}
-</style>
+<title>Misc · The attic · Carlo Beschi</title>
+<link rel="stylesheet" href="attic.css?v=7b">
+<link rel="stylesheet" href="attic-tour.css?v=7b">
+<link rel="stylesheet" href="navigation.css?v=1">
+<link rel="stylesheet" href="attic-room.css?v=11c">
+<link rel="stylesheet" href="attic-keepsakes.css?v=11">
+<body>
+<header class="site-header attic-bar"><nav aria-label="Pages" class="pages"><a href="index.html">Home</a><a href="contacts.html">Contacts</a><a href="more.html?tv=photo">Talks</a><a href="attic.html" aria-current="page" title="Miscellaneous · The attic">Misc</a></nav>
+<h1>The <i>attic.</i></h1>
+<button id="inventory" hidden aria-haspopup="dialog">Inventory</button>
+</header>
 <main>
-<nav aria-label="Back to the site"><a href="index.html">← Back to the tree</a><a href="more.html?tv=photo#index">and before →</a></nav>
-<header><h1>The <i>attic.</i></h1><img src="art/attic-suitcase.webp" alt=""></header>
+<div id="room" hidden>
+  <div id="scene" role="group" aria-label="Explore the objects in colour">
+    <div id="jumble" aria-hidden="true"></div>
+  </div>
+</div>
+<div id="papers">
 <article id="communities">
-<img class="loose boxes" src="art/attic-boxes.webp" alt="">
+
 <small>01 / Communities</small>
-<section>
+<section id="berlin">
 <img loading="lazy" src="art/DSC04430.webp" alt="A speaker facing a room full of participants at the first Agile Lean Europe unconference in Berlin">
 <h2>ALE Network · Berlin, 2011</h2>
 <p>I helped organise the first Agile Lean Europe unconference. In my application I wrote that I wanted to meet people I’d only ever talked to online.</p>
 <p>Here we are.</p>
 <a href="https://carl0z.wordpress.com/2011/06/05/carloz-a-ale2011-berlino-ecco-why/" target="_blank" rel="noopener noreferrer">What I wrote before we met ↗</a>
 </section>
-<section>
+<section id="circolab">
 <img loading="lazy" src="art/lab.jpg" alt="Circolab, the hacklab in Brescia">
 <h2>Circolab · Brescia</h2>
 <p>We installed Linux and offered free internet access to migrants. Word got around. Every Sunday, more people turned up.</p>
 </section>
-<section>
+<section id="webdebs">
 <img class="poster" loading="lazy" src="art/20131207-copertina-scrum.webp" alt="WebDeBS poster for Scrum. In un giorno. in Brescia on 7 December 2013">
 <h2>WebDeBS · Brescia</h2>
 <p>I started WebDeBS with friends in Brescia. One Saturday we gave ourselves a day to teach Scrum. We even put the deadline in the title.</p>
 </section>
-<img class="loose rabbit" loading="lazy" src="art/attic-rabbit.webp" alt="">
+
 <section id="italian-agile-movement">
 <h2>Italian Agile Movement</h2>
 <p>In 2009 I was delighted just to get off <a id="waiting-list" href="https://carl0z.wordpress.com/2009/11/16/agile-day-a-bologna/">the waiting list</a> for Italian Agile Day in Bologna. A few years later I was chairing the conference. I became the first president of the Italian Agile Movement.</p>
+<a href="https://vimeo.com/197753225#t=2m36s">Handing over the reins · Pavia, 2016 ↗</a>
 
 </section>
-<section>
+<section id="asos">
+<img class="souvenir" loading="lazy" src="art/essay-chairs.webp" alt="">
 <h2>ASOS · London</h2>
+<a href="slides/agile-delivery-community.html">The ASOS community · Cambridge, 2018 →</a>
 <p>There were 35 of us, Agile Delivery Managers working across 65 teams. We got together to practise coaching. Listening. Asking better questions. Resisting the urge to jump in with a solution.</p>
 </section>
-<section class="cadorna">
+<section id="cadorna">
 <img loading="lazy" src="art/cadorna.jpg" alt="A giant needle threaded with a colourful loop above the square at Milano Cadorna">
 <h2>Milano Cadorna · 2012</h2>
 <p>Apparently, I’ve been following this thread for a while.</p>
@@ -138,11 +83,11 @@ body{overflow-x:clip}
 </article>
 <article id="notebook">
 <small>04 / From my notebook</small>
-<figure>
+<figure id="kindness">
 <a href="art/kindness.webp"><img loading="lazy" width="1280" height="1706" style="height:auto" src="art/kindness.webp" alt="Over time, I came to value… simplicity over sophistication, honesty over praise, springs over summers, presence over ambition and kindness above all."></a>
 <figcaption>Kindness above all.</figcaption>
 </figure>
-<figure class="pair">
+<figure class="pair" id="resolutions">
 <a href="art/resolutions-2023-1.webp"><img loading="lazy" width="2048" height="1536" style="height:auto" src="art/resolutions-2023-1.webp" alt="Resolutions 1–4. More contextual leadership. Cultivate sincere curiosity. Be more of a multiplier. Be sharp."></a>
 <a href="art/resolutions-2023-2.webp"><img loading="lazy" width="2048" height="1536" style="height:auto" src="art/resolutions-2023-2.webp" alt="Resolution 5. Agile as a constructive challenge to the status quo. What even better would look like."></a>
 <figcaption>Five resolutions for 2023. I needed a second page.</figcaption>
@@ -157,22 +102,34 @@ body{overflow-x:clip}
 <a href="https://www.youtube.com/watch?v=KC25DMRUUg4&amp;t=10s">Watch from 00:10 ↗</a>
 </section>
 </article>
-<article id="workshops">
-<small>From the workshop drawer</small>
-<section id="marshmallow">
-<img loading="lazy" src="slides/marshmallow/002.webp" alt="The ingredients for the Marshmallow Challenge">
-<h2>The marshmallow challenge</h2>
-<small>miniIAD · Trento, 2014</small>
-<p>Eighteen minutes to build a tower out of spaghetti, string and tape. The marshmallow goes on top. When do you put it there?</p>
-<a href="slides/marshmallow.html">Workshop slides ↗</a>
-</section>
-<section id="leonardo">
-<h2>La trasformazione agile e le sue sfide</h2>
-<small>Webinar · Leonardo, 2024</small>
+<article id="predictions">
+<section>
+<h2>Five years from now, in 2025.</h2>
+<small>Two online meetups · Milan and London, 2020</small>
+<p>I put a crystal ball on the whiteboard for a conversation about the future of my own job. My bet? Fewer people would want the job title. More people would need the skills.</p>
+<p>In Milan, the conversation took a turn. How much of our code would we still be writing by hand?</p>
+<div class="papers">
+<a href="https://www.youtube.com/watch?v=EDK6Uf7Dtr8&amp;t=3065s">The crystal ball · 51:05 · EN ↗</a>
+<a href="https://www.youtube.com/watch?v=jia9rp4yZX0&amp;t=3480s">Writing code · 58:00 · IT ↗</a>
+</div>
 </section>
 </article>
-<footer><a href="index.html">← Back to the tree</a><img loading="lazy" src="art/attic-typewriter.webp" alt=""></footer>
+<article id="kanban">
+<section>
+<img loading="lazy" src="slides/kanban-webdebs/001.webp" alt="Will Kanban save your life? The opening slide, signed @carloz.">
+<h2>Will Kanban save your life?</h2>
+<small>WebDeBS · Brescia, April 2011</small>
+<p>Quite a question for a meetup. The slides tell a smaller story. Why we tried Kanban, what we changed along the way and how it went.</p>
+<a href="slides/kanban-webdebs.html">All 26 slides →</a>
+</section>
+</article>
+</div>
 </main>
+<dialog id="drawer" aria-labelledby="drawer-title">
+  <div class="top"><span id="drawer-title"></span><button aria-label="Close" autofocus>×</button></div>
+  <div id="contents"></div>
+  <div class="bottom"><button id="prev" aria-label="Previous object">←</button><button id="all">Inventory</button><button id="next" aria-label="Next object">→</button></div>
+</dialog>
 <dialog id="clipping" lang="it" aria-labelledby="post-title">
   <div class="sheet">
     <button type="button" aria-label="Chiudi" autofocus>×</button>
@@ -198,4 +155,7 @@ if (clipping.showModal) {
   })
 }
 </script>
-</html>
+<script src="attic-objects.js?v=7b"></script>
+<script src="attic-tour.js?v=11"></script>
+<script src="attic.js?v=11c"></script>
+</body></html>
