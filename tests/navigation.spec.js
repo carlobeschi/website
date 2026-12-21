@@ -197,31 +197,35 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
   await expect(page.locator('nav span')).toHaveText('1 / 26')
 })
 
-test('the attic inventory reaches every item in the room', async ({page}) => {
-  await page.goto('./attic.html')
-  const inventorySize = 13 + await page.locator('#papers .loose-print').count()
-  const objects = page.locator('#scene button')
-  await expect(objects).toHaveCount(7)
-  await expect(objects.first()).toBeVisible()
-  if(await page.locator('#inventory').isVisible()){
-    await page.locator('#inventory').click()
-  }else{
-    await expect(page.locator('.shelf button')).toHaveCount(inventorySize)
-    await page.locator('.shelf button').first().click()
-    await page.locator('#all').click()
-  }
-  const entries = page.locator('#drawer .index button')
-  await expect(entries).toHaveCount(inventorySize)
-  for (let i = 0; i < inventorySize; i++) {
-    const label = await entries.nth(i).locator('span').innerText()
-    await entries.nth(i).click()
-    await expect(page.locator('#drawer-title')).toContainText(label)
-    await expect(page.locator('#contents > *')).toBeVisible()
-    await page.locator('#all').click()
-  }
-  await page.keyboard.press('Escape')
-  await expect(page.locator('#drawer')).toBeHidden()
-})
+// Keep each visit short as new prints are added. Together the groups open every entry.
+const inventoryGroups = 3
+for (let group = 0; group < inventoryGroups; group++) {
+  test(`attic inventory, group ${group + 1} of ${inventoryGroups}`, async ({page}) => {
+    await page.goto('./attic.html')
+    const inventorySize = 13 + await page.locator('#papers .loose-print').count()
+    const objects = page.locator('#scene button')
+    await expect(objects).toHaveCount(7)
+    await expect(objects.first()).toBeVisible()
+    if(await page.locator('#inventory').isVisible()){
+      await page.locator('#inventory').click()
+    }else{
+      await expect(page.locator('.shelf button')).toHaveCount(inventorySize)
+      await page.locator('.shelf button').first().click()
+      await page.locator('#all').click()
+    }
+    const entries = page.locator('#drawer .index button')
+    await expect(entries).toHaveCount(inventorySize)
+    for (let i = group; i < inventorySize; i += inventoryGroups) {
+      const label = await entries.nth(i).locator('span').innerText()
+      await entries.nth(i).click()
+      await expect(page.locator('#drawer-title')).toContainText(label)
+      await expect(page.locator('#contents > *')).toBeVisible()
+      await page.locator('#all').click()
+    }
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#drawer')).toBeHidden()
+  })
+}
 
 test('attic keepsakes can be turned, unfolded and tuned without losing the archive', async ({page}) => {
   await page.goto('./attic.html?prova=6#berlin')

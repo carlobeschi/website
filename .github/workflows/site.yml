@@ -16,12 +16,14 @@ permissions:
 jobs:
   test:
     concurrency:
-      group: website-tests-${{ github.event_name }}-${{ github.ref }}
+      group: website-tests-${{ matrix.suite }}-${{ github.event_name }}-${{ github.ref }}
       cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    outputs:
-      archive: ${{ steps.preview.outputs.artifact-url }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(github.event_name == 'push' && '["quick"]' || '["chromium","webkit"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,16 +34,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Quick checks (desktop and mobile Chromium)
-        if: github.event_name == 'push'
+      - name: Chromium checks
+        if: matrix.suite != 'webkit'
         run: |
           npx playwright install --only-shell chromium &
           install_pid=$!
           npm run build
           wait "$install_pid"
-          QUICK=1 npx playwright test --project=desktop --project=mobile --workers=4 --fully-parallel
-      - name: Full checks (Chromium and WebKit)
-        if: github.event_name != 'push'
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            QUICK=1 npx playwright test --project=desktop --project=mobile --workers=3 --fully-parallel
+          else
+            npx playwright test --project=desktop --project=landscape --workers=3 --fully-parallel
+          fi
+      - name: Mobile WebKit checks
+        if: matrix.suite == 'webkit'
         run: |
           # Match the installed Playwright version, including after lockfile updates.
           version=$(node -p "require('@playwright/test/package.json').version")
@@ -52,7 +58,44 @@ jobs:
           wait "$pull_pid"
           docker run --rm --init --shm-size=2g -e CI -e GITHUB_EVENT_NAME \
             -v "$GITHUB_WORKSPACE:/site" -w /site "$image" \
-            node_modules/.bin/playwright test --workers=4 --fully-parallel
+            node_modules/.bin/playwright test --project=mobile --workers=2 --fully-parallel
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: checked-${{ matrix.suite }}
+          overwrite: true
+          path: |
+            preview/
+            ${{ matrix.suite == 'chromium' && 'dist/website/' || '' }}
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-failures-${{ matrix.suite }}-${{ github.run_attempt }}
+          path: test-results/
+          retention-days: 5
+      - uses: actions/upload-pages-artifact@v3
+        if: matrix.suite != 'webkit' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
+        with:
+          path: dist/website
+  preview:
+    needs: test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    outputs:
+      archive: ${{ steps.preview.outputs.artifact-url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-webkit
+          path: preview
+      - run: |
+          test -s dist/website/index.html
+          for device in desktop landscape mobile; do test -s "preview/$device.png"; done
       - uses: actions/upload-artifact@v4
         id: preview
         if: github.event_name == 'pull_request'
@@ -67,24 +110,14 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           echo '[Download site and screenshots](${{ steps.preview.outputs.artifact-url }})' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: playwright-failures
-          path: test-results/
-          retention-days: 5
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
-        with:
-          path: dist/website
   preview-link:
-    needs: test
+    needs: preview
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     permissions:
       pull-requests: write
     env:
-      ARCHIVE: ${{ needs.test.outputs.archive }}
+      ARCHIVE: ${{ needs.preview.outputs.archive }}
     steps:
       - uses: actions/github-script@v7
         with:

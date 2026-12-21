@@ -40,7 +40,7 @@ Pushes to main run the `test:quick` checks on desktop and touch-sized mobile Chr
 
 Pull requests and manual runs use the full suite. Before a release, choose **Test and publish → Run workflow**. Leave the publish checkbox off for a test-only run. Only main can be deployed.
 
-CI runs four Playwright workers across independent tests. The full job pulls the official Playwright image matching the installed package while building the site. Pushes to main overlap the Chromium download with the build. Each job tests its own build once. Pages receives the exact directory checked on main.
+Chromium and WebKit run on separate runners. Each builds once while installing Chromium or pulling the official Playwright image matching the installed package. The preview combines the Chromium build with screenshots from both jobs. Pushes to main run a single Chromium job and publish the exact directory it checked.
 
 The full suite covers desktop Chromium, mobile WebKit and landscape Chromium. It checks navigation, images, layout and dialogue behaviour. LinkedIn destinations are checked without sending requests to LinkedIn.
 
