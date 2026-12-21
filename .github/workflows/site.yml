@@ -35,13 +35,24 @@ jobs:
       - name: Quick checks (desktop and mobile Chromium)
         if: github.event_name == 'push'
         run: |
-          npx playwright install --only-shell chromium
-          npm run test:quick
+          npx playwright install --only-shell chromium &
+          install_pid=$!
+          npm run build
+          wait "$install_pid"
+          QUICK=1 npx playwright test --project=desktop --project=mobile --workers=4 --fully-parallel
       - name: Full checks (Chromium and WebKit)
         if: github.event_name != 'push'
         run: |
-          npx playwright install --with-deps chromium webkit
-          npm test
+          # Match the installed Playwright version, including after lockfile updates.
+          version=$(node -p "require('@playwright/test/package.json').version")
+          image="mcr.microsoft.com/playwright:v${version}-noble"
+          docker pull "$image" &
+          pull_pid=$!
+          npm run build
+          wait "$pull_pid"
+          docker run --rm --init --shm-size=2g -e CI -e GITHUB_EVENT_NAME \
+            -v "$GITHUB_WORKSPACE:/site" -w /site "$image" \
+            node_modules/.bin/playwright test --workers=4 --fully-parallel
       - uses: actions/upload-artifact@v4
         id: preview
         if: github.event_name == 'pull_request'
