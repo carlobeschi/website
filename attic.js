@@ -196,7 +196,10 @@ if(illustrated){
  document.body.classList.add('illustrated')
  scene.setAttribute('aria-label','Explore the attic')
  if(refined)document.body.classList.add('refined')
- scene.innerHTML='<img class="panorama" fetchpriority="high" src="art/attic-room.'+(refined?'jpg':'png')+'" alt="A sunlit attic with a bookshelf, two boxes and a film tin. A toy train winds past an old Macintosh.">'
+ const smallRoom = '<source media="(max-width:650px)" srcset="art/attic-room-small.webp">'
+ scene.innerHTML=`<picture>${refined ? smallRoom : ''}
+  <img class="panorama" width="1774" height="887" fetchpriority="high" src="art/attic-room.${refined?'webp':'png'}" alt="A sunlit attic with a bookshelf, two boxes and a film tin. A toy train winds past an old Macintosh.">
+ </picture>`
  if(ink){
   scene.classList.add('ink')
   scene.insertAdjacentHTML('beforeend',`
@@ -320,6 +323,7 @@ function prepareRoom(){
  const zoom=tools.querySelector('button')
  zoom.onclick=()=>{
   const closeUp=room.classList.toggle('close-up')
+  scene.querySelector('picture source').media=closeUp?'not all':'(max-width:650px)'
   zoom.setAttribute('aria-pressed',String(closeUp))
   zoom.textContent=closeUp?'Whole room':'Zoom in'
   room.scrollLeft=(room.scrollWidth-room.clientWidth)/2
@@ -332,7 +336,7 @@ function prepareRoom(){
   entry.onclick=()=>openAt(i)
   tools.querySelector('.shelf').append(entry)
  })
- // Reveal the drawing and its interactive layers in one paint.
+ // Enable hotspots once the artwork is decoded.
  const images=Array.from(scene.querySelectorAll('img'))
  Promise.allSettled(images.map(img=>img.decode())).then(()=>{
   if(!images[0].naturalWidth){

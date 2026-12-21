@@ -23,7 +23,6 @@
 .reader li::marker{color:#bb461d;font:italic 1.1em Georgia}
 .reader .end{border-top:1px solid #aac8c7;margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;font:14px/1.5 monospace}
 .reader .end a:last-child{text-align:right}
-body.reading> :is(main,header,#bare){display:none!important}
 body.reading{display:block;overflow:auto;background:white}
 .jigsaw,.jigsaw *{box-sizing:border-box}
 .jigsaw .tile path{pointer-events:visiblePainted}

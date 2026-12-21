@@ -109,3 +109,30 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+  audit:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - name: Check accessibility and narrow layouts
+        run: |
+          npm run build
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory dist > /tmp/website.log 2>&1 &
+          node tests/audit.mjs
+      - name: Lighthouse sample
+        if: always()
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lh" lighthouse@13.9.1 --no-fund --no-audit
+          for page in index now more attic humans-and-ai; do
+            "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "http://127.0.0.1:4174/website/$page.html" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility --quiet --output=json --output-path=/tmp/result.json
+            node -e "const {categories:c,audits:a}=require('/tmp/result.json');console.log('LIGHTHOUSE','$page',c.performance.score,c.accessibility.score,a['largest-contentful-paint'].displayValue,a['cumulative-layout-shift'].displayValue,Object.keys(a).filter(k=>a[k].score!=null && a[k].score<0.9).join(','))"
+          done

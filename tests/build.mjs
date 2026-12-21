@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import { checkReaders } from "./check-readers.mjs"
 import { buildReaders } from './readers.mjs'
 import { copyFileSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
@@ -32,7 +33,7 @@ const files = [
   'art/attic-suitcase.webp', 'art/attic-boxes.webp', 'art/attic-rabbit.webp', 'art/attic-typewriter.webp',
   'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp', 'art/essay-chairs.webp',
   'puzzle.css', 'performance.html', 'move.html', 'software-and-ai.html', 'humans-and-ai.html',
-  'attic-keepsakes.css', 'attic-room.css', 'art/attic-room.png', 'art/attic-room.jpg', 'attic.html', 'attic.css', 'attic.js', 'attic-objects.js', 'attic-tour.js', 'attic-tour.css',
+  'attic-keepsakes.css', 'attic-room.css', 'art/attic-room.png', 'attic.html', 'attic.css', 'attic.js', 'attic-objects.js', 'attic-tour.js', 'attic-tour.css',
   'art/attic-pig3.webp',
   'art/attic-computer0.webp',
   'art/attic-tv3.webp',
@@ -68,3 +69,17 @@ ${robots}
 }
 buildReaders(root)
 checkReaders(root)
+
+// Keep originals for the lightbox. The strips only need small prints.
+mkdirSync(root+'/art/thumbs',{recursive:true})
+await sharp('art/attic-room.png').webp({quality:80}).toFile(root+'/art/attic-room.webp')
+for (const file of files.filter(f=>f.endsWith('.jpg'))) {
+  await sharp(file).rotate().resize(360,360,{fit:'inside',withoutEnlargement:true})
+    .webp({quality:82}).toFile(root+'/'+file.replace('art/','art/thumbs/').replace('.jpg','.webp'))
+}
+for(const file of ['index.html','me.html']) {
+  const html=readFileSync(root+'/'+file,'utf8')
+  writeFileSync(root+'/'+file,html.replace(/<img src="art\/([\w-]+)\.jpg"/g,
+    '<img srcset="art/thumbs/$1.webp" src="art/$1.jpg"'))
+}
+await sharp('art/attic-room.png').resize(900).webp({quality:80}).toFile(root+'/art/attic-room-small.webp')

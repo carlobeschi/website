@@ -277,7 +277,7 @@ test.describe('Readers without JavaScript', () => {
   test('the agent page leads to essays, talks and contacts', { tag: '@quick' }, async ({page}) => {
     await page.goto('./')
     await page.locator('a[href="machines.html"]').click()
-    await expect(page.locator('main a[href$=".md"][aria-label^="Markdown"]')).toHaveCount(4)
+    await expect(page.locator('main li a[href$=".md"][aria-label*="Markdown"]')).toHaveCount(4)
     await expect(page.locator('a[href="contacts.html"]')).toBeVisible()
     await page.locator('a[href^="more.html"]').click()
     await expect(page.locator('#selection li')).toHaveCount(10)
@@ -298,4 +298,20 @@ test('each essay works as a direct entry to the site', async ({page}) => {
   }
   await page.getByRole('link',{name:'Care to compare notes?'}).click()
   await expect(page.locator('address a[href^="mailto:"]')).toBeVisible()
+})
+
+test('keyboard users can reach the primary navigation and leave a print',async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('./')
+  const home=page.getByRole('link',{name:'Home',exact:true})
+  await home.focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/index\.html$/)
+  const photo=page.locator('.film button').first()
+  await photo.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#print')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(photo).toBeFocused()
+  await expect(page.locator('.film img').first()).toHaveAttribute('srcset',/thumbs\//)
 })
