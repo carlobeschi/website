@@ -82,3 +82,4 @@ for(const file of ['index.html','me.html']) {
   writeFileSync(root+'/'+file,html.replace(/<img src="art\/([\w-]+)\.jpg"/g,
     '<img srcset="art/thumbs/$1.webp" src="art/$1.jpg"'))
 }
+await sharp('art/attic-room.png').resize(900).webp({quality:80}).toFile(root+'/art/attic-room-small.webp')

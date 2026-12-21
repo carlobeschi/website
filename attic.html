@@ -3,14 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="preload" as="image" href="art/attic-room.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(width > 650px)" href="art/attic-room.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(width <= 650px)" href="art/attic-room-small.webp" fetchpriority="high">
 <title>Misc · The attic · Carlo Beschi</title>
 <link rel="stylesheet" href="attic.css?v=7b">
 <link rel="stylesheet" href="attic-tour.css?v=7b">
 <link rel="stylesheet" href="navigation.css?v=2">
-<link rel="stylesheet" href="attic-room.css?v=light">
+<link rel="stylesheet" href="attic-room.css?v=compact">
 <link rel="stylesheet" href="attic-keepsakes.css?v=11">
 <body>
+<script>
+  // Keep the static archive available if the interactive room fails to load.
+  document.body.classList.add('preparing')
+  window.addEventListener('DOMContentLoaded',()=>document.body.classList.remove('preparing'))
+</script>
 <header class="site-header attic-bar"><nav aria-label="Pages" class="pages"><a href="index.html">Home</a><a href="now.html">Focus</a><a href="contacts.html">Contacts</a><a href="more.html?tv=photo">Talks</a><a href="attic.html" aria-current="page" title="Miscellaneous · The attic">Misc</a></nav>
 <h1>The <i>attic.</i></h1>
 <button id="inventory" hidden aria-haspopup="dialog">Inventory</button>
@@ -158,5 +164,5 @@ if (clipping.showModal) {
 </script>
 <script src="attic-objects.js?v=7b"></script>
 <script src="attic-tour.js?v=11"></script>
-<script src="attic.js?v=light"></script>
+<script src="attic.js?v=compact"></script>
 </body></html>
