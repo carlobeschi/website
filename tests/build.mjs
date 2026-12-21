@@ -1,3 +1,4 @@
+import { buildShare } from './share.mjs'
 import sharp from 'sharp'
 import { checkReaders } from "./check-readers.mjs"
 import { buildReaders } from './readers.mjs'
@@ -83,3 +84,4 @@ for(const file of ['index.html','me.html']) {
     '<img srcset="art/thumbs/$1.webp" src="art/$1.jpg"'))
 }
 await sharp('art/attic-room.png').resize(900).webp({quality:80}).toFile(root+'/art/attic-room-small.webp')
+await buildShare(root)
