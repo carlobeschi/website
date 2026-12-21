@@ -342,3 +342,19 @@ test('visitors can skip the television and reach the essay from Talks',async ({p
   await page.getByRole('link',{name:'Carlo Beschi',exact:true}).click()
   await expect(page.locator('a.cv')).toHaveAttribute('href','cv.html')
 })
+
+test('email is readable in static HTML and addresses the draft on activation', async ({page}) => {
+  for (const path of ['contacts.html', 'cv.html']) {
+    const response = await page.goto('./' + path)
+    const html = await response.text()
+    expect(html).toContain('carlo.beschi at gmail.com')
+    expect(html).not.toMatch(/carlo\.beschi@|mailto:/i)
+    const link = page.getByRole('link', {name:'carlo.beschi at gmail.com'})
+    await expect(link).toHaveAttribute('href','mailto:')
+    // Check the destination without launching an external mail client.
+    await link.evaluate(a => a.addEventListener('click', e => e.preventDefault()))
+    if (path === 'contacts.html') await link.press('Enter')
+    else await link.click()
+    await expect(link).toHaveAttribute('href','mailto:carlo.beschi@gmail.com')
+  }
+})
