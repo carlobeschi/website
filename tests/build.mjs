@@ -36,6 +36,7 @@ const files = [
   'art/attic-suitcase.webp', 'art/attic-boxes.webp', 'art/attic-rabbit.webp', 'art/attic-typewriter.webp',
   'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp', 'art/essay-chairs.webp',
   'puzzle.css', 'performance.html', 'move.html', 'software-and-ai.html', 'humans-and-ai.html',
+  'bloom.js','bloom.css','art/caboclo-roceiro-bloom.jpg','art/patativa-pt-bloom.jpg',
   'attic-keepsakes.css', 'attic-room.css', 'art/attic-room.png', 'more.html', 'attic.css', 'attic.js', 'attic-objects.js', 'attic-tour.js', 'attic-tour.css',
   'art/attic-pig3.webp',
   'art/attic-computer0.webp',

@@ -312,6 +312,32 @@ test('attic keepsakes can be turned, unfolded and tuned without losing the archi
   await expect(drawer.locator('.postcard')).toHaveCount(0)
 })
 
+test('Brazil opens two photographs and two papers and keeps the box open between them', { tag: '@quick' }, async ({page}) => {
+  await page.goto('./more.html')
+  const brazil = page.locator('#scene').getByRole('button',{name:'Brazil'})
+  await brazil.click()
+  const box = page.locator('#bloom')
+  const reader = page.locator('#bloom-reader')
+  const petals = box.locator('.petal')
+  await expect(petals).toHaveCount(4)
+  await box.evaluate(el => Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)))
+  for (const [i,file] of ['beach.jpg','caboclo-roceiro.pdf','patativa-pt.pdf','camera.jpg'].entries()) {
+    await expect(petals.nth(i)).toBeInViewport({ratio:.98})
+    await petals.nth(i).click()
+    await expect(reader).toBeVisible()
+    await expect(reader.locator('img')).toHaveJSProperty('complete',true)
+    expect(await reader.locator('img').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+    if(file.endsWith('.pdf')) await expect(reader.locator('a')).toHaveAttribute('href','art/'+file)
+    else await expect(reader.locator('img')).toHaveAttribute('src','art/'+file)
+    await page.keyboard.press('Escape')
+    await expect(reader).toBeHidden()
+    await expect(box).toBeVisible()
+  }
+  await box.getByRole('button',{name:'Close Brazil'}).click()
+  await expect(box).toBeHidden()
+  await expect(page.locator('#scene')).toBeVisible()
+})
+
 test('five main destinations and the illustrated attic', async ({page}) => {
   await page.goto('./')
   const nav=page.getByRole('navigation',{name:'Pages'})
@@ -328,7 +354,7 @@ test('five main destinations and the illustrated attic', async ({page}) => {
     if(label==='More'){
       const room=page.locator('#scene')
       await room.getByRole('button',{name:'Brazil'}).click()
-      await expect(page.locator('#drawer #poetry')).toBeVisible()
+      await expect(page.locator('#bloom')).toBeVisible()
       await page.keyboard.press('Escape')
       await room.getByRole('button',{name:'Show me something'}).click()
       await expect(page.locator('#drawer')).toBeVisible()
