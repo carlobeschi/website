@@ -32,7 +32,7 @@ const files = [
   'art/analogies.jpg',
   'art/coach-camp.jpg',
   'art/riders.jpg',
-  'art/tv-more.webp','art/tv-epochs.webp','art/treatwell-keynote.mp4','art/treatwell-keynote.webp',
+  'art/talking-hands.webp','art/tv-more.webp','art/tv-epochs.webp','art/treatwell-keynote.mp4','art/treatwell-keynote.webp',
   'art/attic-suitcase.webp', 'art/attic-boxes.webp', 'art/attic-rabbit.webp', 'art/attic-typewriter.webp',
   'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp', 'art/essay-chairs.webp',
   'puzzle.css', 'performance.html', 'move.html', 'software-and-ai.html', 'humans-and-ai.html',
