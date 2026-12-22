@@ -11,7 +11,7 @@
 .play{z-index:1;width:16%;aspect-ratio:1;display:grid;place-items:center;background:#d9511f;border-radius:50%;color:white;font-size:clamp(18px,2vw,32px);padding-left:1%;box-shadow:0 2px 16px #1114}
 .panel{width:16%;padding:3% 0;display:flex;flex-direction:column;align-items:center;gap:6%;background:linear-gradient(120deg,#dbc8a5,#b59970);box-shadow:0 0 0 3px #462614,inset 0 0 8px #674827;border-radius:6px}
 .knob{width:65%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#35332e 55%,transparent 56%),repeating-conic-gradient(#28241f 0 5deg,#806e53 5deg 9deg);box-shadow:0 3px 4px #372313;position:relative}.knob:after{content:"";position:absolute;inset:12% 45%;background:#d7c9a9;transform:rotate(33deg);border-radius:5px}.knob+button:after{transform:rotate(-48deg)}.panel div{width:73%;flex:1;background:radial-gradient(#382d22 35%,transparent 42%) 0 0/5px 5px}
-small,.filter,.links,.year{font:13px Menlo,monospace}.tag{color:#246564;letter-spacing:.06em;text-transform:uppercase}h1,h2,h3,p{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(44px,5vw,74px);letter-spacing:-.055em;line-height:1;margin:22px 0}p{font-size:clamp(18px,1.6vw,23px);line-height:1.46;margin:0 0 22px}.watch,.vimeo{color:#a63a11;border-bottom:1px solid;padding-bottom:5px}.controls{margin-top:30px}.controls button{font-size:31px}.controls em{margin-left:10px;transform:rotate(-5deg);color:#22635f;font:20px 'Bradley Hand','Segoe Print',Georgia}
+small,.filter,.links,.year{font:13px Menlo,monospace}.tag{color:#246564;letter-spacing:.06em;text-transform:uppercase}h1,h2,h3,p{font-family:Georgia,serif;font-weight:400}h1{font-size:max(28px,var(--home-title));letter-spacing:var(--title-tracking);line-height:1.12;margin:16px 0}p{font-size:var(--reading-size);line-height:var(--reading-leading);margin:0 0 22px}.watch,.vimeo{color:#a63a11;border-bottom:1px solid;padding-bottom:5px}.controls{margin-top:30px}.controls button{font-size:31px}.controls em{margin-left:10px;transform:rotate(-5deg);color:#22635f;font:20px 'Bradley Hand','Segoe Print',Georgia}
 section{border-top:1px solid var(--line);padding:32px 0 70px}h2{font-size:42px;margin:0;letter-spacing:-2px}.filter{flex-wrap:wrap;gap:15px}.filter button{padding:10px 0;border-bottom:2px solid transparent}.filter .on{border-color:var(--o)}.row{border-bottom:1px solid var(--line);padding:22px 0}.year{color:#246564;width:54px}.links{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;color:#235d5b}h3{font-size:24px;margin:0 0 5px}.bar{margin-bottom:14px}.row small{color:#53666b}
 @media(max-width:760px){.hero{display:flex;flex-direction:column;padding:58px 0 32px;gap:46px}.tv{width:94%;max-width:450px}.copy{width:100%}.screen{border-width:3px}.case{gap:4%}.bar{align-items:start;flex-direction:column;gap:5px}.row{display:grid;grid-template-columns:44px 1fr;gap:12px}.links{grid-column:2;margin:0}h3{font-size:21px}.jump{font-size:16px}.controls{margin-top:18px}.filter{gap:13px}.controls em{font-size:17px}header a:first-child{font-size:20px}}
 .screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:black}
@@ -50,7 +50,7 @@ main{position:relative;isolation:isolate}
 .photo .tv{mix-blend-mode:multiply}
 .cable{position:absolute;inset:0;width:100%;overflow:visible;pointer-events:none;z-index:-1;color:#35413f}
 #index{border:0;padding-top:0}
-#index h2{font-size:clamp(25px,3.2vw,40px);letter-spacing:-.045em;line-height:1.15;padding:0 0 0 64px}
+#index h2{font-size:clamp(24px,2.55vw,34px);letter-spacing:-.045em;line-height:1.15;padding:0 0 0 64px}
 #index h2 i{color:var(--o);white-space:nowrap}
 @media(max-width:760px){
  .hero{padding-bottom:68px}
@@ -61,7 +61,7 @@ main{position:relative;isolation:isolate}
 @media(min-width:761px){body.photo .hero{padding-top:54px}}
 .seen{position:absolute;z-index:1;left:5%;bottom:99%;transform:rotate(-6deg);font:italic bold clamp(22px,2.4vw,32px)/1.1 Georgia,serif;letter-spacing:-.055em;color:#ae401b;pointer-events:none}
 .intro{display:flex;align-items:center;gap:4%;border-bottom:1px solid var(--line);padding-bottom:24px}
-.intro p{font:italic clamp(17px,1.6vw,22px)/1.35 Georgia,serif;color:#365669;margin:9px 0 0 64px}
+.intro p{font:italic var(--reading-size)/var(--reading-leading) Georgia,serif;color:#365669;margin:9px 0 0 64px}
 .intro img{width:14%;height:auto;transform:rotate(-5deg)}
 #rows .row{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px 18px;padding:12px 0}
 #rows .featured{grid-template-columns:48px minmax(0,1fr) 16%;padding:26px 0}
@@ -70,9 +70,9 @@ main{position:relative;isolation:isolate}
 #rows .links{margin:0;max-width:100%;justify-content:flex-start;gap:0 16px}
 #rows .links a{padding:5px 0;border:0;text-decoration:underline;text-underline-offset:3px}
 #rows .year{align-self:start;padding-top:4px}
-#rows h3{font-size:19px;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0}
-#rows .featured h3{font-size:clamp(23px,2.15vw,30px);line-height:1.12;letter-spacing:-.035em;margin-bottom:5px}
-#rows .story p{font-size:clamp(17px,1.4vw,20px);line-height:1.35;margin:10px 0 0;max-width:57ch}
+#rows h3{font-size:18px;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0}
+#rows .featured h3{font-size:clamp(21px,1.85vw,26px);line-height:1.12;letter-spacing:-.035em;margin-bottom:5px}
+#rows .story p{font-size:clamp(16px,1.25vw,18px);line-height:var(--reading-leading);margin:10px 0 0;max-width:57ch}
 #rows .inline-photo{cursor:default}
 #rows .inline-photo img{width:100%;max-height:148px;object-fit:cover;transform:rotate(-2deg)}
 #rows .row:nth-child(even) img{transform:rotate(2deg)}
@@ -133,6 +133,7 @@ main{position:relative;isolation:isolate}
 
 </style>
 <link rel="stylesheet" href="pages.css?v=6594b37f57">
+<link rel="stylesheet" href="typography.css?v=1">
 <link rel="stylesheet" href="navigation.css?v=2">
 <body><script>document.body.classList.add('photo')</script><header class="site-header"><nav aria-label="Pages" class="pages"><a href="index.html">Home</a><a href="now.html">Work</a><a href="more.html?tv=photo" aria-current="page">Talks</a><a href="contacts.html">Contacts</a><a href="attic.html" title="The attic">More</a></nav></header>
 <main>

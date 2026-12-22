@@ -16,7 +16,7 @@ const files = [
   'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/smile.jpg', 'art/lab.jpg', 'art/summit.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/we-win-together.jpg', 'art/wordcamp.jpg', 'art/london.jpg',
   'machines.html', 'cv.html', 'Carlo-Beschi-CV.pdf',
   'index.html', 'contacts.html', 'art/shoulders.mp4', 'art/shoulders.vtt', 'art/contacts-watercolour.webp', 'art/contacts-conversation.webp', 'navigation.css', 'now.html', 'more.html', 'pages.css', 'me.html',
-  'site.css', 'site.js', 'email.js', 'islands.css', 'notes.js', 'life.js', 'tide.js', 'develop.js',
+  'typography.css', 'site.css', 'site.js', 'email.js', 'islands.css', 'notes.js', 'life.js', 'tide.js', 'develop.js',
   'art/ai0.webp', 'art/ai1.webp', 'art/sea0.webp', 'art/sea3.webp',
   'art/20131207-copertina-scrum.webp',
   'art/20170510_145911.webp',
