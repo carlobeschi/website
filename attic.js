@@ -117,7 +117,7 @@ function openAt(i,id=items[i][0]){
  const piece=document.getElementById(id),mark=document.createComment('place')
  if(keepsakes){
   const themes={circolab:'computer','books-pig':'book',kindness:'notes',resolutions:'notes',poetry:'papers',
-   'early-days-of-agile':'film',workshops:'film',kanban:'film',predictions:'film','italian-agile-movement':'film',wordcamp:'film'}
+   'early-days-of-agile':'film','agile-roundabout':'film',workshops:'film',kanban:'film',predictions:'film','italian-agile-movement':'film',wordcamp:'film'}
   drawer.dataset.theme=collection?.title==='Photos'?'album':themes[id]||'album'
  }
  const object=(playful || (keepsakes && id==='berlin')) && unpackAttic(piece)
@@ -189,7 +189,7 @@ function deepLink(){
 const tour=tourMode && startAtticTour({scene,items,objects,drawer,openAt})
 if(illustrated){
  // Loose prints share the Photos box instead of adding hotspots to the room.
- items.push(['early-days-of-agile','Early Days of Agile'], ['workshops','Workshops'])
+ items.push(['early-days-of-agile','Early Days of Agile'], ['workshops','Workshops'], ['agile-roundabout','Agile Roundabout #55'])
  const prints = [...document.querySelectorAll('#papers .loose-print')]
  for(const print of prints)items.push([print.id, print.querySelector('h2').textContent])
  document.body.classList.add('illustrated')
@@ -223,7 +223,7 @@ if(illustrated){
   ['Books & pig',7,24,18,55,['books-pig']],
   ['2000–2005',30,59,26,36,['circolab','poetry']],
   ['Photos',63,46,15,22,['berlin','cadorna','circolab','webdebs','wordcamp',...prints.map(print=>print.id)]],
-  ['Old Talks',73,63,16,29,['early-days-of-agile','kanban','wordcamp','predictions','italian-agile-movement','workshops']],
+  ['Old Talks',73,63,16,29,['early-days-of-agile','kanban','wordcamp','predictions','agile-roundabout','italian-agile-movement','workshops']],
   ['A rabbit hole',80,47,5,13,['kindness','resolutions','asos']]
  ]
  if(ink){
