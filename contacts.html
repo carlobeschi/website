@@ -30,18 +30,16 @@ address a:hover{color:#b54018}
  .wash .aside{font-size:16px}
 }
 
-.coin{display:block;position:absolute;bottom:5%;right:8%;width:80px;transform:rotate(-9deg);transition:transform .2s}
-.coin svg{display:block;width:100%;filter:drop-shadow(1px 3px 2px #70431830)}
-.coin:hover,.coin:focus-visible{transform:rotate(0) scale(1.07)}
+.coin{display:block;position:absolute;bottom:4%;right:7%;width:clamp(144px,12vw,174px);border-radius:50%;color:#1d5255;transition:color .2s}
+.coin svg{display:block;width:100%;fill:currentColor;font:italic 19px Georgia,serif}
+.coin:hover,.coin:focus-visible{color:#b54018}
 .coin:focus-visible,dialog button:focus-visible{outline:2px dashed #b54018;outline-offset:4px}
-@media(max-width:850px),(max-height:560px){.coin{position:static;margin:24px 0 0 auto;width:66px}}
-@media(prefers-reduced-motion:reduce){.coin{transition:none}}
-dialog{border:none;color:inherit;text-align:center;padding:16px 20px 24px;width:min(390px,84vw);max-height:88svh;box-sizing:border-box}
-dialog::backdrop{background:#102531ac}
-dialog button{display:block;margin:0 0 4px auto;background:none;border:none;font:28px/1 Georgia;color:inherit;cursor:pointer;width:44px;height:44px}
-dialog video{display:block;margin:auto;width:min(100%,33svh);aspect-ratio:9/16;background:#132f40}
-.wash dialog p{max-width:none;font-size:16px;line-height:1.4;margin:.65em 0 0}
-dialog h2{font:italic 22px/1.2 Georgia;margin:18px auto 0;text-wrap:balance}
+@media(max-width:850px),(max-height:560px){.coin{position:static;margin:22px 0 0 auto;width:136px}}
+dialog{border:none;background:transparent;color:white;padding:0;width:min(86vw,45svh,450px);max-height:96svh}
+dialog::backdrop{background:#091c28e6}
+dialog button{display:block;margin:0 0 4px auto;background:none;border:none;font:30px/1 Georgia;width:44px;height:44px;color:inherit;cursor:pointer}
+dialog button:focus-visible{outline-offset:-3px;outline-color:white}
+dialog video{display:block;width:100%;aspect-ratio:9/16;background:#132f40}
 </style>
 <link rel="stylesheet" href="navigation.css?v=2">
 <body class="wash">
@@ -57,31 +55,19 @@ dialog h2{font:italic 22px/1.2 Georgia;margin:18px auto 0;text-wrap:balance}
 <a href="cv.html">CV →</a>
 </address>
 <p class="aside"><s>ICQ</s> Oh, sorry. I thought it was 1999.</p>
-<a class="coin" href="art/shoulders.mp4" aria-label="Play Standing on the shoulders of giants, 9 seconds" title="Standing on the shoulders of giants">
-<svg viewBox="0 0 100 100" aria-hidden="true">
-<defs>
- <linearGradient id="brass" x2=".7" y2="1"><stop stop-color="#f4d48d"/><stop offset=".45" stop-color="#fff0bd"/><stop offset="1" stop-color="#d79c49"/></linearGradient>
- <path id="rim" d="M50 12a38 38 0 1 1-.1 0"/>
-</defs>
-<g fill="url(#brass)" stroke="#764d27" stroke-width="1.3">
- <circle cx="50" cy="52" r="46" fill="#bb8741"/>
- <circle cx="50" cy="49" r="46"/>
- <circle cx="50" cy="49" r="42.7" stroke-dasharray="1 2.5" stroke-width="3"/>
- <circle cx="50" cy="49" r="29" fill="#fff4d7"/>
- <path d="M49 22C86 20 86 77 50 76S14 23 51 22" fill="none" stroke-width=".65"/>
-</g>
-<text fill="#5e3718" font-family="Georgia,serif" font-size="8" letter-spacing="1"><textPath href="#rim" textLength="238">STANDING ON THE SHOULDERS OF GIANTS · </textPath></text>
-<path fill="#205751" d="M42 35Q42 33 45 35L65 48Q67 49 64 51L44 64Q41 65 42 62Z"/>
+<a class="coin" href="art/shoulders.mp4" aria-label="Play Standing on the shoulders of giants, 9 seconds" title="Play video · 9 seconds">
+<svg viewBox="0 0 144 144" aria-hidden="true">
+<defs><path id="rim" d="M72 18a54 54 0 1 1-.01 0"/></defs>
+<text transform="rotate(-133 72 72)"><textPath href="#rim" textLength="322">standing on the shoulders of giants</textPath></text>
+<circle cx="36" cy="120" r="2.5" fill="#bf451a"/>
 </svg>
 </a>
 </main>
-<dialog aria-labelledby="phrase">
+<dialog aria-label="Standing on the shoulders of giants">
 <button type="button" aria-label="Close video">×</button>
-<video controls playsinline preload="none" aria-labelledby="phrase">
+<video controls playsinline preload="none" aria-label="Standing on the shoulders of giants">
 <track kind="captions" src="art/shoulders.vtt" srclang="en" label="English">
 </video>
-<h2 id="phrase">Standing on the shoulders of giants.</h2>
-<p>I've always loved this expression.<br>Today my daughter found it on a coin.</p>
 </dialog>
 <script>
 const coin=document.querySelector('.coin')
