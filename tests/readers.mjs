@@ -52,27 +52,24 @@ export function buildReaders(root) {
   }
   save('machines.html',read('machines.html').replace('<!-- essays -->',()=>links.join('\n')))
 
-  // The TV enhances these static lists from the same records.
+  // The TV enhances the static list from the same records.
   let page = read('more.html')
   const rows = JSON.parse(page.match(/entries=(\[[\s\S]*?\n\])\s*const channel/)[1])
   buildSlides(root, rows)
-  for (const id of ['selection','remaining']) {
-    const items = rows.filter(row => Boolean(row[4]) === (id === 'selection'))
-    const list = items.map(([year,title,venue,media]) => {
-      const refs = Object.entries(media).map(([label,href]) =>
-        '<a href="'+escape(href)+'">'+escape(label)+'</a>')
-      return '<li><time>'+year+'</time> · <strong>'+escape(title)+'</strong> — '+escape(venue)+' '+refs.join(' · ')+'</li>'
-    })
-    const slot = '<div id="'+id+'"></div>'
-    assert(page.includes(slot))
-    page = page.replace(slot, () => '<div id="'+id+'"><ol>\n'+list.join('\n')+'\n</ol></div>')
-  }
+  const list = rows.map(([year,title,venue,media,,,note]) => {
+    const refs = Object.entries(media).map(([label,href]) =>
+      '<a href="'+escape(href)+'">'+escape(label)+'</a>')
+    return '<li><time>'+year+'</time> · <strong>'+escape(title)+'</strong> — '+escape(venue)+' '+refs.join(' · ')+(note?'<p>'+escape(note)+'</p>':'')+'</li>'
+  })
+  const slot = '<div id="rows"></div>'
+  assert(page.includes(slot))
+  page = page.replace(slot, () => '<div id="rows"><ol>\n'+list.join('\n')+'\n</ol></div>')
   page = page.replace('<h1></h1>', '<h1>Talks and interviews</h1>')
     .replace('<section id=index>', '<noscript><style>.hero,.cable{display:none}#rows li{margin:1em 0;line-height:1.55}#rows a{text-decoration:underline}</style></noscript><section id=index>')
   save('more.html',page)
-  const talks = rows.map(([year,title,venue,media]) => {
+  const talks = rows.map(([year,title,venue,media,,,note]) => {
     const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href)+')')
-    return '- '+[year,title,venue,...refs].join(' · ')
+    return '- '+[year,title,venue,...refs].join(' · ')+(note?' — '+note:'')
   })
   save('talks.md','# Carlo Beschi — talks, workshops and interviews\n\n'+talks.join('\n')+'\n')
   const sources = read('humans-and-ai.html')
