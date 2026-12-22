@@ -20,7 +20,8 @@ address a{color:#21615b;text-underline-offset:5px;font-size:clamp(19px,3vw,28px)
 address a:hover{color:#b54018}
 .wash{position:relative;isolation:isolate;min-height:100svh;overflow-x:clip;display:flow-root}
 .original{--portrait:url(art/contacts-watercolour.webp)}
-.wash::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--portrait,url(art/contacts-conversation.webp)) center/contain no-repeat;inset:50% auto auto 74%;transform:translate(-50%,-50%);width:min(64vw,101svh,960px);aspect-ratio:1;opacity:.68;filter:saturate(.84) contrast(1.56);mask-image:radial-gradient(ellipse 49% 49%,black 32%,transparent 100%)}
+.wash{--portrait-size:min(64vw,101svh,960px)}
+.wash::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--portrait,url(art/contacts-conversation.webp)) center/contain no-repeat;inset:50% auto auto 74%;transform:translate(-50%,-50%);width:var(--portrait-size);aspect-ratio:1;opacity:.68;filter:saturate(.84) contrast(1.56);mask-image:radial-gradient(ellipse 49% 49%,black 32%,transparent 100%)}
 .wash main{width:min(80%,1080px);margin-block:clamp(45px,12svh,150px) 48px}
 .wash p{max-width:min(43ch,46vw)}
 @media(max-width:720px){
@@ -30,11 +31,12 @@ address a:hover{color:#b54018}
  .wash .aside{font-size:16px}
 }
 
-.coin{display:block;position:absolute;bottom:4%;right:7%;width:clamp(144px,12vw,174px);border-radius:50%;color:#1d5255;transition:color .2s}
+.coin{display:block;position:absolute;top:calc(50% + var(--portrait-size)*.29);left:min(91%,74% + var(--portrait-size)*.25);transform:translate(-50%,-50%);width:clamp(144px,12vw,174px);border-radius:50%;color:#1d5255;transition:color .2s}
 .coin svg{display:block;width:100%;fill:currentColor;font:italic 19px Georgia,serif}
 .coin:hover,.coin:focus-visible{color:#b54018}
 .coin:focus-visible,dialog button:focus-visible{outline:2px dashed #b54018;outline-offset:4px}
-@media(max-width:850px),(max-height:560px){.coin{position:static;margin:22px 0 0 auto;width:136px}}
+@media(max-width:850px),(max-height:560px){.coin{position:static;margin:12px 0 0 auto;width:136px;transform:translate(6%,-5%)}}
+@media(max-width:720px){.coin{width:min(136px,33vw);margin-top:clamp(24px,calc(65svh + 32vw - 545px),120px);transform:translateX(10%)}}
 dialog{border:none;background:transparent;color:white;padding:0;width:min(86vw,45svh,450px);max-height:96svh}
 dialog::backdrop{background:#091c28e6}
 dialog button{display:block;margin:0 0 4px auto;background:none;border:none;font:30px/1 Georgia;width:44px;height:44px;color:inherit;cursor:pointer}
