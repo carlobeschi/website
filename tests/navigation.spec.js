@@ -409,6 +409,17 @@ test('visitors can skip the television and find the keynote slides and play its 
   await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
 })
 
+test('Contacts links the invitation to Work, the Attic and Talks', { tag: '@quick' }, async ({page}) => {
+  await page.goto('./contacts.html')
+  const links = page.locator('main p a')
+  await expect(links).toHaveCount(3)
+  for (const [i, href] of ['work.html', 'more.html', 'talks.html'].entries()) {
+    await expect(links.nth(i)).toHaveAttribute('href', href)
+    await expect(links.nth(i)).toBeVisible()
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
+})
+
 test('email is readable in static HTML and addresses the draft on activation', async ({page}) => {
   for (const path of ['contacts.html', 'cv.html']) {
     const response = await page.goto('./' + path)
