@@ -67,6 +67,8 @@ test('from Focus to Talks, check thumbnails and find the attic', { tag: '@quick'
   for (const title of ['Intercultural challenges','portiamo Londra','Riders.dk'])
     await expect(page.locator('#rows .compact').filter({hasText:title})).toHaveCount(1)
   const distributed = page.locator('#rows .row').filter({hasText:'Approcci moderni'})
+  for (const link of await page.locator('#rows .links a').all())
+    expect((await link.getAttribute('aria-label')).startsWith(await link.innerText())).toBe(true)
   await expect(distributed.locator('.details .links a')).toHaveText(['Video IT','Slides EN'])
   await expect(page.locator('#rows .row > .links,#rows .links:empty')).toHaveCount(0)
   await expect(page.locator('#rows a[href="slides/agile-coaching-applied.pdf"]')).toHaveText('Slides')

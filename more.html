@@ -362,7 +362,7 @@ function renderList(items){
       const name=code ? label.slice(0,-code.length-1) : label
       const language=code ? ' in '+({'IT':'Italian','EN':'English','IT/EN':'Italian and English'})[code] : ''
       const caption=languages.size>1 ? label : name
-      return '<a target="_blank" rel="noopener" data-label="'+name+'" title="'+name+language+'" aria-label="'+name+language+' · '+year+' · '+title.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" href="'+url+'">'+caption+'</a>'
+      return '<a target="_blank" rel="noopener" data-label="'+name+'" title="'+name+language+'" aria-label="'+caption+language+' · '+year+' · '+title.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" href="'+url+'">'+caption+'</a>'
     }).join('')
     const materials = media ? '<span class="links">'+media+'</span>' : ''
     return '<div class="row '+(featured?"featured":"compact")+'"><time class="year">'+year+'</time><div class="story"><h3>'+title+'</h3><div class="details"><small>'+desc+'</small>'+materials+'</div>'+(note?'<p>'+note+'</p>':'')+'</div>'+photo+'</div>'
