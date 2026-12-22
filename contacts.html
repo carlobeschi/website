@@ -16,17 +16,18 @@ p{max-width:54ch;margin:1.2em 0 0;text-wrap:pretty}
 .aside{font-size:16px;font-style:italic}
 s{color:#132f40;text-decoration-color:#bf451a;margin-right:.4em}
 address{font-style:normal;display:grid;justify-items:start;gap:4px;margin-top:28px}
-address a{color:#21615b;text-underline-offset:5px;font-size:inherit;padding-block:5px}
-address a:hover{color:#b54018}
+address a,main p a{color:#21615b;text-underline-offset:5px;font-size:inherit}
+address a{padding-block:5px}
+address a:hover,main p a:hover{color:#b54018}
 .wash{position:relative;isolation:isolate;min-height:100svh;overflow-x:clip;display:flow-root}
 .original{--portrait:url(art/contacts-watercolour.webp)}
 .wash{--portrait-size:min(64vw,101svh,960px)}
 .wash::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--portrait,url(art/contacts-conversation.webp)) center/contain no-repeat;inset:50% auto auto 74%;transform:translate(-50%,-50%);width:var(--portrait-size);aspect-ratio:1;opacity:.68;filter:saturate(.84) contrast(1.56);mask-image:radial-gradient(ellipse 49% 49%,black 32%,transparent 100%)}
-.wash main{width:min(80%,1080px);margin-block:clamp(45px,12svh,150px) 48px}
-.wash p{max-width:min(43ch,46vw)}
+.wash main{width:min(80%,1080px);margin-block:clamp(24px,5svh,80px) 36px}
+.wash p{max-width:min(51ch,46vw);margin-top:.9em}
 @media(max-width:720px){
  .wash::before{width:min(112vw,620px);left:76%;top:65%;opacity:.32}
- .wash main{width:86%;margin-top:8svh}
+ .wash main{width:86%;margin-top:4svh}
  .wash p{max-width:100%}
 
 }
@@ -36,7 +37,7 @@ address a:hover{color:#b54018}
 .coin:hover,.coin:focus-visible{color:#b54018}
 .coin:focus-visible,dialog button:focus-visible{outline:2px dashed #b54018;outline-offset:4px}
 @media(max-width:850px),(max-height:560px){.coin{position:static;margin:12px 0 0 auto;width:136px;transform:translate(6%,-5%)}}
-@media(max-width:720px){.coin{width:min(136px,33vw);margin-top:clamp(24px,calc(65svh + 32vw - 470px),120px);transform:translateX(10%)}}
+@media(max-width:720px){.coin{width:min(136px,33vw);margin-top:24px;transform:translateX(10%)}}
 dialog{border:none;background:transparent;color:white;padding:0;width:min(86vw,45svh,450px);max-height:96svh}
 dialog::backdrop{background:#091c28e6}
 dialog button{display:block;margin:0 0 4px auto;background:none;border:none;font:30px/1 Georgia;width:44px;height:44px;color:inherit;cursor:pointer}
@@ -50,14 +51,17 @@ dialog video{display:block;width:100%;aspect-ratio:9/16;background:#132f40}
 <header class="site-header"><nav aria-label="Pages" class="pages"><a href="./">Home</a><a href="work.html">Work</a><a href="talks.html">Talks</a><a href="contacts.html" aria-current="page">Contacts</a><a href="more.html" title="The attic">More</a></nav></header>
 <main>
 <h1>Carlo <i>B.</i></h1>
-<p>Interested in working together?<br>Just want to compare notes on something we’re both curious about?</p>
+<p>If you’re interested in engineering effectiveness, ways of working, organisational change, or humans and AI, <a href="work.html">these are the things I’m working on</a>.</p>
+<p>Or lots of other things, really. As you may have noticed, <a href="more.html">I have quite a broad range of interests</a>.</p>
+<p>Maybe you’d like to pick up a conversation that started at <a href="talks.html">one of my talks</a>. Or explore the possibility of working together.</p>
+<p>Either way, drop me an email or send me a connection request on LinkedIn with a short note.</p>
 <address>
 <span>London, UK</span>
 <a data-email>carlo.beschi at gmail.com</a>
 <a href="https://www.linkedin.com/in/carlobeschi/">LinkedIn ↗</a>
 <a href="cv.html">CV →</a>
 </address>
-<p class="aside"><s>ICQ</s> Oh, sorry. I thought it was 1999.</p>
+<p class="aside"><s>ICQ</s> Sorry, I thought it was 1999.</p>
 <a class="coin" href="art/shoulders.mp4" aria-label="Play Standing on the shoulders of giants, 9 seconds" title="Play video · 9 seconds">
 <svg viewBox="0 0 144 144" aria-hidden="true">
 <defs><path id="rim" d="M72 18a54 54 0 1 1-.01 0"/></defs>
