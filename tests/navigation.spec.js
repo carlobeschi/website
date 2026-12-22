@@ -14,6 +14,12 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   await expect(frames).toHaveCount(12)
   const sources = await frames.locator('img').evaluateAll(images => images.map(image => image.src))
   expect(new Set(sources).size).toBe(12)
+  for (const caption of await frames.locator('img').evaluateAll(images=>images.map(i=>i.dataset.caption))) {
+    expect(caption).toMatch(/^(?:(?:c\. )?\d{4}(?: · (?:Italy|UK|Brazil))?)?$/)
+  }
+  await frames.last().click()
+  await expect(page.locator('#print-caption')).toBeHidden()
+  await page.keyboard.press('Escape')
   await frames.first().click()
   await expect(page.locator('#print img')).toHaveAttribute('src', 'art/firefox.jpg')
   await expect(page.locator('#print')).toHaveAccessibleName('Carlo wearing a Firefox T-shirt')
@@ -44,7 +50,7 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   expect(errors).toEqual([])
 })
 
-test('from Focus to Talks, enlarge a photograph and find the attic', { tag: '@quick' }, async ({page}) => {
+test('from Focus to Talks, check thumbnails and find the attic', { tag: '@quick' }, async ({page}) => {
   const errors = watchErrors(page)
   await page.goto('./now.html')
   const title = 'High-performing organizations as AIs join in'
@@ -60,16 +66,12 @@ test('from Focus to Talks, enlarge a photograph and find the attic', { tag: '@qu
   await expect(page.locator('#selection')).toContainText('Staying agile')
   await expect(page.locator('#selection .row').filter({hasText:'DORA'}).locator('.links a')).toHaveCount(3)
   await expect(page.locator('#remaining')).toBeHidden()
-  await page.locator('a[href="art/summit.jpg"]').click()
-  await expect(page.getByRole('dialog')).toContainText('Photo by Lily Doyle')
-  await page.keyboard.press('Escape')
+  await expect(page.locator('#selection .inline-photo img')).toHaveCount(7)
+  await expect(page.locator('#rows a[href$=".jpg"],#rows a[href$=".webp"],#rows [data-picture]')).toHaveCount(0)
+  await expect(page.locator('#rows .story small')).toHaveCount(34)
   await page.locator('#archive summary').click()
   await expect(page.locator('#remaining')).toContainText('WordCamp Milano')
-  await expect(page.locator('#selection .story p')).toHaveCount(10)
-  await expect(page.locator('#remaining img')).toHaveCount(0)
-  await page.locator('#remaining [data-picture]').first().click()
-  await expect(page.locator('dialog img')).toBeVisible()
-  await page.keyboard.press('Escape')
+  await expect(page.locator('#rows .story p,#remaining img')).toHaveCount(0)
   await page.locator('main a[href="attic.html"]').click()
   await expect(page.locator('#communities')).toContainText('ALE Network')
   await expect(page.locator('#poetry a')).toHaveCount(2)
@@ -150,10 +152,8 @@ test('Pavia opens on Vimeo and the other channels keep their timestamps', async 
     await expect(page.locator('.watch')).toBeFocused()
     await page.locator('.watch').press('Enter')
   }
-  await page.locator('#selection .inline-photo').first().press('Enter')
-  await expect(page.locator('dialog img')).toHaveAttribute('alt', /Four panellists/)
-  await page.keyboard.press('Escape')
-  await expect(page.locator('#selection .inline-photo').first()).toBeFocused()
+  await page.getByRole('button',{name:'Next fragment'}).click()
+  await expect(page.locator('.tv')).toHaveAttribute('data-channel','0')
 })
 
 test('the red thread opens a story before the attic', async ({ page }) => {
@@ -351,16 +351,15 @@ test('Focus connects the two islands to work and experiments',async ({page})=>{
   await expect(page.getByRole('link',{name:'PairBench'})).toBeVisible()
 })
 
-test('visitors can skip the television and reach the essay from Talks',async ({page})=>{
+test('visitors can skip the television and find the keynote slides and play its excerpt',async ({page})=>{
   await page.goto('./more.html?tv=photo')
   const skip=page.getByRole('link',{name:/All talks/})
   await expect(skip).toBeInViewport()
   await skip.click()
   await expect(page.locator('#index h2')).toBeInViewport()
-  await page.getByRole('link',{name:/Related essay/}).click()
-  await expect(page.locator('.reader h1')).toHaveText('Sixteen things I saw change')
-  await page.getByRole('link',{name:'Carlo Beschi',exact:true}).click()
-  await expect(page.locator('a.cv')).toHaveAttribute('href','cv.html')
+  await expect(page.locator('#selection a[href="slides/treatwell-keynote.pdf"]')).toHaveCount(1)
+  await page.locator('#selection a[href$=".mp4"]').click()
+  await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
 })
 
 test('email is readable in static HTML and addresses the draft on activation', async ({page}) => {
