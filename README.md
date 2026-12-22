@@ -4,6 +4,12 @@
 
 The site is static. All links to local assets are relative. The first public version is tagged `v0.11`.
 
+## Public routes
+
+Home uses `./` (served as `index.html`), so navigation works at the domain root and under a preview subpath. Work, Talks, Contacts, CV and More use `work.html`, `talks.html`, `contacts.html`, `cv.html` and `more.html`. More opens the attic.
+
+The build redirects old `now.html` and `attic.html` bookmarks and their `v2/` equivalents. The old `v2/more.html` goes to Talks. At the root, `more.html` with a TV or channel parameter or the `#index` fragment redirects to Talks with JavaScript. Other parameters and fragments survive. A bare `more.html` now opens the attic.
+
 ## Publishing workflow
 
 GitHub Pages is the official site. The site source lives at the repository root. The build creates redirects for old /v2/ bookmarks. All pages keep noindex until the indexing decision changes.

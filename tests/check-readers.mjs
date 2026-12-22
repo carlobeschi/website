@@ -7,10 +7,10 @@ export function checkReaders(root) {
   const home = read('index.html'), agents = read('machines.html'), guide = read('llms.txt')
   assert(home.includes('href="machines.html"'))
   for (const page of [home,agents]) assert(page.includes('type="text/plain" href="llms.txt"'))
-  for (const path of ['now.html','contacts.html','cv.html','attic.html','talks.md']) {
+  for (const path of ['work.html','contacts.html','cv.html','more.html','talks.md']) {
     assert(agents.includes('href="'+path+'"') && guide.includes(']('+base+path+')'), 'Missing reader destination: '+path)
   }
-  const signs = [...read('now.html').matchAll(/<a class="sign"[^>]+href="([^"]+)"/g)].map(m=>m[1])
+  const signs = [...read('work.html').matchAll(/<a class="sign"[^>]+href="([^"]+)"/g)].map(m=>m[1])
   const profile = JSON.parse(home.match(/application\/ld\+json">([\s\S]+?)<\/script>/)[1])
   assert.deepEqual(signs.slice().sort(),profile.hasPart.map(item=>new URL(item.url).pathname.slice(1)).sort())
   const files = ['llms.txt','talks.md']
@@ -23,7 +23,7 @@ export function checkReaders(root) {
     files.push(md)
   }
   const talks = read('talks.md').split('\n').filter(line=>line.startsWith('- '))
-  const listed = [...read('more.html').matchAll(/<li><time>([^<]+)<\/time> · <strong>([^<]+)<\/strong>/g)]
+  const listed = [...read('talks.html').matchAll(/<li><time>([^<]+)<\/time> · <strong>([^<]+)<\/strong>/g)]
   assert(listed.length && listed.length === talks.length && guide.includes(talks.length+' contributions'))
   for (const [,year,title] of listed) {
     assert(talks.some(line=>line.startsWith('- '+year+' · '+title.replaceAll('&amp;','&').replaceAll('&quot;','"')+' · ')),title)

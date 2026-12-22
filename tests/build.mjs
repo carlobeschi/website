@@ -15,8 +15,8 @@ const files = [
   'art/tree.webp', 'art/film.webp',
   'art/camera.jpg', 'art/mug.jpg', 'art/flowers.jpg', 'art/firefox.jpg', 'art/balloons.jpg', 'art/smile.jpg', 'art/lab.jpg', 'art/summit.jpg', 'art/hammock.jpg', 'art/beach.jpg', 'art/workshop.jpg', 'art/we-win-together.jpg', 'art/wordcamp.jpg', 'art/london.jpg',
   'machines.html', 'cv.html', 'Carlo-Beschi-CV.pdf',
-  'index.html', 'contacts.html', 'art/contacts-watercolour.webp', 'art/contacts-conversation.webp', 'navigation.css', 'now.html', 'more.html', 'pages.css', 'me.html',
-  'site.css', 'site.js', 'email.js', 'islands.css', 'notes.js', 'life.js', 'tide.js', 'develop.js',
+  'index.html', 'contacts.html', 'art/shoulders.mp4', 'art/shoulders.vtt', 'art/contacts-watercolour.webp', 'art/contacts-conversation.webp', 'navigation.css', 'work.html', 'talks.html', 'pages.css', 'me.html',
+  'typography.css', 'site.css', 'site.js', 'email.js', 'islands.css', 'notes.js', 'life.js', 'tide.js', 'develop.js',
   'art/ai0.webp', 'art/ai1.webp', 'art/sea0.webp', 'art/sea3.webp',
   'art/20131207-copertina-scrum.webp',
   'art/20170510_145911.webp',
@@ -36,7 +36,7 @@ const files = [
   'art/attic-suitcase.webp', 'art/attic-boxes.webp', 'art/attic-rabbit.webp', 'art/attic-typewriter.webp',
   'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp', 'art/essay-chairs.webp',
   'puzzle.css', 'performance.html', 'move.html', 'software-and-ai.html', 'humans-and-ai.html',
-  'attic-keepsakes.css', 'attic-room.css', 'art/attic-room.png', 'attic.html', 'attic.css', 'attic.js', 'attic-objects.js', 'attic-tour.js', 'attic-tour.css',
+  'attic-keepsakes.css', 'attic-room.css', 'art/attic-room.png', 'more.html', 'attic.css', 'attic.js', 'attic-objects.js', 'attic-tour.js', 'attic-tour.css',
   'art/attic-pig3.webp',
   'art/attic-computer0.webp',
   'art/attic-tv3.webp',
@@ -59,13 +59,25 @@ for (const file of files) {
   const robots = '<meta name="robots" content="noindex">'
   if (!readFileSync(file, 'utf8').includes(robots)) throw new Error('Missing noindex in ' + file)
 
-  // Preserve old bookmarks, including query parameters and story anchors.
-  const target = file === 'index.html' ? '../' : '../' + file
-  writeFileSync(root + '/v2/' + file, `<!doctype html>
+  const target = file === 'index.html' ? './' : file
+  redirect('v2/' + file, '../' + (file === 'more.html' ? 'talks.html' : target))
+}
+for (const [old, target] of Object.entries({'now.html':'work.html','attic.html':'more.html'})) {
+  redirect(old, target)
+  redirect('v2/' + old, '../' + target)
+}
+
+function redirect(from, target) {
+  writeFileSync(root + '/' + from, `<!doctype html>
 <html lang="en"><meta charset="utf-8">
-${robots}
+<meta name="robots" content="noindex">
 <title>Carlo Beschi</title>
-<script>location.replace('${target}' + location.search + location.hash)</script>
+<script>
+const params = new URLSearchParams(location.search)
+if ('${target}'.endsWith('talks.html')) params.delete('tv')
+const query = params.toString()
+location.replace('${target}' + (query ? '?' + query : '') + location.hash)
+</script>
 <noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
 <a href="${target}">Continue to Carlo Beschi</a></html>
 `)

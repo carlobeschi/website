@@ -5,14 +5,14 @@ import assert from 'node:assert/strict'
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 const browser = await chromium.launch()
 const issues = new Set()
-const pages = ['index','now','contacts','more','attic','cv','machines','performance','move','software-and-ai','humans-and-ai']
+const pages = ['index','work','contacts','talks','more','cv','machines','performance','move','software-and-ai','humans-and-ai']
 try {
   for (const width of [1280,320]) {
     const page = await browser.newPage({viewport:{width,height:width===320?640:850}, reducedMotion:'reduce'})
     page.on('pageerror', e=>issues.add(e.message))
     page.on('response', r=>{if(r.status()>=400 && r.url().startsWith('http://127.0.0.1')) issues.add(r.url())})
     for (const slug of pages) {
-      await page.goto('http://127.0.0.1:4174/website/'+slug+'.html'+(slug==='more'?'?tv=photo':''))
+      await page.goto('http://127.0.0.1:4174/website/'+slug+'.html')
       await page.addScriptTag({path:axe})
       await page.keyboard.press('Tab')
       const result = await page.evaluate(async()=>{

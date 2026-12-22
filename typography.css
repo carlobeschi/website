@@ -1,0 +1,10 @@
+/* Home sets the scale. Preserve its fitted layout on short landscape screens. */
+:root{
+  --home-title:min(3.25vw,7.2svh,45px);
+  --title-tracking:-.045em;
+  --reading-size:clamp(17px,1.35vw,19px);
+  --reading-leading:1.44;
+}
+@media(max-width:700px) and (orientation:portrait){
+  :root{--home-title:7.15vw}
+}
