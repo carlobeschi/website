@@ -6,7 +6,7 @@ const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 export function buildSlides(root, rows) {
   const out = root + '/slides'
   mkdirSync(out, { recursive: true })
-  for (const file of ['dora-agile-cambridge.pdf', 'aginext-2018.pdf']) {
+  for (const file of ['dora-agile-cambridge.pdf', 'aginext-2018.pdf', 'treatwell-keynote.pdf']) {
     copyFileSync('slides/'+file, out+'/'+file)
   }
   for (const [year, title, venue, links, , returnTo] of rows) {

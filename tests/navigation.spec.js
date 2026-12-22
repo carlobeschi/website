@@ -135,10 +135,16 @@ test('the tree leads to the islands and on to the research sources', async ({ pa
 test('Pavia opens on Vimeo and the other channels keep their timestamps', async ({page}) => {
   await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({body: ''}))
   await page.goto('./more.html?tv=photo')
+  await expect(page.locator('.hero .tag')).toContainText('Treatwell')
+  await page.locator('.watch').click()
+  await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
+  await page.getByRole('button',{name:'Next fragment'}).click()
+  await expect(page.locator('video')).toHaveCount(0)
+  await expect(page.locator('.hero .tag')).toContainText('Pavia')
   await expect(page.locator('.vimeo')).toHaveAttribute('href', 'https://vimeo.com/197753225#t=2m36s')
   await expect(page.locator('#rows a[href^="https://vimeo.com/"]')).toHaveCount(2)
   for (const start of [5, 3023]) {
-    await page.getByRole('button', {name: 'Next channel'}).press('Enter')
+    await page.getByRole('button', {name: 'Next fragment'}).press('Enter')
     await page.locator('.screen').press('Enter')
     await expect(page.locator('.screen iframe')).toHaveAttribute('src', new RegExp('start=' + start + '$'))
     await expect(page.locator('.watch')).toBeFocused()
