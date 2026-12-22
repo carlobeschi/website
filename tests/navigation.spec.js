@@ -44,13 +44,13 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
     await expect(page.locator('.reader .by')).toContainText(labels[index])
     await expect(page.locator('.end a').last()).toContainText(labels[(index + 1) % labels.length])
     index++
-    await page.getByText('Focus · The islands',{exact:false}).click()
+    await page.getByText('Work · The islands',{exact:false}).click()
     await expect(page.locator('.sign')).toHaveCount(4)
   }
   expect(errors).toEqual([])
 })
 
-test('from Focus to Talks, check thumbnails and find the attic', { tag: '@quick' }, async ({page}) => {
+test('from Work to Talks, check thumbnails and find the attic', { tag: '@quick' }, async ({page}) => {
   const errors = watchErrors(page)
   await page.goto('./now.html')
   const title = 'High-performing organizations as AIs join in'
@@ -284,8 +284,8 @@ test('attic keepsakes can be turned, unfolded and tuned without losing the archi
 test('five main destinations and the illustrated attic', async ({page}) => {
   await page.goto('./')
   const nav=page.getByRole('navigation',{name:'Pages'})
-  for(const label of ['Focus','Contacts','Talks','Misc','Home']){
-    await expect(nav.getByRole('link')).toHaveText(['Home','Focus','Contacts','Talks','Misc'])
+  for(const label of ['Work','Talks','Contacts','More','Home']){
+    await expect(nav.getByRole('link')).toHaveText(['Home','Work','Talks','Contacts','More'])
     await nav.getByRole('link',{name:label,exact:true}).click()
     await expect(nav.locator('[aria-current]')).toHaveText(label)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex')
@@ -294,7 +294,7 @@ test('five main destinations and the illustrated attic', async ({page}) => {
       await expect(page.locator('address a')).toHaveCount(3)
       await expect(page.locator('address a').last()).toHaveAttribute('href','cv.html')
     }
-    if(label==='Misc'){
+    if(label==='More'){
       const room=page.locator('#scene')
       await room.getByRole('button',{name:'Brazil'}).click()
       await expect(page.locator('#drawer #poetry')).toBeVisible()
@@ -325,7 +325,7 @@ test('each essay works as a direct entry to the site', async ({page}) => {
   for (const slug of ['performance','move','software-and-ai','humans-and-ai']) {
     await page.goto('./'+slug+'.html')
     await expect(page.locator('a[rel=author]')).toHaveAttribute('href','index.html')
-    await expect(page.locator('.route a[href="now.html"]')).toContainText('Focus')
+    await expect(page.locator('.route a[href="now.html"]')).toContainText('Work')
     await expect(page.getByRole('link',{name:'Care to compare notes?'})).toHaveAttribute('href','contacts.html')
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
@@ -349,7 +349,7 @@ test('keyboard users can reach the primary navigation and leave a print',async (
   await expect(page.locator('.film img').first()).toHaveAttribute('srcset',/thumbs\//)
 })
 
-test('Focus connects the two islands to work and experiments',async ({page})=>{
+test('Work connects the two islands to work and experiments',async ({page})=>{
   await page.goto('./now.html')
   const dialog=page.getByRole('dialog')
   await page.locator('.west.island').press('Enter')

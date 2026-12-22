@@ -81,7 +81,7 @@ export function buildReaders(root) {
 
 ## Start here
 
-- [Focus](${url('now.html')}): Engineering effectiveness, ways of working and AI.
+- [Work](${url('now.html')}): Engineering effectiveness, ways of working and AI.
 - [Contacts](${url('contacts.html')}): Email and LinkedIn.
 - [CV](${url('cv.html')}): Roles, dates, scope and a downloadable CV.
 - [Personal site](${url('index.html')}): From Brescia to London by way of Bologna and Fortaleza.
