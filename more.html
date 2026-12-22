@@ -63,16 +63,14 @@ main{position:relative;isolation:isolate}
 .intro{display:flex;align-items:center;gap:4%;border-bottom:1px solid var(--line);padding-bottom:24px}
 .intro p{font:italic clamp(17px,1.6vw,22px)/1.35 Georgia,serif;color:#365669;margin:9px 0 0 64px}
 .intro img{width:14%;height:auto;transform:rotate(-5deg)}
-#rows .row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:8px 18px;padding:12px 0}
-#rows .featured{grid-template-columns:48px minmax(0,1fr) 16% minmax(126px,17%);padding:26px 0}
-#rows .links{grid-column:-2;margin:0;max-width:none;justify-content:end;gap:9px 14px}
-#rows .pennant{display:inline-block;position:relative;vertical-align:middle;margin:-3px 6px 0 0;padding:3px 5px 5px 7px;color:#246564;font:bold 11px/1.15 Menlo,monospace;transform:rotate(-4deg)}
-#rows .pennant[data-code="IT"]{color:var(--o);transform:rotate(3deg)}
-#rows .pennant::before{content:"";position:absolute;inset:0;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 23' preserveAspectRatio='none'%3E%3Cpath d='M2 22Q3 10 2 1M3 3C13 -1 20 6 29 2L28 18C20 21 11 14 3 18' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#rows .row{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px 18px;padding:12px 0}
+#rows .featured{grid-template-columns:48px minmax(0,1fr) 16%;padding:26px 0}
+#rows .details{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 18px}
+#rows .details small{line-height:1.6}
+#rows .links{margin:0;max-width:100%;justify-content:flex-start;gap:0 16px}
+#rows .links a{padding:5px 0;border:0;text-decoration:underline;text-underline-offset:3px}
 #rows .year{align-self:start;padding-top:4px}
 #rows h3{font-size:19px;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0}
-#rows .compact h3,#rows .compact small{display:inline}
-#rows .compact small:before{content:" · ";color:#607677}
 #rows .featured h3{font-size:clamp(23px,2.15vw,30px);line-height:1.12;letter-spacing:-.035em;margin-bottom:5px}
 #rows .story p{font-size:clamp(17px,1.4vw,20px);line-height:1.35;margin:10px 0 0;max-width:57ch}
 #rows .inline-photo{cursor:default}
@@ -89,10 +87,9 @@ main{position:relative;isolation:isolate}
  #rows .featured .year{align-self:center}
  #rows .inline-photo{grid-column:2;grid-row:1;justify-self:end;width:min(38%,115px)}
  #rows .inline-photo img{max-height:78px}
- #rows .links{grid-column:2;justify-content:flex-end}
- #rows .featured .links{grid-column:1/-1}
- #rows .compact small{display:block}
- #rows .compact small:before{content:none}
+ #rows .details{display:block}
+ #rows .links a{padding:10px 0}
+
 }
 .hero{position:relative}
 .jump-list{position:absolute;top:7px;right:1%;padding:12px 0;color:#176363;text-decoration:underline;text-underline-offset:4px;font:14px/1.45 Menlo,monospace}
@@ -358,15 +355,17 @@ const pictureDescriptions={
 function renderList(items){
   return items.map(([year,title,desc,links,featured,thumbnail,note])=>{
     const photo = thumbnail ? '<span class="inline-photo"><img loading="lazy" src="'+thumbnail+'" alt="'+(pictureDescriptions[thumbnail] || pictureDescriptions[thumbnail.split('/').pop()])+'"></span>' : ''
-    const media = Object.entries(links).map(([label,url])=>{
-      const video=url===clips[0][4] || url.startsWith('https://www.youtube.com/')
+    const resources = Object.entries(links)
+    const languages = new Set(resources.map(([label])=>label.match(/ (IT\/EN|IT|EN)$/)?.[1]).filter(Boolean))
+    const media = resources.map(([label,url])=>{
       const code=label.match(/ (IT\/EN|IT|EN)$/)?.[1]
       const name=code ? label.slice(0,-code.length-1) : label
       const language=code ? ' in '+({'IT':'Italian','EN':'English','IT/EN':'Italian and English'})[code] : ''
-      const flag=code ? '<span aria-hidden="true" class="pennant" data-code="'+code+'">'+code+'</span>' : ''
-      return '<a target="_blank" rel="noopener" data-label="'+name+'" title="'+name+language+'" aria-label="'+name+language+' · '+year+' · '+title.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" href="'+url+'">'+flag+name+(video?' ▶':' ↗')+'</a>'
+      const caption=languages.size>1 ? label : name
+      return '<a target="_blank" rel="noopener" data-label="'+name+'" title="'+name+language+'" aria-label="'+name+language+' · '+year+' · '+title.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" href="'+url+'">'+caption+'</a>'
     }).join('')
-    return '<div class="row '+(featured?"featured":"compact")+'"><time class="year">'+year+'</time><div class="story"><h3>'+title+'</h3><small>'+desc+'</small>'+(note?'<p>'+note+'</p>':'')+'</div>'+photo+'<div class="links">'+media+'</div></div>'
+    const materials = media ? '<span class="links">'+media+'</span>' : ''
+    return '<div class="row '+(featured?"featured":"compact")+'"><time class="year">'+year+'</time><div class="story"><h3>'+title+'</h3><div class="details"><small>'+desc+'</small>'+materials+'</div>'+(note?'<p>'+note+'</p>':'')+'</div>'+photo+'</div>'
   }).join('')
 }
 $('#rows').innerHTML = renderList(entries)
