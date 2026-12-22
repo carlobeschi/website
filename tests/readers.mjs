@@ -61,10 +61,10 @@ export function buildReaders(root) {
     ['2011','Retrospettiva BetterSoftware','Talk | WebDeBS | Brescia',{'Slides IT/EN':'slides/bettersoftware-retro.html'},'early-days-of-agile'],
     ['2014','Italian Agile Days','Event',{'Opening IT/EN':'slides/iad14-opening.html','Closing IT/EN':'slides/iad14-closing.html'},'italian-agile-movement']
   ])
-  const list = rows.map(([year,title,venue,media,,,note]) => {
+  const list = rows.map(([year,title,venue,media,,,note,lang="en"]) => {
     const refs = Object.entries(media).map(([label,href]) =>
       '<a href="'+escape(href)+'">'+escape(label)+'</a>')
-    return '<li><time>'+year+'</time> · <strong>'+escape(title)+'</strong> — '+escape(venue)+' '+refs.join(' · ')+(note?'<p>'+escape(note)+'</p>':'')+'</li>'
+    return '<li><time>'+year+'</time> · <strong>'+escape(title)+'</strong> — '+escape(venue)+' '+refs.join(' · ')+(note?'<p lang="'+escape(lang)+'">'+escape(note)+'</p>':'')+'</li>'
   })
   const slot = '<div id="rows"></div>'
   assert(page.includes(slot))
