@@ -53,7 +53,7 @@ export function buildReaders(root) {
   save('machines.html',read('machines.html').replace('<!-- essays -->',()=>links.join('\n')))
 
   // The TV enhances the static list from the same records.
-  let page = read('more.html')
+  let page = read('talks.html')
   const rows = JSON.parse(page.match(/entries=(\[[\s\S]*?\n\])\s*const channel/)[1])
   buildSlides(root, rows)
   const list = rows.map(([year,title,venue,media,,,note]) => {
@@ -66,7 +66,7 @@ export function buildReaders(root) {
   page = page.replace(slot, () => '<div id="rows"><ol>\n'+list.join('\n')+'\n</ol></div>')
   page = page.replace('<h1></h1>', '<h1>Talks and interviews</h1>')
     .replace('<section id=index>', '<noscript><style>.hero,.cable{display:none}#rows li{margin:1em 0;line-height:1.55}#rows a{text-decoration:underline}</style></noscript><section id=index>')
-  save('more.html',page)
+  save('talks.html',page)
   const talks = rows.map(([year,title,venue,media,,,note]) => {
     const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href)+')')
     return '- '+[year,title,venue,...refs].join(' · ')+(note?' — '+note:'')
@@ -81,10 +81,10 @@ export function buildReaders(root) {
 
 ## Start here
 
-- [Work](${url('now.html')}): Engineering effectiveness, ways of working and AI.
+- [Work](${url('work.html')}): Engineering effectiveness, ways of working and AI.
 - [Contacts](${url('contacts.html')}): Email and LinkedIn.
 - [CV](${url('cv.html')}): Roles, dates, scope and a downloadable CV.
-- [Personal site](${url('index.html')}): From Brescia to London by way of Bologna and Fortaleza.
+- [Personal site](${url('')}): From Brescia to London by way of Bologna and Fortaleza.
 - [Talks and interviews](${url('talks.md')}): ${rows.length} contributions, with links to recordings and slides where available.
 
 ## Engineering and organisational change
@@ -104,6 +104,6 @@ ${essays.join('\n')}
 
 ## Optional
 
-- [The attic](${url('attic.html')}): Communities, poetry, photographs and handwritten notes.
+- [The attic](${url('more.html')}): Communities, poetry, photographs and handwritten notes.
 `)
 }

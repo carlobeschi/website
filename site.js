@@ -59,7 +59,7 @@ function openStory(key) {
 }
 
 function syncStory() {
-  if (location.hash === '#literature') return location.replace('attic.html#poetry')
+  if (location.hash === '#literature') return location.replace('more.html#poetry')
   const story = [...storyHashes].find(([, hash]) => hash === location.hash)
   if (story) showNote(story[0])
   else if (modal.open) modal.close()

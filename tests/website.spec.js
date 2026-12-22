@@ -104,7 +104,7 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
   await expect(dialog).toContainText('Then along came AI.')
   await expect(thesis).toBeHidden()
   const article = dialog.getByRole('link', {name:/What I’m up to these days/})
-  await expect(article).toHaveAttribute('href','now.html')
+  await expect(article).toHaveAttribute('href','work.html')
   await dialog.getByRole('button', {name:'next story, Hacking'}).click()
   await expect(thesis).toBeVisible()
   await expect(article).toBeHidden()
@@ -159,7 +159,7 @@ test('labels clear other labels, both strips and the copy', async ({page}, info)
 })
 
 test('poetry PDFs in the attic and performance essay on the tree', async ({page, request}) => {
-  await page.goto('./attic.html#poetry')
+  await page.goto('./more.html#poetry')
   for (const file of ['caboclo-roceiro', 'patativa-pt']) {
     const link = page.locator('#poetry a[href="art/' + file + '.pdf"]')
     await expect(link).toBeVisible()
@@ -222,7 +222,7 @@ test('the same twelve prints appear in order and spare prints open in Photos', {
   expect(await sequence()).toEqual(sources)
   await page.goto('./me.html')
   expect(await sequence()).toEqual(sources)
-  await page.goto('./attic.html')
+  await page.goto('./more.html')
   await page.getByRole('button', {name:'Photos',exact:true}).click()
   const album = page.locator('#contents .index')
   await expect(album.locator('button')).toHaveCount(23)

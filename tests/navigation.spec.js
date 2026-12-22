@@ -30,7 +30,7 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   await expect(page.locator('#print')).toBeHidden()
   await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Software & AI'])
   await page.locator('.tree button[data-note="ai"]').click()
-  await expect(page.locator('dialog a:visible')).toHaveAttribute('href', 'now.html')
+  await expect(page.locator('dialog a:visible')).toHaveAttribute('href', 'work.html')
   await page.locator('dialog[open] a:visible').click()
   await expect(page.locator('#tide')).toBeVisible()
   const labels = ['Engineering Effectiveness', 'Ways of Working', 'AI in Software Development', 'Humans & AIs']
@@ -52,7 +52,7 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
 
 test('from Work to Talks, check thumbnails and find the attic', { tag: '@quick' }, async ({page}) => {
   const errors = watchErrors(page)
-  await page.goto('./now.html')
+  await page.goto('./work.html')
   const title = 'High-performing organizations as AIs join in'
   await expect(page.locator('.focus-title')).toHaveText(title)
   await expect(page.locator('#bare h1')).toHaveText(title)
@@ -60,7 +60,7 @@ test('from Work to Talks, check thumbnails and find the attic', { tag: '@quick' 
   await expect(heading).toHaveText('High-performing organizations')
   await expect(heading.locator('i')).toBeVisible()
   expect(await heading.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
-  await page.locator('header a[href^="more.html"]').click()
+  await page.locator('header a[href^="talks.html"]').click()
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
   for (const title of ['Agile Coaching Applied','Will Kanban save your life?'])
     await expect(page.locator('#rows .featured').filter({hasText:title}).getByRole('link',{name:/Slides in English/})).toBeVisible()
@@ -86,16 +86,16 @@ test('from Work to Talks, check thumbnails and find the attic', { tag: '@quick' 
   await expect(page.locator('#rows .story small')).toHaveCount(34)
   await expect(page.locator('#rows')).toContainText('WordCamp Milano')
   await expect(page.locator('#rows .compact p,#rows .compact img')).toHaveCount(0)
-  await page.locator('main a[href="attic.html"]').click()
+  await page.locator('main a[href="more.html"]').click()
   await expect(page.locator('#communities')).toContainText('ALE Network')
   await expect(page.locator('#poetry a')).toHaveCount(2)
   await page.goto('./index.html#literature')
-  await expect(page).toHaveURL(/attic\.html#poetry$/)
+  await expect(page).toHaveURL(/more\.html#poetry$/)
   expect(errors).toEqual([])
 })
 
 test('simplify the scene and bring the islands back', { tag: '@quick' }, async ({ page }) => {
-  await page.goto('./now.html')
+  await page.goto('./work.html')
   for (const selector of ['.west.island', '.east.island', '#boat']) {
     await page.locator(selector).focus()
     await page.keyboard.press('Enter')
@@ -122,12 +122,28 @@ test('simplify the scene and bring the islands back', { tag: '@quick' }, async (
 })
 
 test('the evening sky is an optional discovery', async ({ page }) => {
-  await page.goto('./now.html')
+  await page.goto('./work.html')
   await expect(page.locator('body')).not.toHaveClass(/dusk/)
   await page.locator('.now-intro').click()
   await expect(page.locator('body')).toHaveClass(/dusk/)
   await page.keyboard.press('Escape')
   await expect(page.locator('body')).not.toHaveClass(/dusk/)
+})
+
+test('renamed pages preserve old bookmarks without confusing Talks and More', { tag: '@quick' }, async ({page}) => {
+  for (const [from,to] of [
+    ['now.html?from=cv','work.html?from=cv'],
+    ['attic.html#poetry','more.html#poetry'],
+    ['more.html?tv=photo&channel=2#index','talks.html?channel=2#index'],
+    ['more.html#index','talks.html#index'],
+    ['v2/more.html','talks.html'],
+    ['v2/now.html','work.html'],
+    ['v2/attic.html','more.html']
+  ]) {
+    await page.goto('./'+from)
+    await expect(page).toHaveURL('./'+to)
+  }
+  await expect(page.locator('#scene')).toBeVisible()
 })
 
 test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }, async ({page}) => {
@@ -142,7 +158,7 @@ test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }
 test('the tree leads to the islands and on to the research sources', async ({ page }) => {
   await page.goto('./#humans-and-ai')
   await page.getByRole('link', {name:/What I’m up to these days/}).click()
-  await expect(page).toHaveURL(/now\.html$/)
+  await expect(page).toHaveURL(/work\.html$/)
   await page.getByRole('link', {name:/What I do in the evenings/}).click()
   await expect(page.getByRole('link',{name:'The Motion'})).toHaveAttribute('href','https://carlobeschi.github.io/model-behaviour/motion/')
   await expect(page.getByRole('link',{name:'PairBench'})).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md')
@@ -150,7 +166,7 @@ test('the tree leads to the islands and on to the research sources', async ({ pa
 
 test('Pavia opens on Vimeo and the other channels keep their timestamps', async ({page}) => {
   await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({body: ''}))
-  await page.goto('./more.html?tv=photo')
+  await page.goto('./talks.html')
   await expect(page.locator('.hero .tag')).toContainText('Treatwell')
   await page.locator('.watch').click()
   await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
@@ -178,7 +194,7 @@ test('the red thread opens a story before the attic', async ({ page }) => {
   await expect(page).toHaveURL(/#communities$/)
   await page.reload()
   await story.getByRole('link', {name:/Follow the red thread/}).click()
-  await expect(page).toHaveURL(/attic\.html#communities$/)
+  await expect(page).toHaveURL(/more\.html#communities$/)
   await expect(page.locator('#communities')).toContainText('WebDeBS')
   await page.goBack()
   await expect(story).toBeVisible()
@@ -187,7 +203,7 @@ test('the red thread opens a story before the attic', async ({ page }) => {
 })
 
 test('the waiting list opens the 2009 blog clipping', async ({ page }) => {
-  await page.goto('./attic.html#italian-agile-movement')
+  await page.goto('./more.html#italian-agile-movement')
   const note = page.getByRole('link', { name: 'the waiting list' })
   await note.click()
   const clipping = page.getByRole('dialog', { name: /Agile Day a Bologna/ })
@@ -199,13 +215,13 @@ test('the waiting list opens the 2009 blog clipping', async ({ page }) => {
 })
 
 test('Talks links to the Brainpirlo deck and local slides support keyboard navigation', async ({page}) => {
-  await page.goto('./more.html#index')
+  await page.goto('./talks.html#index')
   const slides = page.locator('#rows a[href^="slides/"][href$=".html"]')
   await expect(slides).toHaveCount(18)
   await expect(page.locator('#rows .row').filter({hasText:'Transforming the A in ASOS to Agile'}).locator('a[href="slides/aginext-2018.pdf"]')).toHaveCount(1)
   await expect(page.locator('#rows .row').filter({hasText:'Agile guerrilla'}).locator('a')).toHaveAttribute('href', 'https://docs.google.com/presentation/d/1JS3a5Trf48oJiX3wLCihvNC8urK3fUHFW0-nobKEmFk/view')
   await expect(page.locator('a[href*="slideshare.net"]')).toHaveCount(0)
-  await page.goto('./attic.html')
+  await page.goto('./more.html')
   await expect(page.locator('#leonardo,#marshmallow,#writing')).toHaveCount(0)
   await expect(page.locator('#scene .spot')).toHaveCount(7)
   await page.goto('./slides/kanban-webdebs.html')
@@ -221,7 +237,7 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
 const inventoryGroups = 3
 for (let group = 0; group < inventoryGroups; group++) {
   test(`attic inventory, group ${group + 1} of ${inventoryGroups}`, async ({page}) => {
-    await page.goto('./attic.html')
+    await page.goto('./more.html')
     const inventorySize = 13 + await page.locator('#papers .loose-print').count()
     const objects = page.locator('#scene button')
     await expect(objects).toHaveCount(7)
@@ -248,7 +264,7 @@ for (let group = 0; group < inventoryGroups; group++) {
 }
 
 test('attic keepsakes can be turned, unfolded and tuned without losing the archive', async ({page}) => {
-  await page.goto('./attic.html?prova=6#berlin')
+  await page.goto('./more.html?prova=6#berlin')
   const drawer=page.getByRole('dialog')
   const press=name=>drawer.getByRole('button',{name}).click()
   await press(/Turn it over/)
@@ -276,7 +292,7 @@ test('attic keepsakes can be turned, unfolded and tuned without losing the archi
   await expect(drawer.locator('iframe')).toHaveCount(0)
   await press('Inventory')
   await expect(drawer.locator('.index button')).toHaveCount(13)
-  await page.goto('./attic.html?prova=5#berlin')
+  await page.goto('./more.html?prova=5#berlin')
   await expect(drawer.getByRole('link')).toBeVisible()
   await expect(drawer.locator('.postcard')).toHaveCount(0)
 })
@@ -313,7 +329,7 @@ test.describe('Readers without JavaScript', () => {
     await page.locator('a[href="machines.html"]').click()
     await expect(page.locator('main li a[href$=".md"][aria-label*="Markdown"]')).toHaveCount(4)
     await expect(page.locator('a[href="contacts.html"]')).toBeVisible()
-    await page.locator('a[href^="more.html"]').click()
+    await page.locator('a[href^="talks.html"]').click()
     await expect(page.locator('#rows li')).toHaveCount(34)
     await expect(page.locator('#rows')).toContainText('Multi-team product development')
     await expect(page.locator('#rows')).toBeVisible()
@@ -324,8 +340,8 @@ test.describe('Readers without JavaScript', () => {
 test('each essay works as a direct entry to the site', async ({page}) => {
   for (const slug of ['performance','move','software-and-ai','humans-and-ai']) {
     await page.goto('./'+slug+'.html')
-    await expect(page.locator('a[rel=author]')).toHaveAttribute('href','index.html')
-    await expect(page.locator('.route a[href="now.html"]')).toContainText('Work')
+    await expect(page.locator('a[rel=author]')).toHaveAttribute('href','./')
+    await expect(page.locator('.route a[href="work.html"]')).toContainText('Work')
     await expect(page.getByRole('link',{name:'Care to compare notes?'})).toHaveAttribute('href','contacts.html')
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
@@ -339,7 +355,7 @@ test('keyboard users can reach the primary navigation and leave a print',async (
   const home=page.getByRole('link',{name:'Home',exact:true})
   await home.focus()
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/index\.html$/)
+  await expect(page).toHaveURL(/\/website\/$/)
   const photo=page.locator('.film button').first()
   await photo.focus()
   await page.keyboard.press('Enter')
@@ -350,7 +366,7 @@ test('keyboard users can reach the primary navigation and leave a print',async (
 })
 
 test('Work connects the two islands to work and experiments',async ({page})=>{
-  await page.goto('./now.html')
+  await page.goto('./work.html')
   const dialog=page.getByRole('dialog')
   await page.locator('.west.island').press('Enter')
   await expect(dialog.getByRole('link',{name:/engineering effectiveness/i})).toHaveAttribute('href','performance.html')
@@ -365,7 +381,7 @@ test('Work connects the two islands to work and experiments',async ({page})=>{
 })
 
 test('visitors can skip the television and find the keynote slides and play its excerpt',async ({page})=>{
-  await page.goto('./more.html?tv=photo')
+  await page.goto('./talks.html')
   const skip=page.getByRole('link',{name:/All talks/})
   await expect(skip).toBeInViewport()
   const label = await page.locator('.seen').boundingBox()
