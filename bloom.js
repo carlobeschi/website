@@ -1,6 +1,7 @@
 ;(()=>{
- const trigger=document.querySelector('#scene button[aria-label="Brazil"]')
- if(!trigger)return
+ const brazil=document.querySelector('#scene button[aria-label="Brazil"]')
+ if(!brazil)return
+ let trigger=brazil
  const pieces=[
   ['beach','A blue boat','Brazil · 2005',-10],
   ['caboclo-roceiro','Caboclo roceiro','Patativa do Assaré · Português / Italiano',-5],
@@ -26,7 +27,7 @@
  reader.setAttribute('aria-labelledby','piece-title')
  document.body.append(box,reader)
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const petals=pieces.map(([file,title,byline,angle],i)=>{
+ const brazilPetals=pieces.map(([file,title,byline,angle],i)=>{
   const doc=file==='caboclo-roceiro'||file==='patativa-pt'
   const button=document.createElement('button')
   button.className='petal'+(doc?' manuscript':'')
@@ -47,6 +48,50 @@
   garden.append(button)
   return button
  })
+ // Reuse the same room artwork, motion and reader for the two boxes.
+ const label='Early Days of Agile'
+ const early=document.createElement('button')
+ early.className='spot early-box'
+ early.setAttribute('aria-label',label)
+ early.setAttribute('aria-haspopup','dialog')
+ early.innerHTML='<i aria-hidden="true" class="cut rust"></i><b class="parcel">Early Days<br>of Agile</b>'
+ early.append(brazil.querySelector('svg').cloneNode(true))
+ brazil.parentNode.append(early)
+
+ const memories=[
+  ['Agile Tour','Brescia · 15 October 2011','art/webdebs-shirt.jpg','Carlo in his WebDeBS T-shirt, 2012',
+   'I helped organise the Brescia stop of the Agile Tour. Two months later I was already writing about what we could do next.',
+   [['WEBdeBS 2012? Count me in!','https://carl0z.wordpress.com/2011/12/15/webdebs-2012-count-me-in/']]],
+  ['Agile Coach Camp','Claudio Perrone · 2011','slides/agile-coach-camp/031.webp','Claudio holding a rainbow ball',
+   '<em>“We’re in this together. And the future is bright.”</em></p><p>I kept thinking about what Claudio said and quoting him for years.',
+   [['The drawing','slides/agile-coach-camp.html#slide-30'],['Back from Agile Coach Camp','slides/agile-coach-camp.html']]],
+  ['BetterSoftware','Jacopo Romei · 2011','slides/bettersoftware-retro/108.webp','Jacopo Romei speaking at BetterSoftware',
+   '<em lang="it">“Nessun uomo è un’isola.”</em></p><p>Another line I kept coming back to. It was part of the title of Jacopo’s talk.',
+   [['Many to many','slides/bettersoftware-retro.html#slide-107'],['Retrospettiva BetterSoftware','slides/bettersoftware-retro.html']]],
+  ['One Saturday','Brescia · 2013 / Cremona · 2015','art/cobox.jpg','Day three of Agile Project Management at Co-Box, 2015',
+   'At WebDeBS we gave ourselves one Saturday to teach Scrum. We even put the deadline in the title.</p><p>At Co-Box we had four half-days for Agile Project Management.',
+   [['Scrum. In un giorno.','art/20131207-copertina-scrum.webp']]]
+ ]
+ const earlyPetals=memories.map(([name,date,src,alt,story,links],i)=>{
+  const card=document.createElement('button')
+  card.className='petal souvenir'
+  card.style.setProperty('--tilt',[-9,-5,4,10][i]+'deg')
+  card.setAttribute('aria-haspopup','dialog')
+  card.innerHTML=`<img alt="" loading="lazy" src="${src}"><span>${name}</span>`
+  card.onclick=()=>{
+   reader.innerHTML=`<button class="shut" aria-label="Close" autofocus>×</button>
+    <img src="${src}" alt="${alt}">
+    <section><h2 id="piece-title">${name}</h2><small>${date}</small>
+     <p>${story}</p><div class="papers">${links.map(([text,href])=>
+      `<a href="${href}" target="_blank" rel="noopener">${text} ↗</a>`).join('')}</div>
+    </section>`
+   reader.querySelector('button').onclick=()=>reader.close()
+   reader.showModal()
+   reader.scrollTop=0
+  }
+  return card
+ })
+ let petals=brazilPetals
  function arrange(animate){
   const w=garden.clientWidth,h=garden.clientHeight
   const portrait=w/h<.92
@@ -81,10 +126,27 @@
    }
   })
  }
- trigger.onclick=()=>{
+ function openBox(source){
+  trigger=source
+  const agile=source===early
+  box.classList.toggle('early',agile)
+  box.setAttribute('aria-label',agile?label:'Brazil, mid-2000s')
+  box.querySelector('.shut').setAttribute('aria-label',agile?'Close Early Days of Agile':'Close Brazil')
+  trunk.querySelector('.parcel').innerHTML=agile?'Early Days<br>of Agile':'Brazil'
+  petals.forEach(p=>p.remove())
+  petals=agile?earlyPetals:brazilPetals
+  garden.append(...petals)
   box.showModal()
   arrange(!reduced.matches)
  }
+ brazil.onclick=()=>openBox(brazil)
+ early.onclick=()=>openBox(early)
+ const shelf=[...document.querySelectorAll('.shelf button')].find(b=>b.querySelector('span').textContent===label)
+ if(shelf)shelf.onclick=()=>openBox(early)
+ if(location.hash==='#early-days-box')openBox(early)
+ box.addEventListener('close',()=>{
+  if(location.hash==='#early-days-box')history.replaceState(null,'',location.pathname+location.search)
+ })
  box.querySelector('button').onclick=()=>box.close()
  for(const modal of [box,reader]) modal.onclick=e=>{
   if(e.target===garden||e.target===modal)modal.close()

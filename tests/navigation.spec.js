@@ -268,7 +268,7 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
   await expect(page.locator('a[href*="slideshare.net"]')).toHaveCount(0)
   await page.goto('./more.html')
   await expect(page.locator('#leonardo,#marshmallow,#writing')).toHaveCount(0)
-  await expect(page.locator('#scene .spot')).toHaveCount(7)
+  await expect(page.locator('#scene .spot')).toHaveCount(8)
   await page.goto('./slides/kanban-webdebs.html')
   await expect(page.locator('nav span')).toHaveText('1 / 26')
   await expect(page.locator('main img').first()).toHaveJSProperty('naturalWidth', 2048)
@@ -285,7 +285,7 @@ for (let group = 0; group < inventoryGroups; group++) {
     await page.goto('./more.html')
     const inventorySize = 16 + await page.locator('#papers .loose-print').count()
     const objects = page.locator('#scene button')
-    await expect(objects).toHaveCount(7)
+    await expect(objects).toHaveCount(8)
     await expect(objects.first()).toBeVisible()
     if(await page.locator('#inventory').isVisible()){
       await page.locator('#inventory').click()
@@ -340,6 +340,24 @@ test('attic keepsakes can be turned, unfolded and tuned without losing the archi
   await page.goto('./more.html?prova=5#berlin')
   await expect(drawer.getByRole('link')).toBeVisible()
   await expect(drawer.locator('.postcard')).toHaveCount(0)
+})
+
+test('Early Days opens four keepsakes and shares the room with Brazil', {tag:'@quick'}, async ({page})=>{
+  await page.goto('./more.html')
+  const box=page.locator('#bloom')
+  const reader=page.locator('#bloom-reader')
+  await page.locator('#scene .early-box').click()
+  await expect(box.locator('.petal')).toHaveCount(4)
+  for(const name of ['Agile Coach Camp','BetterSoftware','Agile Tour','One Saturday']){
+    await box.getByRole('button',{name,exact:true}).click()
+    await expect(reader.locator('h2')).toHaveText(name)
+    await expect(reader.getByRole('link').first()).toBeVisible()
+    await reader.getByRole('button',{name:'Close'}).click()
+  }
+  await page.keyboard.press('Escape')
+  await page.locator('#scene button[aria-label="Brazil"]').click()
+  await expect(box.getByRole('button',{name:'Caboclo roceiro'})).toBeVisible()
+  await expect(box.locator('.petal')).toHaveCount(4)
 })
 
 test('Brazil opens two photographs and two papers and keeps the box open between them', { tag: '@quick' }, async ({page}) => {
