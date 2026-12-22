@@ -197,7 +197,7 @@ if(illustrated){
  if(refined)document.body.classList.add('refined')
  const smallRoom = '<source media="(max-width:650px)" srcset="art/attic-room-small.webp">'
  scene.innerHTML=`<picture>${refined ? smallRoom : ''}
-  <img class="panorama" width="1774" height="887" fetchpriority="high" src="art/attic-room.${refined?'webp':'png'}" alt="A sunlit attic with a bookshelf, two boxes and a film tin. A toy train winds past an old Macintosh.">
+  <img class="panorama" width="1774" height="887" fetchpriority="high" src="art/attic-room.${refined?'webp':'png'}" alt="A sunlit attic with a bookshelf, boxes and a film tin. A toy train winds past an old Macintosh.">
  </picture>`
  if(ink){
   scene.classList.add('ink')
