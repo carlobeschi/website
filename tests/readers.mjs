@@ -58,10 +58,10 @@ export function buildReaders(root) {
   buildSlides(root, rows)
   for (const id of ['selection','remaining']) {
     const items = rows.filter(row => Boolean(row[4]) === (id === 'selection'))
-    const list = items.map(([year,title,venue,media,,note]) => {
+    const list = items.map(([year,title,venue,media]) => {
       const refs = Object.entries(media).map(([label,href]) =>
         '<a href="'+escape(href)+'">'+escape(label)+'</a>')
-      return '<li><time>'+year+'</time> · <strong>'+escape(title)+'</strong> — '+escape(venue)+(note ? '<p>'+escape(note)+'</p>' : '')+' '+refs.join(' · ')+'</li>'
+      return '<li><time>'+year+'</time> · <strong>'+escape(title)+'</strong> — '+escape(venue)+' '+refs.join(' · ')+'</li>'
     })
     const slot = '<div id="'+id+'"></div>'
     assert(page.includes(slot))
