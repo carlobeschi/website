@@ -3,13 +3,14 @@ import assert from 'node:assert/strict'
 
 const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 
-export function buildSlides(root, rows) {
+export function buildSlides(root, rows, attic = []) {
   const out = root + '/slides'
   mkdirSync(out, { recursive: true })
   for (const file of ['dora-agile-cambridge.pdf', 'aginext-2018.pdf', 'treatwell-keynote.pdf', 'agile-coaching-applied.pdf']) {
     copyFileSync('slides/'+file, out+'/'+file)
   }
-  for (const [year, title, venue, links] of rows) {
+  for (const [year, title, venue, links, source] of [...rows.map(row=>row.slice(0,4)), ...attic]) {
+    const back = source ? '<a href="../more.html#'+source+'">← The attic</a>' : '<a href="../talks.html#index">← Talks</a>'
     for (const [label, link] of Object.entries(links)) {
       assert(!link.includes('slideshare.net'), 'Use a local copy for '+title)
       const slug = link.match(/^slides\/([a-z0-9-]+)\.html$/)?.[1]
@@ -48,7 +49,7 @@ main img:last-child{margin-bottom:max(24px,calc(100svh - 66px - min(94vw,1120px)
 @media print{nav,h1,p{display:none}body{width:100%}img,main img:last-child{max-height:95vh;box-shadow:none;margin:0;break-inside:avoid;break-after:page}}
 </style>
 <nav aria-label="Slides">
-<a href="../talks.html#index">← Talks</a>
+${back}
 <button hidden aria-label="Previous slide">←</button>
 <span>${pages.length} slides</span>
 <button hidden aria-label="Next slide">→</button>
