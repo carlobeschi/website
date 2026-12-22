@@ -187,7 +187,7 @@ test('Pavia opens on Vimeo and the other channels keep their timestamps', async 
   await expect(page.locator('video')).toHaveCount(0)
   await expect(page.locator('.hero .tag')).toContainText('Pavia')
   await expect(page.locator('.vimeo')).toHaveAttribute('href', 'https://vimeo.com/197753225#t=2m36s')
-  await expect(page.locator('#rows a[href^="https://vimeo.com/"]')).toHaveCount(2)
+  await expect(page.locator('#rows a[href^="https://vimeo.com/"]')).toHaveCount(0)
   for (const start of [5, 3023]) {
     await page.getByRole('button', {name: 'Next fragment'}).press('Enter')
     await page.locator('.screen').press('Enter')
@@ -217,6 +217,8 @@ test('the red thread opens a story before the attic', async ({ page }) => {
 
 test('the waiting list opens the 2009 blog clipping', async ({ page }) => {
   await page.goto('./more.html#italian-agile-movement')
+  await expect(page.locator('#drawer a[href="https://vimeo.com/197753078"]')).toBeVisible()
+  await expect(page.locator('#drawer a[href="https://vimeo.com/197753225"]')).toBeVisible()
   const note = page.getByRole('link', { name: 'the waiting list' })
   await note.click()
   const clipping = page.getByRole('dialog', { name: /Agile Day a Bologna/ })
