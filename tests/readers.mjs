@@ -55,7 +55,11 @@ export function buildReaders(root) {
   // The TV enhances the static list from the same records.
   let page = read('talks.html')
   const rows = JSON.parse(page.match(/entries=(\[[\s\S]*?\n\])\s*const channel/)[1])
-  buildSlides(root, rows)
+  // These decks now live in the attic. Keep their existing public URLs.
+  buildSlides(root, rows, [
+    ['2020','Agile methodologies to create responsive learning solutions','Workshop · CIPD Festival of Work',{'Slides EN':'slides/agile-learning.html'},'workshops'],
+    ['2014','Italian Agile Days','Event',{'Opening IT/EN':'slides/iad14-opening.html','Closing IT/EN':'slides/iad14-closing.html'},'italian-agile-movement']
+  ])
   const list = rows.map(([year,title,venue,media,,,note]) => {
     const refs = Object.entries(media).map(([label,href]) =>
       '<a href="'+escape(href)+'">'+escape(label)+'</a>')
@@ -64,14 +68,14 @@ export function buildReaders(root) {
   const slot = '<div id="rows"></div>'
   assert(page.includes(slot))
   page = page.replace(slot, () => '<div id="rows"><ol>\n'+list.join('\n')+'\n</ol></div>')
-  page = page.replace('<h1></h1>', '<h1>Talks and interviews</h1>')
+  page = page.replace('<h1></h1>', '<h1>Talks, interviews and podcasts</h1>')
     .replace('<section id=index>', '<noscript><style>.hero,.cable{display:none}#rows li{margin:1em 0;line-height:1.55}#rows a{text-decoration:underline}</style></noscript><section id=index>')
   save('talks.html',page)
   const talks = rows.map(([year,title,venue,media,,,note]) => {
     const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href)+')')
     return '- '+[year,title,venue,...refs].join(' · ')+(note?' — '+note:'')
   })
-  save('talks.md','# Carlo Beschi — talks, workshops and interviews\n\n'+talks.join('\n')+'\n')
+  save('talks.md','# Carlo Beschi — talks, interviews and podcasts\n\n'+talks.join('\n')+'\n')
   const sources = read('humans-and-ai.html')
   const pair = sources.match(/href="([^"]+)">PairBench</)[1]
   const motion = sources.match(/href="([^"]+)">The Motion</)[1]
@@ -85,7 +89,7 @@ export function buildReaders(root) {
 - [Contacts](${url('contacts.html')}): Email and LinkedIn.
 - [CV](${url('cv.html')}): Roles, dates, scope and a downloadable CV.
 - [Personal site](${url('')}): From Brescia to London by way of Bologna and Fortaleza.
-- [Talks and interviews](${url('talks.md')}): ${rows.length} contributions, with links to recordings and slides where available.
+- [Talks, interviews and podcasts](${url('talks.md')}): ${rows.length} contributions, with links to recordings and slides where available.
 
 ## Engineering and organisational change
 
@@ -105,5 +109,7 @@ ${essays.join('\n')}
 ## Optional
 
 - [The attic](${url('more.html')}): Communities, poetry, photographs and handwritten notes.
+- [Early Days of Agile](${url('more.html#early-days-of-agile')}): WebDeBS and Co-Box.
+- [Workshops](${url('more.html#workshops')}): Coaching, learning and organisational change.
 `)
 }
