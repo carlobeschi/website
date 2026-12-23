@@ -35,8 +35,8 @@ section{border-top:1px solid var(--line);padding:32px 0 70px}h2{font-size:42px;m
 @media(max-width:600px){.photo .screen.active,.screen.active{min-height:0}.tv:has(.active){transform:none}.photo .screen.active{width:100%;left:0;top:0;height:100%;border-radius:5%}.photo .screen.active iframe{inset:0;height:100%}.photo .case:has(.active) .panel{display:none}}
 
 
-.attic{display:block;width:fit-content;margin:2em auto;font:14px Menlo,monospace;color:#246564}
-.attic:hover{text-decoration:underline}
+.along{display:block;width:fit-content;margin:2em auto;font:14px Menlo,monospace;color:#246564}
+.along:hover{text-decoration:underline}
 .photo .tv[data-channel="1"] .case:before{filter:hue-rotate(145deg) saturate(.68)}
 .photo .tv[data-channel="2"] .case:before{filter:hue-rotate(-36deg) saturate(.88)}
 @media(prefers-reduced-motion:no-preference){.photo .case:before{transition:filter .35s}}
@@ -155,7 +155,7 @@ main{position:relative;isolation:isolate}
   <p>I also move my hands a lot, but that’s another story.</p></div>
   <img src="art/talking-hands.webp" width="480" height="240" alt="">
 </div>
-<div id="rows"></div></section><a class="attic" href="more.html">Along the way →</a></main>
+<div id="rows"></div></section><a class="along" href="more.html">Along the way →</a></main>
 <script>
 const $=s=>document.querySelector(s), clips=[
 ["Treatwell · Second AI Conference · June 2026", "It’s OK <i>to be…</i>", "How people feel about AI, from excitement to uncertainty.", "00:33", "art/treatwell-keynote.mp4", "art/treatwell-keynote.webp"],
@@ -334,12 +334,9 @@ const pictureDescriptions={
  '001.webp':'Title slide of Staying agile, 2017.',
  'who-agile.jpg':'Carlo resting his chin on both hands on the cover of Who is Agile? episode 137.',
  'summit.jpg':'Four panellists seated on stage under a purple backdrop at the Employee Engagement Summit. Photo by Lily Doyle.',
- 'polimi.jpg':'Treatwell case study slide on using company values to address intercultural challenges.',
  'agile-delivery.jpg':'Agile at ASOS title slide crediting Paul Taylor and Carlo Beschi.',
  'distributed.jpg':'A man at a laptop in front of a wall covered in diagrams and equations.',
  'pig-timer.jpg':'A little pig balancing a tomato timer on its nose.',
- 'wordcamp.jpg':'An audience in colourful chairs facing the projection screen at WordCamp Milano.',
- 'riders.jpg':'Riders.dk slide about BuddyPress, 5,000 surfers and a happy community.'
 }
 function renderList(items){
   return items.map(([year,title,desc,links,featured,thumbnail,note,lang="en"])=>{

@@ -335,8 +335,6 @@ article h1 span{color:#e85923}
 #print{width:fit-content;max-width:94vw;max-height:94svh;border:0;background:white;padding:clamp(7px,1vw,11px);rotate:-1deg;box-shadow:0 3px 6px #081b2b1a,0 12px 30px #081b2b30}
 #print figure{margin:0}
 #print img{display:block;margin:auto;max-width:min(80vw,640px);max-height:min(65svh,calc(94svh - 130px));width:auto;height:auto}
-#print img[src="art/mug.jpg"]{filter:brightness(1.65)}
-#print img[src="art/smile.jpg"]{width:245px}
 #print img[src="art/workshop.jpg"]{width:min(220px,35svh)}
 #print figcaption{text-wrap:balance;width:0;min-width:100%;text-align:center;font:italic 16px/1.25 Georgia,serif;padding:17px 6px 9px}
 #print figcaption:empty{display:none}

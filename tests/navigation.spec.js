@@ -162,27 +162,12 @@ test('renamed pages preserve old bookmarks without confusing Talks and More', { 
   await expect(page.locator('.stop')).toHaveCount(6)
 })
 
-test('early training stays in the attic and InfoQ stays in the CV', async ({page})=>{
-  await page.goto('./more.html#predictions')
-  await expect(page.locator('#drawer a[href="https://www.youtube.com/watch?v=jia9rp4yZX0"]')).toBeVisible()
-  await page.goto('./more.html#agile-roundabout')
-  await expect(page.locator('#drawer a[href*="vaZ3LXQtZmI"]')).toBeVisible()
+test('CIPD stays in Talks and InfoQ stays in the CV', async ({page})=>{
   await page.goto('./talks.html#index')
   await expect(page.locator('#rows .row').filter({hasText:'Agile methodologies to create responsive learning solutions'}).locator('small')).toHaveText('Talk | CIPD Festival of Work')
   await expect(page.locator('#rows a[href="slides/agile-learning.html"]')).toHaveCount(1)
   await page.goto('./slides/agile-learning.html')
   await expect(page.locator('a[href="../talks.html#index"]').first()).toBeVisible()
-  await page.goto('./more.html#early-days-of-agile')
-  await expect(page.locator('#drawer')).toContainText('Co-Box')
-  await expect(page.locator('#drawer')).toContainText('Claudio Perrone')
-  await page.locator('#drawer a[href="slides/agile-coach-camp.html#slide-30"]').click()
-  await expect(page.locator('#slide-30')).toBeInViewport()
-  await page.locator('a[href="../more.html#early-days-of-agile"]').first().click()
-  await page.locator('#drawer a[href="slides/bettersoftware-retro.html"]').click()
-  await page.locator('a[href="../more.html#early-days-of-agile"]').first().click()
-  await expect(page.locator('#drawer #early-days-of-agile')).toBeVisible()
-  await page.locator('#drawer a[href="#webdebs"]').click()
-  await expect(page.locator('#drawer #webdebs')).toBeVisible()
   await page.goto('./performance.html')
   await expect(page.locator('a[href*="infoq.com"]')).toHaveCount(0)
   await page.goto('./cv.html')
@@ -245,20 +230,6 @@ test('the red thread opens a story before Along the way', async ({ page }) => {
   await expect(story).toBeHidden()
 })
 
-test('the waiting list opens the 2009 blog clipping', async ({ page }) => {
-  await page.goto('./more.html#italian-agile-movement')
-  await expect(page.locator('#drawer a[href="https://vimeo.com/197753078"]')).toBeVisible()
-  await expect(page.locator('#drawer a[href="https://vimeo.com/197753225"]')).toBeVisible()
-  const note = page.getByRole('link', { name: 'the waiting list' })
-  await note.click()
-  const clipping = page.getByRole('dialog', { name: /Agile Day a Bologna/ })
-  await expect(clipping).toContainText('Venerdì :-))')
-  await expect(clipping.getByRole('link')).toHaveAttribute('href', await note.getAttribute('href'))
-  await page.keyboard.press('Escape')
-  await expect(clipping).toBeHidden()
-  await expect(note).toBeFocused()
-})
-
 test('Talks links to the Brainpirlo deck and local slides support keyboard navigation', async ({page}) => {
   await page.goto('./talks.html#index')
   const slides = page.locator('#rows a[href^="slides/"][href$=".html"]')
@@ -276,114 +247,6 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
   await expect(page.locator('nav span')).toHaveText('2 / 26')
   await page.getByRole('button', { name:'Previous slide' }).click()
   await expect(page.locator('nav span')).toHaveText('1 / 26')
-})
-
-// Keep each visit short as new prints are added. Together the groups open every entry.
-const inventoryGroups = 3
-for (let group = 0; group < inventoryGroups; group++) {
-  test(`attic inventory, group ${group + 1} of ${inventoryGroups}`, async ({page}) => {
-    await page.goto('./archive.html')
-    const inventorySize = 16 + await page.locator('#papers .loose-print').count()
-    const objects = page.locator('#scene button')
-    await expect(objects).toHaveCount(8)
-    await expect(objects.first()).toBeVisible()
-    if(await page.locator('#inventory').isVisible()){
-      await page.locator('#inventory').click()
-    }else{
-      await expect(page.locator('.shelf button')).toHaveCount(inventorySize)
-      await page.locator('.shelf button').first().click()
-      await page.locator('#all').click()
-    }
-    const entries = page.locator('#drawer .index button')
-    await expect(entries).toHaveCount(inventorySize)
-    for (let i = group; i < inventorySize; i += inventoryGroups) {
-      const label = await entries.nth(i).locator('span').innerText()
-      await entries.nth(i).click()
-      await expect(page.locator('#drawer-title')).toContainText(label)
-      await expect(page.locator('#contents > *')).toBeVisible()
-      await page.locator('#all').click()
-    }
-    await page.keyboard.press('Escape')
-    await expect(page.locator('#drawer')).toBeHidden()
-  })
-}
-
-test('attic keepsakes can be turned, unfolded and tuned without losing the archive', async ({page}) => {
-  await page.goto('./archive.html?prova=6#berlin')
-  const drawer=page.getByRole('dialog')
-  const press=name=>drawer.getByRole('button',{name}).click()
-  await press(/Turn it over/)
-  await expect(drawer.locator('.post-back')).not.toHaveAttribute('inert','')
-  await press(/Back to the photo/)
-  await press('Inventory')
-  await press(/Caboclo/)
-  await expect(drawer.locator('.translation')).toBeHidden()
-  await press(/Unfold/)
-  await expect(drawer.locator('.translation')).toContainText('Contadino del Nord')
-  await press('Previous stanza')
-  await expect(drawer.locator('.translation')).toContainText('tu sei mio fratello')
-  await press('Next stanza')
-  await expect(drawer.locator('.verses')).toContainText('1 / 8')
-  await press('Inventory')
-  await press(/WordCamp/)
-  await press('Next channel')
-  await expect(drawer.getByRole('link')).toHaveAttribute('href',/3065s$/)
-  await press('Next channel')
-  await expect(drawer.locator('iframe')).toHaveCount(0)
-  await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({body:''}))
-  await press(/Play WordCamp/)
-  await expect(drawer.locator('iframe')).toHaveAttribute('src',/KC25DMRUUg4.*start=10$/)
-  await press('Channel up')
-  await expect(drawer.locator('iframe')).toHaveCount(0)
-  await press('Inventory')
-  await expect(drawer.locator('.index button')).toHaveCount(13)
-  await page.goto('./archive.html?prova=5#berlin')
-  await expect(drawer.getByRole('link')).toBeVisible()
-  await expect(drawer.locator('.postcard')).toHaveCount(0)
-})
-
-test('Early Days opens four keepsakes and shares the room with Brazil', {tag:'@quick'}, async ({page})=>{
-  await page.goto('./archive.html')
-  const box=page.locator('#bloom')
-  const reader=page.locator('#bloom-reader')
-  await page.locator('#scene .early-box').click()
-  await expect(box.locator('.petal')).toHaveCount(4)
-  for(const name of ['Agile Coach Camp','BetterSoftware','Agile Tour','One Saturday']){
-    await box.getByRole('button',{name,exact:true}).click()
-    await expect(reader.locator('h2')).toHaveText(name)
-    await expect(reader.getByRole('link').first()).toBeVisible()
-    await reader.getByRole('button',{name:'Close'}).click()
-  }
-  await page.keyboard.press('Escape')
-  await page.locator('#scene button[aria-label="Brazil"]').click()
-  await expect(box.getByRole('button',{name:'Caboclo roceiro'})).toBeVisible()
-  await expect(box.locator('.petal')).toHaveCount(4)
-})
-
-test('Brazil opens two photographs and two papers and keeps the box open between them', { tag: '@quick' }, async ({page}) => {
-  await page.goto('./archive.html')
-  const brazil = page.locator('#scene').getByRole('button',{name:'Brazil'})
-  await brazil.click()
-  const box = page.locator('#bloom')
-  const reader = page.locator('#bloom-reader')
-  const petals = box.locator('.petal')
-  await expect(petals).toHaveCount(4)
-  await box.evaluate(el => Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)))
-  for (const [i,file] of ['beach.jpg','caboclo-roceiro.pdf','patativa-pt.pdf','camera.jpg'].entries()) {
-    await expect(petals.nth(i)).toBeInViewport({ratio:.98})
-    await petals.nth(i).click()
-    await expect(reader).toBeVisible()
-    await expect(reader.locator('img')).toHaveJSProperty('complete',true)
-    expect(await reader.locator('img').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
-    if(file.endsWith('.pdf')) await expect(reader.locator('a')).toHaveAttribute('href','art/'+file)
-    else await expect(reader.locator('img')).toHaveAttribute('src','art/'+file)
-    await page.keyboard.press('Escape')
-    await expect(reader).toBeHidden()
-    await expect(box).toBeVisible()
-  }
-  await box.getByRole('button',{name:'Close Brazil'}).click()
-  await expect(box).toBeHidden()
-  await expect(page.locator('#scene')).toBeVisible()
 })
 
 test('five main destinations and Along the way', async ({page}) => {
@@ -522,4 +385,12 @@ test('Along the way opens each illustrated story and returns to the page', {tag:
     await expect(dialog).toBeHidden()
     await expect(page).toHaveURL('./more.html')
   }
+})
+
+test('retired fragments stay on Along the way', async ({page}) => {
+  await page.goto('./more.html#predictions')
+  await expect(page.locator('main .stop')).toHaveCount(6)
+  await expect(page.locator('dialog')).toBeHidden()
+  await page.getByRole('link',{name:'Communities',exact:true}).click()
+  await expect(page.getByRole('dialog',{name:'Communities'})).toBeVisible()
 })

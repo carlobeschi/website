@@ -96,7 +96,7 @@ function show(){
  if(!hash){dialog.close();return}
  const story=original.get(hash)
  if(!story){
-  if(hash!=='#index')location.replace('archive.html'+location.search+hash)
+  dialog.close()
   return
  }
  dialog.querySelector('article')?.remove()

@@ -6,9 +6,9 @@ The site is static. All links to local assets are relative. The first public ver
 
 ## Public routes
 
-Home uses `./` (served as `index.html`), so navigation works at the domain root and under a preview subpath. Work, Talks, Contacts, CV and More use `work.html`, `talks.html`, `contacts.html`, `cv.html` and `more.html`. More opens *Along the way*. Previous attic items remain accessible through deep links to `archive.html`.
+Home uses `./` (served as `index.html`), so navigation works at the domain root and under a preview subpath. Work, Talks, Contacts, CV and More use `work.html`, `talks.html`, `contacts.html`, `cv.html` and `more.html`. More opens *Along the way*.
 
-The build redirects old `now.html` and `attic.html` bookmarks and their `v2/` equivalents. The old `v2/more.html` goes to Talks. At the root, `more.html` with a TV or channel parameter or the `#index` fragment redirects to Talks with JavaScript. Other parameters and fragments survive. A bare `more.html` now opens *Along the way*. Previous attic items remain accessible through deep links to `archive.html`.
+The build redirects old `now.html` and `attic.html` bookmarks and their `v2/` equivalents. The old `v2/more.html` goes to Talks. At the root, `more.html` with a TV or channel parameter or the `#index` fragment redirects to Talks with JavaScript. Other parameters and fragments survive. A bare `more.html` now opens *Along the way*.
 
 ## Publishing workflow
 
@@ -42,7 +42,7 @@ Add any new public assets to the allowlist in `tests/build.mjs`. Keep unpublishe
 
 Pull requests run Playwright without deploying. On main, GitHub Actions deploys the tested files from `dist/website` only if the tests pass. Keep Pages set to GitHub Actions. On failure, download the screenshot and trace from that run within five days. Open the trace locally with `npx playwright show-trace path/to/trace.zip`.
 
-Pushes to main run the `test:quick` checks on desktop and touch-sized mobile Chromium. The quick checks cover the homepage, island articles, talks, attic and old bookmarks. A newer push cancels superseded tests without interrupting an active Pages deployment.
+Pushes to main run the `test:quick` checks on desktop and touch-sized mobile Chromium. The quick checks cover the homepage, island articles, talks, Along the way and old bookmarks. A newer push cancels superseded tests without interrupting an active Pages deployment.
 
 Pull requests and manual runs use the full suite. Before a release, choose **Test and publish → Run workflow**. Leave the publish checkbox off for a test-only run. Only main can be deployed.
 

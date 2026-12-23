@@ -158,7 +158,7 @@ test('labels clear other labels, both strips and the copy', async ({page}, info)
   }
 })
 
-test('poetry PDFs in the attic and performance essay on the tree', async ({page, request}) => {
+test('poetry PDFs in Along the way and performance essay on the tree', async ({page, request}) => {
   await page.goto('./more.html#poetry')
   for (const file of ['caboclo-roceiro', 'patativa-pt']) {
     const link = page.locator('dialog a[href="art/' + file + '.pdf"]')
@@ -212,7 +212,7 @@ test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, as
   expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-')
 })
 
-test('the same twelve prints appear in order and spare prints open in Photos', { tag: '@quick' }, async ({page}) => {
+test('the same twelve prints appear in order on Home and Me', { tag: '@quick' }, async ({page}) => {
   const names = ['firefox','tagliatelle','around-the-table','flowers','squirrel','beach',
     'snow','workshop','we-win-together','windowsill','books-pig','aged-four']
   const sequence = () => page.locator('.film img').evaluateAll(images => images.map(i => i.getAttribute('src')))
@@ -222,18 +222,5 @@ test('the same twelve prints appear in order and spare prints open in Photos', {
   expect(await sequence()).toEqual(sources)
   await page.goto('./me.html')
   expect(await sequence()).toEqual(sources)
-  await page.goto('./archive.html')
-  await page.getByRole('button', {name:'Photos',exact:true}).click()
-  const album = page.locator('#contents .index')
-  await expect(album.locator('button')).toHaveCount(23)
-  await album.locator('img').evaluateAll(images => Promise.all(images.map(i => i.decode())))
-  const previews = await album.locator('img').evaluateAll(images => images.map(i => i.src.split('/').pop()))
-  expect(previews).toEqual(expect.arrayContaining(['camera.webp','under-the-eaves.webp','summit.webp','smile.webp','pig-timer.webp','webdebs-shirt.webp','paper-ears.webp','boat-print.webp']))
-  expect(previews.filter(name => names.includes(name.replace(/\.webp$/, '')))).toEqual([])
-  await album.getByRole('button',{name:'Behind the blue mug'}).click()
-  await expect(page.locator('#contents img')).toHaveAttribute('src','art/mug.jpg')
-  await page.keyboard.press('ArrowRight')
-  await expect(page.locator('#contents img')).toHaveAttribute('src','art/pendolo.jpg')
-  await page.locator('#all').click()
-  await expect(album).toBeVisible()
+
 })

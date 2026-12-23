@@ -55,12 +55,7 @@ export function buildReaders(root) {
   // The TV enhances the static list from the same records.
   let page = read('talks.html')
   const rows = JSON.parse(page.match(/entries=(\[[\s\S]*?\n\])\s*const channel/)[1])
-  // These decks now live in the attic. Keep their existing public URLs.
-  buildSlides(root, rows, [
-    ['2011','Back from Agile Coach Camp','Talk | WebDeBS | Brescia',{'Slides EN':'slides/agile-coach-camp.html'},'early-days-of-agile'],
-    ['2011','Retrospettiva BetterSoftware','Talk | WebDeBS | Brescia',{'Slides IT/EN':'slides/bettersoftware-retro.html'},'early-days-of-agile'],
-    ['2014','Italian Agile Days','Event',{'Opening IT/EN':'slides/iad14-opening.html','Closing IT/EN':'slides/iad14-closing.html'},'italian-agile-movement']
-  ])
+  buildSlides(root, rows)
   const list = rows.map(([year,title,venue,media,,,note,lang="en"]) => {
     const refs = Object.entries(media).map(([label,href]) =>
       '<a href="'+escape(href)+'">'+escape(label)+'</a>')
@@ -110,8 +105,5 @@ ${essays.join('\n')}
 ## Optional
 
 - [Along the way](${url('more.html')}): Activism, hacking, poetry, communities, Agile, scraps and scribbles.
-- [Early Days of Agile](${url('archive.html#early-days-of-agile')}): Agile Coach Camp, BetterSoftware, Agile Tour Brescia, WebDeBS and Co-Box.
-- [Agile Roundabout #55](${url('archive.html#agile-roundabout')}): Can you be an Agile purist in the modern day workplace?
-- [Workshops](${url('archive.html#workshops')}): Coaching and organisational change.
 `)
 }
