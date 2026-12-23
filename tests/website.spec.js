@@ -161,7 +161,7 @@ test('labels clear other labels, both strips and the copy', async ({page}, info)
 test('poetry PDFs in the attic and performance essay on the tree', async ({page, request}) => {
   await page.goto('./more.html#poetry')
   for (const file of ['caboclo-roceiro', 'patativa-pt']) {
-    const link = page.locator('#poetry a[href="art/' + file + '.pdf"]')
+    const link = page.locator('dialog a[href="art/' + file + '.pdf"]')
     await expect(link).toBeVisible()
     await expect(link).toHaveAttribute('href', 'art/' + file + '.pdf')
     const response = await request.get(await link.evaluate(a => a.href))
@@ -222,7 +222,7 @@ test('the same twelve prints appear in order and spare prints open in Photos', {
   expect(await sequence()).toEqual(sources)
   await page.goto('./me.html')
   expect(await sequence()).toEqual(sources)
-  await page.goto('./more.html')
+  await page.goto('./archive.html')
   await page.getByRole('button', {name:'Photos',exact:true}).click()
   const album = page.locator('#contents .index')
   await expect(album.locator('button')).toHaveCount(23)

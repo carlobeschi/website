@@ -50,7 +50,7 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   expect(errors).toEqual([])
 })
 
-test('from Work to Talks, check thumbnails and find the attic', { tag: '@quick' }, async ({page}) => {
+test('from Work to Talks, check thumbnails and find Along the way', { tag: '@quick' }, async ({page}) => {
   const errors = watchErrors(page)
   await page.goto('./work.html')
   const title = 'High-performing organizations as AIs join in'
@@ -103,8 +103,8 @@ test('from Work to Talks, check thumbnails and find the attic', { tag: '@quick' 
   await expect(page.locator('#rows')).toContainText('WordCamp Milano')
   await expect(page.locator('#rows .compact p,#rows .compact img')).toHaveCount(0)
   await page.locator('main a[href="more.html"]').click()
-  await expect(page.locator('#communities')).toContainText('ALE Network')
-  await expect(page.locator('#poetry a')).toHaveCount(2)
+  await expect(page.locator('#communities')).toContainText('WebDeBS')
+  await expect(page.locator('#poetry a[href$=".pdf"]')).toHaveCount(2)
   await page.goto('./index.html#literature')
   await expect(page).toHaveURL(/more\.html#poetry$/)
   expect(errors).toEqual([])
@@ -159,7 +159,7 @@ test('renamed pages preserve old bookmarks without confusing Talks and More', { 
     await page.goto('./'+from)
     await expect(page).toHaveURL('./'+to)
   }
-  await expect(page.locator('#scene')).toBeVisible()
+  await expect(page.locator('.stop')).toHaveCount(6)
 })
 
 test('early training stays in the attic and InfoQ stays in the CV', async ({page})=>{
@@ -229,7 +229,7 @@ test('Pavia opens on Vimeo and the other channels keep their timestamps', async 
   await expect(page.locator('.tv')).toHaveAttribute('data-channel','0')
 })
 
-test('the red thread opens a story before the attic', async ({ page }) => {
+test('the red thread opens a story before Along the way', async ({ page }) => {
   await page.goto('./')
   await page.getByText('a community guy', {exact:true}).click()
   const story = page.getByRole('dialog', {name:'a community guy'})
@@ -268,7 +268,7 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
   await expect(page.locator('a[href*="slideshare.net"]')).toHaveCount(0)
   await page.goto('./more.html')
   await expect(page.locator('#leonardo,#marshmallow,#writing')).toHaveCount(0)
-  await expect(page.locator('#scene .spot')).toHaveCount(8)
+  await expect(page.locator('.stop')).toHaveCount(6)
   await page.goto('./slides/kanban-webdebs.html')
   await expect(page.locator('nav span')).toHaveText('1 / 26')
   await expect(page.locator('main img').first()).toHaveJSProperty('naturalWidth', 2048)
@@ -282,7 +282,7 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
 const inventoryGroups = 3
 for (let group = 0; group < inventoryGroups; group++) {
   test(`attic inventory, group ${group + 1} of ${inventoryGroups}`, async ({page}) => {
-    await page.goto('./more.html')
+    await page.goto('./archive.html')
     const inventorySize = 16 + await page.locator('#papers .loose-print').count()
     const objects = page.locator('#scene button')
     await expect(objects).toHaveCount(8)
@@ -309,7 +309,7 @@ for (let group = 0; group < inventoryGroups; group++) {
 }
 
 test('attic keepsakes can be turned, unfolded and tuned without losing the archive', async ({page}) => {
-  await page.goto('./more.html?prova=6#berlin')
+  await page.goto('./archive.html?prova=6#berlin')
   const drawer=page.getByRole('dialog')
   const press=name=>drawer.getByRole('button',{name}).click()
   await press(/Turn it over/)
@@ -337,13 +337,13 @@ test('attic keepsakes can be turned, unfolded and tuned without losing the archi
   await expect(drawer.locator('iframe')).toHaveCount(0)
   await press('Inventory')
   await expect(drawer.locator('.index button')).toHaveCount(13)
-  await page.goto('./more.html?prova=5#berlin')
+  await page.goto('./archive.html?prova=5#berlin')
   await expect(drawer.getByRole('link')).toBeVisible()
   await expect(drawer.locator('.postcard')).toHaveCount(0)
 })
 
 test('Early Days opens four keepsakes and shares the room with Brazil', {tag:'@quick'}, async ({page})=>{
-  await page.goto('./more.html')
+  await page.goto('./archive.html')
   const box=page.locator('#bloom')
   const reader=page.locator('#bloom-reader')
   await page.locator('#scene .early-box').click()
@@ -361,7 +361,7 @@ test('Early Days opens four keepsakes and shares the room with Brazil', {tag:'@q
 })
 
 test('Brazil opens two photographs and two papers and keeps the box open between them', { tag: '@quick' }, async ({page}) => {
-  await page.goto('./more.html')
+  await page.goto('./archive.html')
   const brazil = page.locator('#scene').getByRole('button',{name:'Brazil'})
   await brazil.click()
   const box = page.locator('#bloom')
@@ -386,7 +386,7 @@ test('Brazil opens two photographs and two papers and keeps the box open between
   await expect(page.locator('#scene')).toBeVisible()
 })
 
-test('five main destinations and the illustrated attic', async ({page}) => {
+test('five main destinations and Along the way', async ({page}) => {
   await page.goto('./')
   const nav=page.getByRole('navigation',{name:'Pages'})
   for(const label of ['Work','Talks','Contacts','More','Home']){
@@ -400,12 +400,9 @@ test('five main destinations and the illustrated attic', async ({page}) => {
       await expect(page.locator('address a').last()).toHaveAttribute('href','cv.html')
     }
     if(label==='More'){
-      const room=page.locator('#scene')
-      await room.getByRole('button',{name:'Brazil'}).click()
-      await expect(page.locator('#bloom')).toBeVisible()
-      await page.keyboard.press('Escape')
-      await room.getByRole('button',{name:'Show me something'}).click()
-      await expect(page.locator('#drawer')).toBeVisible()
+      await expect(page.locator('main .stop')).toHaveCount(6)
+      await page.getByRole('link',{name:'Poetry',exact:true}).click()
+      await expect(page.getByRole('dialog',{name:'Poetry'})).toBeVisible()
       await page.keyboard.press('Escape')
     }
   }
@@ -483,7 +480,7 @@ test('visitors can skip the television and find the keynote slides and play its 
   await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
 })
 
-test('Contacts links the invitation to Work, the Attic and Talks', { tag: '@quick' }, async ({page}) => {
+test('Contacts links the invitation to Work, Along the way and Talks', { tag: '@quick' }, async ({page}) => {
   await page.goto('./contacts.html')
   const links = page.locator('main p a')
   await expect(links).toHaveCount(3)
@@ -507,5 +504,22 @@ test('email is readable in static HTML and addresses the draft on activation', a
     if (path === 'contacts.html') await link.press('Enter')
     else await link.click()
     await expect(link).toHaveAttribute('href','mailto:carlo.beschi@gmail.com')
+  }
+})
+
+test('Along the way opens each illustrated story and returns to the page', {tag:'@quick'}, async ({page}) => {
+  await page.goto('./more.html')
+  const stops=page.locator('main .stop')
+  const names=['Activism','Hacking','Poetry','Communities','Agile, Agile, Agile','Scraps & Scribbles']
+  await expect(stops).toHaveText(names)
+  for(const name of names){
+    const link=page.getByRole('link',{name,exact:true})
+    await link.click()
+    const dialog=page.getByRole('dialog',{name,exact:true})
+    await expect(dialog).toBeVisible()
+    await dialog.locator('img').evaluate(img=>img.decode())
+    await dialog.getByRole('button',{name:'Close'}).click()
+    await expect(dialog).toBeHidden()
+    await expect(page).toHaveURL('./more.html')
   }
 })

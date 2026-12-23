@@ -109,9 +109,9 @@ ${essays.join('\n')}
 
 ## Optional
 
-- [The attic](${url('more.html')}): Communities, poetry, photographs and handwritten notes.
-- [Early Days of Agile](${url('more.html#early-days-of-agile')}): Agile Coach Camp, BetterSoftware, Agile Tour Brescia, WebDeBS and Co-Box.
-- [Agile Roundabout #55](${url('more.html#agile-roundabout')}): Can you be an Agile purist in the modern day workplace?
-- [Workshops](${url('more.html#workshops')}): Coaching and organisational change.
+- [Along the way](${url('more.html')}): Activism, hacking, poetry, communities, Agile, scraps and scribbles.
+- [Early Days of Agile](${url('archive.html#early-days-of-agile')}): Agile Coach Camp, BetterSoftware, Agile Tour Brescia, WebDeBS and Co-Box.
+- [Agile Roundabout #55](${url('archive.html#agile-roundabout')}): Can you be an Agile purist in the modern day workplace?
+- [Workshops](${url('archive.html#workshops')}): Coaching and organisational change.
 `)
 }
