@@ -26,7 +26,11 @@ address,.meta,footer{font:14px/1.6 Menlo,monospace}
 address,footer{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 address a:last-child{color:#ac3b15}
 .lead{font-size:clamp(22px,2.4vw,29px);line-height:1.36;letter-spacing:-.02em;margin:1.6em 0 .75em;max-width:53ch}
-.summary{max-width:78ch;margin-bottom:2em}
+.summary{max-width:78ch}
+.tinker{font:italic clamp(19px,2vw,22px)/1.4 Georgia,serif;margin:1em 0 1.55em;text-wrap:pretty}
+#humans-and-ai{scroll-margin-top:1rem}
+.contributions{list-style:none;margin:0;padding:0}
+.contributions li+li{margin-top:.75em}
 section{border-top:1px solid #b8c7c5;display:grid;grid-template-columns:27% 1fr;gap:5%;padding:32px 0}
 h2{font-size:32px;line-height:1.12;letter-spacing:-.04em}
 .role{font:italic 20px/1.3 Georgia;margin-top:8px}
@@ -54,9 +58,11 @@ footer{border-top:1px solid #b8c7c5;padding-top:24px;justify-content:space-betwe
 <p class="focus">AI transformation · Engineering effectiveness · Organisational change</p>
 <address><span>London, UK</span><a data-email>carlo.beschi at gmail.com</a>
 <a href="https://www.linkedin.com/in/carlobeschi/">LinkedIn ↗</a>
+<a href="https://github.com/carlobeschi">GitHub ↗</a>
 <a href="Carlo-Beschi-CV.pdf" download>CV (PDF) ↓</a></address>
 </div>
 <p class="lead">I started out building websites. These days, a lot of my work begins when several teams need to build something together and each has a different idea of what needs to happen next.</p><p class="summary">Over the past fifteen years, I’ve led technical programmes, developed engineering leaders and helped organisations transform how they operate and deliver technology. At Treatwell, reporting directly to the CTO, I lead AI enablement across a 160-person Product Engineering organisation.</p>
+<p class="tinker">I still <a href="#humans-and-ai">tinker</a>. Getting my hands dirty is part of how I understand the world.</p>
 <section><div><h2>Treatwell</h2><p class="role">Lead Agile Coach</p><p class="meta">London <br>March 2020 – present</p></div>
 <div class="copy"><h3>AI adoption and organisational change</h3><p>Took the lead on AI enablement in late 2025. At the CTO’s request, I helped accelerate adoption and drafted the Q4 2026 AI strategy for Product Engineering.</p>
 <p>I run quarterly surveys and analyse the responses alongside data from engineering tools. Most respondents said AI helped their team deliver faster, yet few reported a shared approach. I shifted the programme towards team practices.</p>
@@ -68,6 +74,15 @@ footer{border-top:1px solid #b8c7c5;padding-top:24px;justify-content:space-betwe
 <h3>Team leadership and company-wide change</h3><p>As Product Engineering grew from four to around twenty teams, I helped evolve the operating model. I built and led a six-person coaching team supporting 15 technology teams. During the Treatwell–Uala merger, I coordinated six teams integrating salon and marketplace products and led the company culture and values workstream.</p>
 <p>I developed a framework for high-performing teams, bringing together team health, engineering practices and business outcomes. I helped teams adopt lightweight roadmap planning and use DORA metrics to identify delivery bottlenecks.</p>
 <p>I mentor engineering leaders and work with the Chief AI Officer to explore agentic workflows across the business.</p>
+</div></section>
+<section id="humans-and-ai" tabindex="-1"><div><h2>Humans &amp; AI</h2><p class="role">Independent research and experimentation</p></div>
+<div class="copy">
+<p>I’ve spent much of my working life helping people work better together. Lately, I’ve been exploring what happens when AI agents join in.</p>
+<p>I built <a href="https://github.com/carlobeschi/agents-wrapper">agents-wrapper</a> to bring different AI agents into the same conversation. With <a href="https://github.com/carlobeschi/agent-brainstorm">agent-brainstorm</a>, I’ve been experimenting with independent thinking, anonymous voting and collective decision-making.</p>
+<p>In <a href="https://github.com/carlobeschi/agents-pairing-research">PairBench</a>, I directed an AI-assisted study comparing two ways of organising coding agents across 71 programming tasks. Neither showed a clear advantage. The report, data and reproduction instructions are public.</p>
+<p>I’m also curious about what happens when AI agents disagree, change their minds or develop their own accounts of a shared experience.</p>
+<p><a href="https://carlobeschi.github.io/model-behaviour/">Model Behaviour</a> · <a href="https://carlobeschi.github.io/the-second-room/s1/">The Second Room</a></p>
+<p><a href="humans-and-ai.html">More about Humans &amp; AIs →</a></p>
 </div></section>
 <section><div><h2>ASOS</h2><p class="role">Enterprise Agile Coach</p><p class="meta">London <br>November 2016 – December 2019</p></div>
 <div class="copy"><p>Developed a community of practice for 35 Agile Delivery Managers across 65 technology teams. Partnered with Platform Engineering on DORA and engineering insights; worked with technology directors on product and technology integration and collaborative roadmapping.</p>
@@ -85,9 +100,13 @@ footer{border-top:1px solid #b8c7c5;padding-top:24px;justify-content:space-betwe
 <section><div><h2>Software development and entrepreneurship</h2><p class="meta">Brescia <br>2000–2013, including overlapping roles</p></div>
 <div class="copy"><p>Co-founded Devsum, a boutique software consultancy; handled business development, client relationships and delivery. As Solution Architect &amp; Team Lead at Studio Synthesis, helped build an engineering team and delivered bespoke CRM, e-commerce and business intelligence solutions, from proposals and negotiations to implementation.</p>
 </div></section>
-<section><h2>Independent research and community</h2><div class="copy"><p>Humans &amp; AIs is my independent research project. Directed <a href="https://github.com/carlobeschi/agents-pairing-research">PairBench</a>, an AI-assisted study of coding-agent collaboration across 71 tasks; published the report, data and reproduction instructions. Neither approach showed a clear advantage.</p>
-<p>InfoQ (2024) · <a href="https://www.infoq.com/news/2024/08/dora-surveys-software-company/">DORA surveys</a> and <a href="https://www.infoq.com/news/2024/11/DORA-engineering-improvement/">engineering improvement</a>. Former president of the Italian Agile Movement and chair of Italian Agile Days.</p>
-<p>Trustee, London Play (2024–2026) and School Governor, Whittingham Primary Academy (2025–2026).</p>
-</div></section>
+<section><h2>Community and public contribution</h2>
+<ul class="copy contributions">
+<li>Former president of the Italian Agile Movement and chair of Italian Agile Days.</li>
+<li>Speaker and facilitator at international software engineering conferences and practitioner communities. <a href="talks.html#index">Selected talks</a></li>
+<li>Interviewed by InfoQ on <a href="https://www.infoq.com/news/2024/08/dora-surveys-software-company/">DORA surveys</a> and <a href="https://www.infoq.com/news/2024/11/DORA-engineering-improvement/">engineering improvement</a> (2024).</li>
+<li>Trustee, London Play (2024–2026).</li>
+<li>School Governor, Whittingham Primary Academy (2025–2026).</li>
+</ul></section>
 <footer><a href="./">← Back to the tree</a><a href="Carlo-Beschi-CV.pdf" download>CV (PDF) ↓</a></footer>
 </main><script src="email.js"></script></body></html>
