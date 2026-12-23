@@ -1,14 +1,15 @@
 body header.site-header{box-sizing:border-box;width:min(90%,1240px);max-width:none;margin-inline:auto;padding-inline:0;flex-direction:row;justify-content:flex-end}
-header.site-header .pages{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,2.3vw,34px);font:700 15px/1.4 Menlo,monospace;color:#15364b}
+header.site-header .pages{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,2.3vw,34px);font:400 19px/1.2 Georgia,serif;color:#15364b}
 header.site-header .pages a{display:block;font:inherit;letter-spacing:0;padding:12px 0;text-decoration:none;color:inherit}
 header.site-header .pages a:is([aria-current],:hover,:focus-visible){color:#b54018;text-decoration:underline;text-underline-offset:6px}
+header.site-header .pages a[aria-current]{font-style:italic;text-decoration-thickness:1px}
 header.site-header .pages a:focus-visible{outline:2px dashed #b54018;outline-offset:3px}
 header.site-header .pages a strong{font-weight:700}
 header.site-header .pages a:first-child{font-size:inherit}
 @media(max-width:920px){
- header.site-header .pages{font-size:14px;gap:16px}
+ header.site-header .pages{font-size:17px;gap:16px}
 }
 @media(max-width:680px){
  body header.site-header{justify-content:center}
- header.site-header .pages{font-size:clamp(13px,3.55vw,15px);gap:clamp(9px,calc(10vw - 22px),26px)}
+ header.site-header .pages{font-size:clamp(14px,4.25vw,17px);gap:clamp(9px,calc(10vw - 22px),26px)}
 }
