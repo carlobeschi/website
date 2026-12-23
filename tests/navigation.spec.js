@@ -104,7 +104,7 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
   await expect(page.locator('#rows .compact p,#rows .compact img')).toHaveCount(0)
   await page.locator('main a[href="more.html"]').click()
   await expect(page.locator('#communities')).toContainText('WebDeBS')
-  await expect(page.locator('#poetry a[href".pdf"]')).toHaveCount(2)
+  await expect(page.locator('#poetry a[href$=".pdf"]')).toHaveCount(2)
   await page.goto('./index.html#literature')
   await expect(page).toHaveURL(/more\.html#poetry$/)
   expect(errors).toEqual([])
