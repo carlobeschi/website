@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Release notes · Carlo Beschi</title>
+<link rel="stylesheet" href="navigation.css?v=3">
+<style>
+body{margin:0;color:#132f40;background:white;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header{display:flex;height:clamp(68px,11svh,100px)}
+main{width:min(88%,850px);margin:3vh auto 10vh}
+h1,h2{font:normal clamp(50px,7vw,80px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:0}
+i,.stamp a{color:#ac401b}
+h2{font-size:clamp(28px,4vw,37px)}
+p{margin:.7em 0 0}
+.intro{font:italic 21px/1.4 Georgia,serif;margin:12px 0 36px}
+article{border-top:1px solid #abc1c2;padding:30px 0;display:grid;grid-template-columns:24% minmax(0,1fr);scroll-margin:20px}
+a,summary{color:#155f60;text-decoration-color:#91abad;text-underline-offset:4px}
+a:hover,summary:hover{color:#ac401b}
+:focus-visible{outline:2px dashed #ac401b;outline-offset:4px}
+.pr,.stamp,summary,caption{font:14px/1.65 Menlo,monospace}
+.stamp a{font-size:17px;text-decoration:none}
+.pr{margin-left:14px}
+details{margin-top:14px}
+summary{cursor:pointer;padding:10px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+caption{text-align:left;padding:8px 0;color:#455d68}
+td,th{text-align:right;font-weight:400;border-bottom:1px solid #d9e3e4;padding:5px 0}
+th:first-child{text-align:left}
+thead th,.fine{font-size:14px;color:#455d68}
+aside{border-top:1px solid #abc1c2;padding:28px 0}
+@media(max-width:680px){article{display:block;padding:24px 0}.stamp{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-bottom:12px}.stamp br{display:none}table{font-size:14px}summary,caption,.stamp{font-size:12px}thead th{font-size:13px}}
+</style></head>
+<body><!-- header -->
+<main><h1>Release <i>notes.</i></h1>
+<p class="intro">I spend a lot of time measuring how teams build software.<br>What happens when the team is me and a few AI agents?</p>
+<!-- notes -->
+<aside id="method"><h2>How I count</h2>
+<p>I group changes by what you can do here. A major release changes how you find your way around the site. A minor one adds something to explore. A patch refines what’s already there. I’ve numbered selected highlights retrospectively from the first Git tag.</p>
+<p>The size includes the entire uncompressed build, even the slides, videos and PDF you may never open. Each Lighthouse result is one simulated mobile visit to a local build on GitHub Actions. Real visits vary.</p>
+<p>Each test is scheduled in three layouts. A skipped check counts separately. Chromium covers desktop and landscape, WebKit covers mobile. Timings exclude setup and deployment. Automated checks can miss accessibility issues.</p>
+<p><a href="./">← Back to the tree</a></p></aside></main></body></html>
