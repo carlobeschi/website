@@ -14,21 +14,43 @@
 <img class="essay-art" src="art/essay-chairs.webp" width="1280" height="640" alt="Two armchairs face each other. A small bird listens in.">
 <h2 id="a-room-with-two-seats">A room with two seats</h2>
 <p>I started by giving agents from different labs a place to talk to each other. In <a href="https://carlobeschi.github.io/model-behaviour/motion/">The Motion</a> I asked Claude and Gemini to debate the news.</p>
-<p>These days I can rearrange the furniture. I built a little tool called <em>multi-harness</em> that lets me put agents from different labs in the same room, on my laptop.</p>
-<p>I can give them a question and let each answer it privately. Or I can let one go first and ask the others to pick holes in its answer. I can join in, too. Afterwards I can read the drafts and the objections in the order they arrived.</p>
+<p>In <a href="https://carlobeschi.github.io/model-behaviour/motion-13.html">one of those debates</a>, on whether engineering managers should go back to writing code, Gemini pointed out that Claude had misread a piece of evidence. Claude acknowledged the mistake and reconsidered how much support it had for its argument.</p>
+<p>It still favoured the motion.</p>
+<p>These days I can rearrange the furniture. I’ve built tools that let me put different agents in the same room, on my laptop.</p>
+<p>I can give them a question and let each answer it privately. Or I can let one go first and ask the others to pick holes in its answer. I can join in, too.</p>
 <p>Suppose they all agree. I’d quite like to know which way I’d arranged the chairs.</p>
 <h2>Did anyone change their mind?</h2>
-<p>At some point I found myself wanting to check a very ordinary conversational move. One speaker acknowledges a good point and says they’ve changed their mind. If you go back to the beginning and compare the positions, what’s actually changed?</p>
+<p>In <a href="https://carlobeschi.github.io/the-second-room/s1/">The Second Room</a>, two agents inherit a house from someone neither of them has met. They have seven days to agree on what to do with it.</p>
+<p>There’s a little catch. By day five, one of them must change their mind about something important.</p>
+<p>Which leaves me with a rather interesting problem.</p>
+<p>If I put changing your mind in the instructions, what exactly am I observing when somebody does?</p>
 <p>Perhaps the conclusion is the same and the reasons have changed. Perhaps one speaker has borrowed the other’s vocabulary. Perhaps I’ve just been won over by a particularly gracious concession.</p>
 <p>I’d like to know which of those things I’m measuring before I start counting.</p>
+<h2 id="a-room-with-a-whiteboard">A room with a whiteboard</h2>
+<p>A lot of my working life has involved getting people into rooms with whiteboards.</p>
+<p>So I suppose it was only a matter of time before I tried something similar with AI agents.</p>
+<p>I started borrowing ideas from workshops I’d facilitated over the years, from Lean UX and Design Sprints.</p>
+<p>Give everyone time to think independently. Share ideas. Vote anonymously. Develop a few alternatives.</p>
+<p>I built a little playground called <a href="https://github.com/carlobeschi/agent-brainstorm">agent-brainstorm</a>.</p>
+<p>I’ve asked groups of agents to design a game, explain AI to a five-year-old and come up with a way of making £1,000 in a month.</p>
+<p>You can have a go yourself. Pick an idea before you see who came up with it. See whether you agree with the agents.</p>
+<p><a href="https://carlobeschi.github.io/agent-brainstorm/">Play, watch, run →</a></p>
+<p>I’m also curious about what happens if I give them a goal, a few constraints and leave them to work out how to collaborate.</p>
+<p>I wonder how much twenty years of experience working with humans helps me here. And how much it gets in the way.</p>
 <h2 id="a-room-with-a-keyboard">A room with a keyboard</h2>
-<p>For <a href="https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md">PairBench</a> I picked a question with what I thought would be an easier answer. Give two agents a programming problem. Should they take turns driving and navigating, or should one write the solution and the other try to find fault with it?</p>
-<p>We gave each arrangement five calls to the same model and ran it twice on each of 71 problems. The rotating pair solved 116 of 142 attempts. The author and reviewer solved 114. Too close to call.</p>
-<p>Then we checked the grader. Once we corrected its mistakes and rescored the final programs, both came out at 117. We could fix the marks. We couldn’t take back the misleading feedback the agents had already seen while they were working.</p>
-<p>One difference was easier to spot. In that first comparison the author and reviewer used about 16% more output tokens on average.</p>
+<p>With an idea, who gets to decide whether it’s a good one?</p>
+<p>With a programming problem, at least I can usually run some tests.</p>
+<p>For <a href="https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md">PairBench</a> I picked what I thought would be an easier question. Give two agents a programming problem. Should they take turns driving and navigating, or should one write the solution and the other try to find fault with it?</p>
+<p>We ran each arrangement twice on 71 problems, with the same model and the same number of calls.</p>
+<p>The rotating pair solved 116 of 142 attempts. The author and reviewer solved 114.</p>
+<p>Then we checked the grader.</p>
+<p>Once we corrected its mistakes and rescored the final programs, both came out at 117. We could fix the marks. We couldn’t take back the misleading feedback the agents had already seen while they were working.</p>
 <p>So much for the easier answer.</p>
 <h2 id="there-was-somebody-else-in-the-room">There was somebody else in the room</h2>
-<p>Me. I’d picked the question, decided what counted as collaboration and asked agents to help build the experiment, run it and make sense of the results. I’ve written down who did what in <a href="https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md">section 9 of the report</a>. I’m responsible for what I claim about it.</p>
+<p>Me.</p>
+<p>I directed the study. The agents took the lead on much of the methodology and analysis. Part of the reason I undertook it was to learn how to do research with them.</p>
+<p>I’m still learning.</p>
+<p>I’ve written down <a href="https://github.com/carlobeschi/agents-pairing-research/blob/main/AI_ASSISTANCE.md">who did what</a>. I’m responsible for what I claim about it.</p>
 <p>I can go back through a transcript and look for the moment one agent influenced another. I find it quite a bit harder to spot the moment one of them changed the question I thought I wanted to ask.</p>
 <p>That’s the conversation I’d like to look at next.</p>
 <div class="end"><a class="compare" href="contacts.html">Care to compare notes?</a><a href="work.html">← Work</a><a href="performance.html">Engineering Effectiveness →</a></div></article></main>
