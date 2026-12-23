@@ -203,10 +203,13 @@ test('Pavia opens on Vimeo and the other channels keep their timestamps', async 
   await expect(page.locator('.hero .tag')).toContainText('Pavia')
   await expect(page.locator('.vimeo')).toHaveAttribute('href', 'https://vimeo.com/197753225#t=2m36s')
   await expect(page.locator('#rows a[href^="https://vimeo.com/"]')).toHaveCount(0)
-  for (const start of [5, 3023]) {
+  for (const start of ['988&end=1022', '3023']) {
     await page.getByRole('button', {name: 'Next fragment'}).press('Enter')
     await page.locator('.screen').press('Enter')
     await expect(page.locator('.screen iframe')).toHaveAttribute('src', new RegExp('start=' + start + '$'))
+    if (start.startsWith('988')) {
+      await expect(page.getByRole('link',{name:'Full video ↗'})).toHaveAttribute('href','https://www.youtube.com/watch?v=fFcPkiHtqbw')
+    }
     await expect(page.locator('.watch')).toBeFocused()
     await page.locator('.watch').press('Enter')
   }
