@@ -397,3 +397,16 @@ test('retired fragments stay on Along the way', async ({page}) => {
   await page.getByRole('link',{name:'Communities',exact:true}).click()
   await expect(page.getByRole('dialog',{name:'Communities'})).toBeVisible()
 })
+
+test('Credits opens the release history with inspectable measurements', async ({page}) => {
+  await page.goto('./')
+  await page.getByRole('button',{name:'Credits'}).click()
+  await page.getByRole('link',{name:/Release notes/}).click()
+  await expect(page).toHaveURL(/releases\.html$/)
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex')
+  const latest=page.locator('article').filter({has:page.locator('details')}).first()
+  await expect(latest.locator('tbody tr')).toHaveCount(5)
+  await expect(latest.getByRole('link',{name:/View test run/})).toHaveAttribute('href',/github\.com\/carlobeschi\/website\/actions\/runs\/\d+$/)
+  await latest.locator('summary').click()
+  await expect(latest.locator('table')).toBeHidden()
+})

@@ -1,3 +1,4 @@
+import { buildReleases } from "../releases/build.mjs"
 import { buildShare } from './share.mjs'
 import sharp from 'sharp'
 import { checkReaders } from "./check-readers.mjs"
@@ -88,3 +89,4 @@ await buildShare(root)
 for(const path of ['archive.html','v2/archive.html','attic.js','bloom.js','art/attic-room.webp','slides/agile-coach-camp.html','slides/bettersoftware-retro.html','slides/iad14-opening.html','slides/iad14-closing.html']){
   if(existsSync(root+'/'+path)) throw new Error('Retired file in build: '+path)
 }
+buildReleases(root)

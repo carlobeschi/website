@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 const browser = await chromium.launch()
 const issues = new Set()
-const pages = ['index','work','contacts','talks','more','cv','machines','performance','move','software-and-ai','humans-and-ai']
+const pages = ['index','releases','work','contacts','talks','more','cv','machines','performance','move','software-and-ai','humans-and-ai']
 try {
   for (const width of [1280,320]) {
     const page = await browser.newPage({viewport:{width,height:width===320?640:850}, reducedMotion:'reduce'})
