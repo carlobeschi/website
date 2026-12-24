@@ -1,6 +1,7 @@
 import { readFileSync,writeFileSync } from 'node:fs'
 const repo='https://github.com/carlobeschi/website'
 const notes=[
+ ['0.15.1','24 Dec 2026','Patch','Picking up the conversation','The AI story in the tree now leads straight to sixteen things I saw change at Treatwell. If we ran out of time after a talk, there’s a way to pick up the conversation. Poetry is welcome too.','contacts.html','Contacts',51,51588785606],
  ['0.15.0','24 Dec 2026','Minor','Twelve at a time','I picked 24 photographs for the two strips on the home page. You get twelve at a time, from the station in Brescia to a toothbrush and a copy of Accelerate. They stay put while you look around.','./','Home',50,51555032008],
  ['0.14.0','23 Dec 2026','Minor','Keeping track','How much does this site weigh? How long do the tests take? I’ve started keeping the numbers alongside the changes, with a link to the run behind each measurement.','#method','How I count'],
  ['0.13.1','23 Dec 2026','Patch','Thirty-four seconds of feedback','The third TV channel used to start five seconds into an hour-long recording. Now it plays one thought about receiving feedback in public. The whole conversation with Chris Toby is still there if you want it.','talks.html?channel=3','Watch the clip',47,51380514686],

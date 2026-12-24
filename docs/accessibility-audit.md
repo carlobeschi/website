@@ -39,9 +39,14 @@ Checked the 12 main pages locally at 320, 390 and 1280 CSS pixels in Chromium wi
 
 Each page has a canonical URL and a dedicated social preview. The Home alias uses the root URL. To rehearse the sitemap, run `npm run build && node tests/preview-sitemap.mjs`. This writes `dist/sitemap-preview.xml` outside the published directory. The draft leaves out the machine guide, aliases and redirects.
 
-Before launch, check the following.
+### Launch checklist
 
-- Try VoiceOver on the tree, islands, TV controls and photo dialog. Check keyboard focus and contrast over the illustrations at enlarged text sizes.
-- Ask a first-time visitor what Carlo works on and how they would continue a conversation. Give them five seconds before asking, without prompting them to look for a CV.
-- Confirm which pages should be indexed. Update the noindex safeguards in the build and tests together. Keep redirects out of the sitemap. Check robots.txt, sitemap.xml, canonical links and the live headers after deployment.
-- Compare mobile lab samples over several runs. Record field LCP, CLS and INP separately if traffic supports it.
+- [ ] Try VoiceOver on the tree, islands, TV controls and photo dialog. Check keyboard focus and contrast over the illustrations at enlarged text sizes.
+- [ ] Ask a first-time visitor what Carlo works on and how they would continue a conversation. Give them five seconds before asking, without prompting them to look for a CV.
+- [ ] Confirm which pages should be indexed. Update the noindex safeguards in the build and tests together. Keep redirects out of the sitemap. Check robots.txt, sitemap.xml, canonical links and the live headers after deployment.
+- [ ] Compare mobile lab samples over several runs. Record field LCP, CLS and INP separately if traffic supports it.
+- [ ] Check the keynote captions and playback on a real phone. Test the external video players too.
+- [ ] Preview shared links in LinkedIn, Slack and WhatsApp. Verify title, image crop and destination for Home, Talks, Contacts and the CV.
+- [ ] Repeat the mobile measurements for Home and Talks before deciding on performance changes.
+- [ ] At launch, publish the reviewed sitemap and reference it in robots.txt. Verify the property in Google Search Console, submit the sitemap and inspect a sample of public URLs.
+- [ ] Verify the website link in the CV and prepare the LinkedIn announcement after editorial sign-off.
