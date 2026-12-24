@@ -40,7 +40,7 @@ export function buildReaders(root) {
     performance:'How I use a sixteen-dimension framework with engineering managers.',
     move:'How we work with one priority per team at Treatwell, and what happens between teams.',
     'software-and-ai':'What I observed while leading AI adoption in Product Engineering at Treatwell.',
-    'humans-and-ai':'The Motion and PairBench, my independent experiments with agents in conversation and at work.'
+    'humans-and-ai':'What happens when AI agents debate, inherit a house, brainstorm or write code together?'
   }
   const links = [], essays = []
   for(const [slug,description] of Object.entries(descriptions)){
@@ -73,6 +73,8 @@ export function buildReaders(root) {
   })
   save('talks.md','# Carlo Beschi — talks, interviews and podcasts\n\n'+talks.join('\n')+'\n')
   const sources = read('humans-and-ai.html')
+  const secondRoom = sources.match(/href="([^"]+)">The Second Room</)[1]
+  const brainstorm = sources.match(/href="([^"]+)">Play, watch, run/)[1]
   const pair = sources.match(/href="([^"]+)">PairBench</)[1]
   const motion = sources.match(/href="([^"]+)">The Motion</)[1]
   save('llms.txt',`# Carlo Beschi
@@ -99,7 +101,9 @@ ${essays.join('\n')}
 
 ## Independent projects
 
-- [PairBench](${pair}): Two ways of pairing coding agents on 71 problems. After correcting grading errors the scores were tied.
+- [PairBench](${pair}): Two ways of pairing coding agents on 71 problems. After we corrected the grading errors, both approaches scored 117 out of 142.
+- [The Second Room](${secondRoom}): Two agents inherit a house and have seven days to agree on what to do with it.
+- [agent-brainstorm](${brainstorm}): Compare ideas before you see which agent suggested each one.
 - [The Motion](${motion}): Debates between agents from different labs.
 
 ## Optional

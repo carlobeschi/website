@@ -17,8 +17,9 @@ const reading={
   ['How teams work together','move.html']
  ],
  time:[
-  ['AI adoption at Treatwell','software-and-ai.html'],
+  ['Sixteen things I saw change at Treatwell','software-and-ai.html'],
   ['The Motion · agents in conversation','humans-and-ai.html#a-room-with-two-seats'],
+  ['The Second Room · changing your mind','humans-and-ai.html#the-second-room'],
   ['PairBench · agents writing code','humans-and-ai.html#a-room-with-a-keyboard']
  ]
 }

@@ -58,7 +58,7 @@ test('four stories restore focus on Escape', async ({ page }) => {
     await expect(dialog).toContainText(text)
     if (theme === 'Agile Development') {
       await expect(dialog).toContainText('Joe recommended a book.')
-      await expect(dialog.locator('em')).toHaveText('It’s 2027 and we are still uncovering better ways of developing software.')
+      await expect(dialog.locator('em')).toHaveText('And we’re still uncovering better ways of developing software.')
     }
     if (theme === 'Engineering Leadership') {
       await expect(dialog).toContainText('And how on earth do you measure that?')

@@ -38,7 +38,7 @@ export async function buildShare(root){
       line('An I with an eye on AI','Serif Italic 45',rust,322,324,530),
       line('carlobeschi.com','Monospace 24',green,322,440,480)
     ] : [
-      line('CARLO BESCHI   /   '+(focus?'FOCUS':'ESSAY'),'Monospace Bold 24',rust,600,68,900),
+      line('CARLO BESCHI   /   '+(focus?'WORK':'ESSAY'),'Monospace Bold 24',rust,600,68,900),
       line(title,'Serif 65',navy,600,159,1060),
       line(focus?'Engineering leadership, organisational change & AI':desc,'Serif Italic 38',green,600,238,1040),
       ...(focus?[art('sea0',560,40,300),art('ai0',560,600,316)]:[art(illustration,700,250,270)])

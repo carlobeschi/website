@@ -30,8 +30,9 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   await expect(page.locator('#print')).toBeHidden()
   await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Software & AI'])
   await page.locator('.tree button[data-note="ai"]').click()
-  await expect(page.locator('dialog a:visible')).toHaveAttribute('href', 'work.html')
-  await page.locator('dialog[open] a:visible').click()
+  const story = page.getByRole('dialog')
+  await expect(story.getByRole('link',{name:/sixteen things/i})).toHaveAttribute('href','software-and-ai.html')
+  await story.getByRole('link',{name:/What I’m up to/}).click()
   await expect(page.locator('#tide')).toBeVisible()
   const labels = ['Engineering Effectiveness', 'Ways of Working', 'AI in Software Development', 'Humans & AIs']
   await expect(page.locator('.sign')).toHaveText(labels)
@@ -327,6 +328,7 @@ test('Work connects the two islands to work and experiments',async ({page})=>{
   await page.locator('.east.island').press('Enter')
   await expect(dialog.getByRole('link',{name:/Treatwell/})).toHaveAttribute('href','software-and-ai.html')
   await expect(dialog.getByRole('link',{name:/The Motion/})).toHaveAttribute('href','humans-and-ai.html#a-room-with-two-seats')
+  await expect(dialog.getByRole('link',{name:/Second Room/})).toHaveAttribute('href','humans-and-ai.html#the-second-room')
   await dialog.getByRole('link',{name:/PairBench/}).click()
   await expect(page.locator('#a-room-with-a-keyboard')).toBeInViewport()
   await expect(page.getByRole('link',{name:'PairBench'})).toBeVisible()
@@ -349,8 +351,8 @@ test('visitors can skip the television and find the keynote slides and play its 
 test('Contacts links the invitation to Work, Along the way and Talks', { tag: '@quick' }, async ({page}) => {
   await page.goto('./contacts.html')
   const links = page.locator('main p a')
-  await expect(links).toHaveCount(3)
-  for (const [i, href] of ['work.html', 'more.html', 'talks.html'].entries()) {
+  await expect(links).toHaveText(['one of my talks','how software teams work','poetry'])
+  for (const [i, href] of ['talks.html#index', 'work.html', 'more.html#poetry'].entries()) {
     await expect(links.nth(i)).toHaveAttribute('href', href)
     await expect(links.nth(i)).toBeVisible()
   }

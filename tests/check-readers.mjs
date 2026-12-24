@@ -10,6 +10,9 @@ export function checkReaders(root) {
   for (const path of ['work.html','contacts.html','cv.html','more.html','talks.md']) {
     assert(agents.includes('href="'+path+'"') && guide.includes(']('+base+path+')'), 'Missing reader destination: '+path)
   }
+  for (const name of ['The Motion','The Second Room','agent-brainstorm','PairBench']) {
+    assert(guide.includes('['+name+']('), 'Missing experiment in llms.txt: '+name)
+  }
   const signs = [...read('work.html').matchAll(/<a class="sign"[^>]+href="([^"]+)"/g)].map(m=>m[1])
   const profile = JSON.parse(home.match(/application\/ld\+json">([\s\S]+?)<\/script>/)[1])
   assert.deepEqual(signs.slice().sort(),profile.hasPart.map(item=>new URL(item.url).pathname.slice(1)).sort())
