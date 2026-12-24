@@ -206,6 +206,9 @@ dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-p
 .film img[src="art/squirrel.jpg"]{object-position:50% 40%}
 .film img[src="art/snow.jpg"]{object-position:50% 56%}
 .film img[src="art/windowsill.jpg"]{object-position:50% 55%}
+.film noscript{display:contents}
+.film img[src="art/accelerate.jpg"]{object-position:50% 30%}
+.film img[src="art/cambridge.jpg"]{object-position:50% 42%}
 .film img[src="art/firefox.jpg"]{object-position:50% 28%}
 
 /* The optional combined view needs room for a second line on short screens. */

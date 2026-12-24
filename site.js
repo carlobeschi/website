@@ -178,7 +178,42 @@ const filmLayout = new ResizeObserver(drawFilmLines)
 for(const node of document.querySelectorAll('main,.faces,.places,.bio,.tree,.bio article'))filmLayout.observe(node)
 drawFilmLines()
 
-// The two strips in the HTML are also the photo sequence without JavaScript.
+// Keep the same selection on reload and on the alternate Home URL.
+function fillStrips(pool) {
+  const groups = new Map()
+  for (const img of pool.content.querySelectorAll('img')) {
+    if (!groups.has(img.dataset.group)) groups.set(img.dataset.group, [])
+    groups.get(img.dataset.group).push(img)
+  }
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[items[i], items[j]] = [items[j], items[i]]
+    }
+    return items
+  }
+  const key = 'home-film-v1'
+  const bySrc = new Map([...groups.values()].flat().map(img => [img.getAttribute('src'), img]))
+  let picks = []
+  try {
+    picks = JSON.parse(sessionStorage.getItem(key) || '[]').map(src => bySrc.get(src))
+  } catch { /* Storage can be disabled. */ }
+  if (picks.length !== 12 || new Set(picks).size !== 12 || !picks.every(Boolean) ||
+      [...groups.keys()].some(group => picks.filter(img => img.dataset.group === group).length !== 3)) {
+    // Repeat a shuffled four-frame pattern to space portraits across both strips.
+    const order = shuffle([...groups.values()].map(shuffle))
+    picks = [0, 1, 2].flatMap(i => order.map(group => group[i]))
+    try {
+      sessionStorage.setItem(key, JSON.stringify(picks.map(img => img.getAttribute('src'))))
+    } catch { /* This page still works without storage. */ }
+  }
+  document.querySelectorAll('.film div').forEach((strip, i) => {
+    strip.replaceChildren(...picks.slice(i * 6, i * 6 + 6))
+  })
+}
+const pool = document.querySelector('#prints')
+if (pool) fillStrips(pool)
+
 const photoPrint = document.querySelector('#print')
 const enlargement = photoPrint.querySelector('img')
 photoPrint.addEventListener('click', event => {

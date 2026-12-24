@@ -1,3 +1,4 @@
+import { buildFilm, extraPrints } from './film.mjs'
 import { buildReleases } from "../releases/build.mjs"
 import { buildShare } from './share.mjs'
 import sharp from 'sharp'
@@ -10,6 +11,7 @@ const root = 'dist/website'
 rmSync(root, { recursive: true, force: true })
 mkdirSync(root + '/art', { recursive: true })
 const files = [
+  ...extraPrints,
   'art/pig-timer.jpg', 'art/boat-print.jpg', 'art/tagliatelle.jpg',
   'art/aged-four.jpg', 'art/snow.jpg', 'art/windowsill.jpg',
   'art/squirrel.jpg', 'art/around-the-table.jpg', 'art/caboclo-roceiro.pdf',
@@ -80,7 +82,7 @@ for (const file of files.filter(f=>f.endsWith('.jpg'))) {
 }
 for(const file of ['index.html','me.html']) {
   const html=readFileSync(root+'/'+file,'utf8')
-  writeFileSync(root+'/'+file,html.replace(/<img src="art\/([\w-]+)\.jpg"/g,
+  writeFileSync(root+'/'+file,buildFilm(html).replace(/<img src="art\/([\w-]+)\.jpg"/g,
     '<img srcset="art/thumbs/$1.webp" src="art/$1.jpg"'))
 }
 await buildShare(root)

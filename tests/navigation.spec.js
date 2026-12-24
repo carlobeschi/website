@@ -17,16 +17,16 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   for (const caption of await frames.locator('img').evaluateAll(images=>images.map(i=>i.dataset.caption))) {
     expect(caption).toMatch(/^(?:(?:c\. )?\d{4}(?: · (?:Italy|UK|Brazil))?)?$/)
   }
-  await frames.last().click()
-  await expect(page.locator('#print-caption')).toBeHidden()
-  await page.keyboard.press('Escape')
-  await frames.first().click()
-  await expect(page.locator('#print img')).toHaveAttribute('src', 'art/firefox.jpg')
-  await expect(page.locator('#print')).toHaveAccessibleName('Carlo wearing a Firefox T-shirt')
-  await page.keyboard.press('Escape')
-  await page.locator('.film button:has(img[src="art/tagliatelle.jpg"])').click()
-  await expect(page.locator('#print-caption')).toHaveText('2025')
-  await page.keyboard.press('Escape')
+  for (const frame of [frames.first(), frames.last()]) {
+    const img = frame.locator('img')
+    await frame.click()
+    await expect(page.locator('#print img')).toHaveAttribute('src', await img.getAttribute('src'))
+    await expect(page.locator('#print')).toHaveAccessibleName(await img.getAttribute('alt'))
+    const caption = await img.getAttribute('data-caption')
+    if (caption) await expect(page.locator('#print-caption')).toHaveText(caption)
+    else await expect(page.locator('#print-caption')).toBeHidden()
+    await page.keyboard.press('Escape')
+  }
   await expect(page.locator('#print')).toBeHidden()
   await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Software & AI'])
   await page.locator('.tree button[data-note="ai"]').click()
