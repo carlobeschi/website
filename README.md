@@ -52,8 +52,8 @@ The full suite covers desktop Chromium, mobile WebKit and landscape Chromium. It
 
 ## Photo to-do
 
-- [ ] For launch, choose 12 photos for /me and review their captions. Mix work and everyday life, serious and playful moments, early days and recent years. Alternate portraits with places and objects. Favour vertical shots where they work well in the enlarged print.
-- [ ] After launch, explore a pool of 30–40 photos and a shuffle that preserves that mix across visits. The current preview already varies some frames. Expanding the pool and refining the rotation can wait.
+- [x] Home and Me draw 12 of 24 prints per tab, three each from portraits, places, work and details. Edit the pool in tests/film.mjs. Keep the original HTML strips in sync for visitors without JavaScript.
+
 
 ## Release notes
 

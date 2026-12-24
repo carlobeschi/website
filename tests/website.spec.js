@@ -212,15 +212,43 @@ test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, as
   expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-')
 })
 
-test('the same twelve prints appear in order on Home and Me', { tag: '@quick' }, async ({page}) => {
-  const names = ['firefox','tagliatelle','around-the-table','flowers','squirrel','beach',
-    'snow','workshop','we-win-together','windowsill','books-pig','aged-four']
+test('balanced film stays stable within a visit', { tag: '@quick' }, async ({page}) => {
   const sequence = () => page.locator('.film img').evaluateAll(images => images.map(i => i.getAttribute('src')))
-  const sources = names.map(name => 'art/' + name + '.jpg')
-  expect(await sequence()).toEqual(sources)
+  const sources = await sequence()
+  expect(new Set(sources).size).toBe(12)
+  for (const group of ['portrait','place','work','detail']) {
+    await expect(page.locator('.film img[data-group=' + group + ']')).toHaveCount(3)
+  }
   await page.reload()
   expect(await sequence()).toEqual(sources)
   await page.goto('./me.html')
   expect(await sequence()).toEqual(sources)
+})
 
+test('all 24 prints have working thumbnails and enlargements', async ({page}) => {
+  const files = await page.evaluate(async () => {
+    const prints = [...document.querySelectorAll('.film img'), ...document.querySelector('#prints').content.querySelectorAll('img')]
+    for (const img of prints) {
+      if (!img.alt || !img.srcset) throw Error(img.outerHTML)
+      for (const path of [img.srcset, img.getAttribute('src')]) {
+        const photo = new Image()
+        photo.src = path
+        await photo.decode()
+      }
+    }
+    return prints.map(img => img.getAttribute('src'))
+  })
+  expect(new Set(files).size).toBe(24)
+})
+
+test('a fresh visit can draw a different film', async ({page}) => {
+  await page.addInitScript(() => {
+    sessionStorage.clear()
+    Math.random = () => location.search === '?first' ? 0 : 0.99
+  })
+  await page.goto('./?first')
+  const sequence = () => page.locator('.film img').evaluateAll(images => images.map(i => i.src))
+  const first = await sequence()
+  await page.goto('./?second')
+  expect(await sequence()).not.toEqual(first)
 })
