@@ -342,7 +342,7 @@ article h1 span{color:#e85923}
 #print figcaption{text-wrap:balance;width:0;min-width:100%;text-align:center;font:italic 16px/1.25 Georgia,serif;padding:17px 6px 9px}
 #print figcaption:empty{display:none}
 #print form{right:6px;top:6px;z-index:1}
-#print button{width:40px;height:40px;background:white;border-radius:50%;box-shadow:0 2px 6px #132f4033;line-height:1}
+#print button{width:44px;height:44px;background:white;border-radius:50%;box-shadow:0 2px 6px #132f4033;line-height:1}
 
 /* The stories follow the tree when scripting is unavailable. */
 .tree-stories{width:min(88%,650px);margin:2rem auto 5rem;font:19px/1.55 Georgia,serif}

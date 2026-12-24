@@ -32,3 +32,16 @@ The local CV (2 pages), poem (1) and essay (24) opened with pdfinfo. All three l
 
 - The Chrome checks used simulated viewport sizes. Test on a physical phone with VoiceOver and check actual audio, playback and start times on Vimeo and YouTube. No live playback was started during this review.
 - The standalone Chromium test process failed at macOS bootstrap. The new Playwright regression test was syntax-checked only. Run it in CI on the next approved push.
+
+## 24 December 2026 · Pre-launch review
+
+Checked the 12 main pages locally at 320, 390 and 1280 CSS pixels in Chromium with reduced motion. One visible H1 per page and no skipped visible heading levels in the initial views. The automated axe checks found no violations in these views. Keyboard checks included opening the photograph, closing with Escape and returning focus. The keynote excerpt now has selectable English captions. External players still need separate checks.
+
+Each page has a canonical URL and a dedicated social preview. The Home alias uses the root URL. To rehearse the sitemap, run `npm run build && node tests/preview-sitemap.mjs`. This writes `dist/sitemap-preview.xml` outside the published directory. The draft leaves out the machine guide, aliases and redirects.
+
+Before launch, check the following.
+
+- Try VoiceOver on the tree, islands, TV controls and photo dialog. Check keyboard focus and contrast over the illustrations at enlarged text sizes.
+- Ask a first-time visitor what Carlo works on and how they would continue a conversation. Give them five seconds before asking, without prompting them to look for a CV.
+- Confirm which pages should be indexed. Update the noindex safeguards in the build and tests together. Keep redirects out of the sitemap. Check robots.txt, sitemap.xml, canonical links and the live headers after deployment.
+- Compare mobile lab samples over several runs. Record field LCP, CLS and INP separately if traffic supports it.

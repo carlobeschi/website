@@ -31,7 +31,7 @@ const files = [
   'art/sea3.webp', 'art/20131207-copertina-scrum.webp', 'art/who-agile.jpg',
   'art/agile-delivery.jpg', 'art/dora-cover.jpg', 'art/distributed.jpg',
   'art/coaching-applied.webp', 'art/talking-hands.webp', 'art/tv-more.webp',
-  'art/tv-epochs.webp', 'art/treatwell-keynote.mp4', 'art/treatwell-keynote.webp',
+  'art/tv-epochs.webp', 'art/treatwell-keynote.mp4', 'art/treatwell-keynote.vtt', 'art/treatwell-keynote.webp',
   'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp',
   'art/essay-chairs.webp', 'puzzle.css', 'performance.html',
   'move.html', 'software-and-ai.html', 'humans-and-ai.html',
@@ -85,10 +85,10 @@ for(const file of ['index.html','me.html']) {
   writeFileSync(root+'/'+file,buildFilm(html).replace(/<img src="art\/([\w-]+)\.jpg"/g,
     '<img srcset="art/thumbs/$1.webp" src="art/$1.jpg"'))
 }
+buildReleases(root)
 await buildShare(root)
 
 // Do not ship the retired room or its standalone decks.
 for(const path of ['archive.html','v2/archive.html','attic.js','bloom.js','art/attic-room.webp','slides/agile-coach-camp.html','slides/bettersoftware-retro.html','slides/iad14-opening.html','slides/iad14-closing.html']){
   if(existsSync(root+'/'+path)) throw new Error('Retired file in build: '+path)
 }
-buildReleases(root)
