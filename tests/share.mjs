@@ -8,6 +8,12 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<
 const cards={
   index:['tree','Carlo, an I with an eye on AI','Engineering leadership, organisational change & AI transformation'],
   work:['sea0','High-performing organizations as AIs join in','Four essays on engineering effectiveness, teamwork and AI.'],
+  talks:['talking-hands','Talks','Talks, interviews and podcasts'],
+  contacts:['contacts-conversation','Contacts','Let’s compare notes'],
+  more:['along','Along the way','From Indymedia Italia to Brazilian poetry'],
+  cv:['tree','CV','Engineering leadership, organisational change & AI'],
+  machines:['essay-chairs','Welcome, alien mind.','Essays, experiments and talks in Markdown'],
+  releases:['essay-clocks','Release notes','The making of carlobeschi.com'],
   performance:['essay-clocks'], move:['essay-trains'],
   'software-and-ai':['essay-boats'], 'humans-and-ai':['essay-chairs']
 }
@@ -32,7 +38,15 @@ export async function buildShare(root){
     const title=heading ?? html.match(/<h1[^>]*>([^<]+)<\/h1>/)[1]
     const desc=summary ?? html.match(/class="subtitle">([^<]+)</)[1]
     const home=slug==='index',focus=slug==='work'
-    const layers=home ? [
+    const section = heading && !home && !focus
+    const layers=section ? [
+      line('CARLO BESCHI','Monospace Bold 25',rust,325,175,540),
+      line(title,'Serif 69',navy,325,282,560),
+      line(desc,'Serif Italic 31',green,325,375,550),
+      line('carlobeschi.com','Monospace 23',navy,325,486,520),
+      sharp('art/'+illustration+'.webp').resize(540,540,{fit:'contain',background:'white'})
+        .png().toBuffer().then(input=>({input,left:635,top:45}))
+    ] : home ? [
       art('tree',560,606,35),
       line('Carlo Beschi','Serif 77',navy,322,220,510),
       line('An I with an eye on AI','Serif Italic 45',rust,322,324,530),

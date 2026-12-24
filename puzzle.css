@@ -8,6 +8,8 @@
 .reader a:hover{color:#b14320}
 .reader .route{display:flex;gap:12px;align-items:center;justify-content:space-between;font:14px monospace;margin:0 0 35px}
 .reader .route a{text-decoration:none}
+.reader .route>a,.reader .end a,.reader a[rel=author]{display:inline-flex;align-items:center;min-height:32px}
+.reader .end a:last-child{justify-content:flex-end}
 .reader .jigsaw{width:104px;filter:none;aspect-ratio:1}
 .reader .tile{padding:0;align-items:center;font:13px monospace}
 .reader .tile[aria-current] path{fill:#176363}

@@ -36,7 +36,7 @@ section{border-top:1px solid var(--line);padding:32px 0 70px}h2{font-size:42px;m
 @media(max-width:600px){.photo .screen.active,.screen.active{min-height:0}.tv:has(.active){transform:none}.photo .screen.active{width:100%;left:0;top:0;height:100%;border-radius:5%}.photo .screen.active iframe{inset:0;height:100%}.photo .case:has(.active) .panel{display:none}}
 
 
-.along{display:block;width:fit-content;margin:2em auto;font:14px Menlo,monospace;color:#246564}
+.along{display:flex;align-items:center;min-height:40px;width:fit-content;margin:2em auto;font:14px Menlo,monospace;color:#246564}
 .along:hover{text-decoration:underline}
 .photo .tv[data-channel="1"] .case:before{filter:hue-rotate(145deg) saturate(.68)}
 .photo .tv[data-channel="2"] .case:before{filter:hue-rotate(-36deg) saturate(.88)}
@@ -269,6 +269,12 @@ function playTV(url,label){
    const video=document.createElement('video')
    video.controls=true
    video.playsInline=true
+   const captions=document.createElement('track')
+   captions.kind='captions'
+   captions.srclang='en'
+   captions.label='English'
+   captions.src='art/treatwell-keynote.vtt'
+   video.append(captions)
    video.src=url
    video.setAttribute('aria-label',label)
    tv.removeAttribute('role')
