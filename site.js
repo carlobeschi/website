@@ -6,10 +6,8 @@ const notes = new Map(Array.from(stories.querySelectorAll('[data-key]'), section
 stories.remove()
 
 const modal = document.querySelector('dialog[aria-labelledby="title"]')
-const navigation = modal.querySelector('nav')
-const themes = Array.from(document.querySelectorAll('.tree button'), pin => ({
-  key: pin.dataset.note, label: pin.textContent
-}))
+const storyCopy = modal.querySelector('.story-copy')
+const themes = Array.from(document.querySelectorAll('.tree button'), pin => pin.dataset.note)
 
 function showNote(key) {
   const story = notes.get(key).cloneNode(true)
@@ -17,26 +15,17 @@ function showNote(key) {
   if (key === 'credits') title.querySelector('span').remove()
   title.id = 'title'
   title.setAttribute('aria-live','polite')
-  modal.querySelectorAll(':scope > small, :scope > h2, :scope > p, :scope > a').forEach(node => node.remove())
-  navigation.before(...story.children)
+  modal.querySelector(':scope > small')?.remove()
+  if (key !== 'credits') storyCopy.before(story.querySelector('small'))
+  storyCopy.replaceChildren(...story.children)
   modal.dataset.place = key
-  const index = themes.findIndex(theme => theme.key === key)
-  navigation.hidden = index < 0
-  if (!navigation.hidden) {
-    for (const [direction, offset] of [['previous', -1], ['next', 1]]) {
-      const target = themes[(index + offset + themes.length) % themes.length]
-      const button = navigation.querySelector('#' + direction + '-story')
-      button.querySelector('span:not([aria-hidden])').textContent = target.label
-      button.setAttribute('aria-label', direction + ' story, ' + target.label)
-      button.onclick = () => openStory(target.key)
-    }
-  }
+  storyCopy.scrollTop = 0
   if (!modal.open) modal.showModal()
   else modal.querySelector('form button').focus({preventScroll:true})
   modal.scrollTop = 0
 }
 
-const storyHashes = new Map(themes.map(({key}) => [key, '#' + notes.get(key).id]))
+const storyHashes = new Map(themes.map(key => [key, '#' + notes.get(key).id]))
 
 // The thread crosses the four rings, outside their chronological sequence.
 const thread = document.querySelector('.thread')
@@ -77,10 +66,12 @@ modal.addEventListener('close', () => {
 window.addEventListener('hashchange', syncStory)
 syncStory()
 modal.addEventListener('keydown', event => {
-  if (navigation.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  const index = themes.indexOf(modal.dataset.place)
+  if (index < 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
   event.preventDefault()
-  navigation.querySelector(event.key === 'ArrowLeft' ? '#previous-story' : '#next-story').click()
+  const step = event.key === 'ArrowLeft' ? -1 : 1
+  openStory(themes[(index + step + themes.length) % themes.length])
 })
 modal.addEventListener('click', event => {
   if (event.target !== modal) return

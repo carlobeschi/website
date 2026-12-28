@@ -23,7 +23,9 @@ test('artwork loads, the page fits and the career link leads to the CV', { tag: 
   for (const strip of ['.faces', '.places']) {
     expect(await page.locator(strip).evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toContain('film.webp')
   }
-  await expect(page.locator('a.cv')).toHaveAttribute('href', 'cv.html')
+  await expect(page.locator('.cv')).toHaveText('Lovely 🌳, where’s the CV?')
+  await expect(page.locator('.cv a')).toHaveText('CV')
+  await expect(page.locator('.cv a')).toHaveAttribute('href', 'cv.html')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   expect(overflow).toBeLessThanOrEqual(1)
   await expect(page.getByRole('button', {name: 'Credits'})).toBeInViewport({ratio: 0.95})
@@ -42,10 +44,10 @@ test('the three fragments wrap in a cycle', async ({ page }) => {
 })
 
 const stories = [
-  ['Hacking', 'Brescia & Bologna', 'Free internet. Free software. Everyone is a journalist.'],
+  ['Hacking', 'Brescia / Early 2000s', 'Free software. Free internet. Free speech. And freedom without borders.'],
   ['Agile Development', 'Brescia, Milan & London', 'I had found my people.'],
-  ['Engineering Leadership', 'London', 'The software was the easy bit.'],
-  ['Software & AI', 'London / 2020s', 'Then along came AI.']
+  ['Engineering Leadership', 'London', 'I thrive at the intersection of people, products and technology.'],
+  ['Software & AI', 'London / 2026', '2026 is when it really disrupted software.']
 ]
 test('four stories restore focus on Escape', async ({ page }) => {
   for (const [theme, place, text] of stories) {
@@ -54,16 +56,20 @@ test('four stories restore focus on Escape', async ({ page }) => {
     await pin.press('Enter')
     const dialog = page.getByRole('dialog')
     await expect(dialog).toHaveAccessibleName(theme)
+    await expect(dialog.locator('.story-frame')).toBeVisible()
+    await expect(dialog.locator('nav')).toHaveCount(0)
+    await expect(dialog.locator('small')).toHaveCSS('background-image', 'none')
     await expect(dialog.locator('small')).toContainText(place)
     await expect(dialog).toContainText(text)
     if (theme === 'Agile Development') {
       await expect(dialog).toContainText('Joe recommended a book.')
-      await expect(dialog.locator('em')).toHaveText('And we’re still uncovering better ways of developing software.')
+      await expect(dialog).toContainText('They still are my people.')
+      await expect(dialog.locator('p')).toContainText('They still are my people. And of course we are still, together, uncovering better ways of developing software.')
     }
     if (theme === 'Engineering Leadership') {
-      await expect(dialog).toContainText('And how on earth do you measure that?')
+      await expect(dialog).toContainText('I’ve always been after the win-win-win')
     }
-    const thesis = dialog.getByRole('link', { name: /When hackers do politics/ })
+    const thesis = dialog.getByRole('link', { name: /^thesis$/ })
     if (theme === 'Hacking') {
       await expect(thesis).toHaveAttribute('href', 'https://grafton9.net/archive/indy_tesi.pdf')
     } else {
@@ -95,17 +101,20 @@ test('both strips have distinct prints and the same colour treatment', async ({p
   }
 })
 
-test('story controls wrap, arrow keys change stories and Credits stays separate', async ({page}) => {
+test('arrow keys wrap between stories and Credits stays separate', async ({page}) => {
   const pin = page.locator('[data-note="brescia"]')
   await pin.press('Enter')
   const dialog = page.getByRole('dialog')
-  const thesis = dialog.getByRole('link', {name:/When hackers do politics/})
-  await dialog.getByRole('button', {name:'previous story, Software & AI'}).click()
-  await expect(dialog).toContainText('Then along came AI.')
+  const thesis = dialog.getByRole('link', {name:/^thesis$/})
+  await expect(dialog.getByRole('navigation')).toBeHidden()
+  await page.keyboard.press('ArrowLeft')
+  await expect(dialog).toContainText('2026 is when it really disrupted software.')
   await expect(thesis).toBeHidden()
-  const article = dialog.getByRole('link', {name:/What I’m up to these days/})
-  await expect(article).toHaveAttribute('href','work.html')
-  await dialog.getByRole('button', {name:'next story, Hacking'}).click()
+  await expect(dialog.getByRole('link')).toHaveCount(1)
+  await expect(dialog).toContainText('And I love it all. ❤️')
+  const article = dialog.getByRole('link', {name:/16 things/i})
+  await expect(article).toHaveAttribute('href','software-and-ai.html')
+  await page.keyboard.press('ArrowRight')
   await expect(thesis).toBeVisible()
   await expect(article).toBeHidden()
   for (const [, , text] of stories.slice(1)) {
@@ -113,7 +122,7 @@ test('story controls wrap, arrow keys change stories and Credits stays separate'
     await expect(dialog).toContainText(text)
   }
   await page.keyboard.press('ArrowLeft')
-  await expect(dialog).toContainText('The software was the easy bit.')
+  await expect(dialog).toContainText('I thrive at the intersection of people, products and technology.')
   await page.keyboard.press('Escape')
   await expect(pin).toBeFocused()
   await page.getByText('Credits').click()
@@ -171,10 +180,11 @@ test('poetry PDFs in Along the way and performance essay on the tree', async ({p
   await page.goto('./#software-engineering')
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('I had found my people.')
-  await expect(dialog.getByRole('link')).toHaveCount(5)
-  await expect(dialog.locator('em a')).toHaveAttribute('href', 'https://agilemanifesto.org/')
+  await expect(dialog.getByRole('link')).toHaveCount(4)
+  await expect(dialog.locator('em, a[href*="agilemanifesto.org"]')).toHaveCount(0)
   await page.keyboard.press('ArrowRight')
-  await expect(dialog.getByRole('link', {name:/When the numbers and the engineers disagree/})).toHaveAttribute('href', 'performance.html')
+  await expect(dialog).toContainText('It’s about genuinely caring.')
+  await expect(dialog.locator('a[href="performance.html"]')).toHaveCount(0)
 })
 
 test('the introduction and four dated stories are accessible by direct link', async ({page}) => {
@@ -183,10 +193,10 @@ test('the introduction and four dated stories are accessible by direct link', as
   for (const [i,slug] of slugs.entries()) {
     await page.goto('./#' + slug)
     await expect(dialog).toContainText(stories[i][2])
-    await expect(dialog.locator('small')).toContainText(/20\d0s/)
+    await expect(dialog.locator('small')).toContainText(stories[i][1])
   }
   await page.reload()
-  await expect(dialog).toContainText('Then along came AI.')
+  await expect(dialog).toContainText('2026 is when it really disrupted software.')
   await page.keyboard.press('ArrowRight')
   await expect(page).toHaveURL(/#media-activism$/)
   await dialog.getByRole('button',{name:'Close',exact:true}).click()
@@ -196,11 +206,11 @@ test('the introduction and four dated stories are accessible by direct link', as
   await page.goBack()
   await expect(dialog).not.toBeVisible()
   await page.goForward()
-  await expect(dialog).toContainText('Then along came AI.')
+  await expect(dialog).toContainText('2026 is when it really disrupted software.')
 })
 
 test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, async ({page, request}) => {
-  await page.locator('a.cv').click()
+  await page.locator('.cv a').click()
   await expect(page).toHaveURL(/\/website\/cv\.html$/)
   await expect(page.locator('h1')).toHaveText('Carlo Beschi')
   await expect(page.locator('address a[href^="mailto:"]')).toBeVisible()

@@ -7,7 +7,7 @@ const notes=[
  ['0.13.1','23 Dec 2026','Patch','Thirty-four seconds of feedback','The third TV channel used to start five seconds into an hour-long recording. Now it plays one thought about receiving feedback in public. The whole conversation with Chris Toby is still there if you want it.','talks.html?channel=3','Watch the clip',47,51380514686],
  ['0.13.0','23 Dec 2026','Minor','I still tinker.','My CV now takes a small detour after Treatwell. You can follow the experiments, look at the code and see what happened when we compared two ways of pairing AI agents.','cv.html#humans-and-ai','Read the CV',46,51366722873],
  ['0.12.1','23 Dec 2026','Patch','A change of type','I tried three menus and kept Georgia. The current page leans a little. Dates and other small details still use Menlo.','./','See the menu',45,51364331736],
- ['0.12.0','23 Dec 2026','Minor','Out of the attic','A river turns into railway tracks. Six stories sit alongside it. I wanted a way to wander through things I care about without putting them in chronological order.','more.html','Along the way',43],
+ ['0.12.0','23 Dec 2026','Minor','Out of the attic','A river turns into railway tracks. Six stories sit alongside it. I wanted a way to wander through things I care about without putting them in chronological order.',null,null,43],
  ['0.11','17 Dec 2026','First tag','One page','The first version was a single page with credits.','https://github.com/carlobeschi/website/tree/v0.11','Browse the original']
 ]
 const data=JSON.parse(readFileSync('releases/metrics.json','utf8'))
@@ -20,7 +20,7 @@ function results(id,open){
  const delta=previous ? ' ('+ (m.bytes-previous.bytes).toLocaleString('en-GB',{signDisplay:'always'})+' B since the previous sample)' : ''
  const rows=Object.entries(labels).map(([key,name])=>{
    const [perf,access,lcp]=m.pages[key]
-   return `<tr><th scope="row"><a href="${key}.html">${name}</a></th><td>${lcp.toFixed(1)} s</td><td>${perf}</td><td>${access}</td></tr>`
+   return `<tr><th scope="row">${key==='more'?name:`<a href="${key}.html">${name}</a>`}</th><td>${lcp.toFixed(1)} s</td><td>${perf}</td><td>${access}</td></tr>`
  }).join('')
  return `<details ${open?'open':''}><summary>Under the hood · ${(m.bytes/1e6).toFixed(2)} MB · ${m.cases} tests</summary>
  <table><caption>Mobile lab sample · Lighthouse</caption><thead><tr><th>Page</th><th>LCP</th><th>Perf.</th><th>A11y</th></tr></thead><tbody>${rows}</tbody></table>
@@ -44,7 +44,7 @@ export function buildReleases(root){
  const header=readFileSync('cv.html','utf8').match(/<header class="site-header">.*?<\/header>/)[0]
  const articles=notes.map(([version,date,kind,title,body,path,link,pr,id])=>`
  <article id="v${version}"><div class="stamp"><a href="#v${version}">v${version}</a><br>${date}<br><i>${kind}</i></div>
- <div><h2>${title}</h2><p>${body}</p><p><a href="${path}">${link} →</a> ${pr?`<a class="pr" href="${repo}/pull/${pr}">#${pr}</a>`:''}</p>
+ <div><h2>${title}</h2><p>${body}</p><p>${path?`<a href="${path}">${link} →</a>`:''} ${pr?`<a class="pr" href="${repo}/pull/${pr}">#${pr}</a>`:''}</p>
  ${id?results(id,id===runs[0]):''}</div></article>`).join('')
  const html=readFileSync('releases/template.html','utf8').replace('<!-- header -->',header).replace('<!-- notes -->',articles)
  writeFileSync(root+'/releases.html',html)

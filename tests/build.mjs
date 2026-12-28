@@ -16,7 +16,7 @@ const files = [
   'art/aged-four.jpg', 'art/snow.jpg', 'art/windowsill.jpg',
   'art/squirrel.jpg', 'art/around-the-table.jpg', 'art/caboclo-roceiro.pdf',
   'art/patativa-pt.pdf', 'art/tree.webp', 'art/film.webp',
-  'art/flowers.jpg', 'art/firefox.jpg',
+  'art/flowers.jpg', 'art/firefox.jpg', 'art/webdebs-shirt.jpg',
   'art/lab.jpg', 'art/summit.jpg',
   'art/beach.jpg', 'art/workshop.jpg', 'art/we-win-together.jpg',
   'art/london.jpg', 'machines.html', 'cv.html',
@@ -72,7 +72,6 @@ location.replace('${target}' + (query ? '?' + query : '') + location.hash)
 `)
 }
 buildReaders(root)
-checkReaders(root)
 
 // Keep originals for the lightbox. The strips only need small prints.
 mkdirSync(root+'/art/thumbs',{recursive:true})
@@ -87,6 +86,7 @@ for(const file of ['index.html','me.html']) {
 }
 buildReleases(root)
 await buildShare(root)
+checkReaders(root)
 
 // Do not ship the retired room or its standalone decks.
 for(const path of ['archive.html','v2/archive.html','attic.js','bloom.js','art/attic-room.webp','slides/agile-coach-camp.html','slides/bettersoftware-retro.html','slides/iad14-opening.html','slides/iad14-closing.html']){

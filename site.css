@@ -41,7 +41,9 @@ article{width:min(39vw,540px);text-align:left}
 }
 
 
-.cv{border-bottom:1px solid #8aa4ac;padding:6px 0;font-size:clamp(14px,1.2vw,19px)}
+.cv a{position:relative;text-decoration:underline;text-underline-offset:3px}
+.cv a::after{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:40px;height:40px}
+.cv{padding:6px 0;font-size:clamp(14px,1.2vw,19px)}
 .cv{margin-top:4svh}
 .film{width:min(100%,105svh);aspect-ratio:7.3;margin:1svh auto 4svh}
 .film div{height:100%;display:grid;grid-template-columns:repeat(6,1fr);padding:2.36% 0;mix-blend-mode:multiply}
@@ -97,33 +99,6 @@ dialog form button{min-width:40px;min-height:40px}
   dialog p{font-size:16px}
 }
 
-/* Each place has a small image behind its heading, leaving the story on white. */
-dialog[data-place="brescia"]{--scene:url(art/lab.jpg);--tint:#954323}
-dialog[data-place="agile"]{--scene:url(art/summit.jpg);--tint:#245967}
-dialog[data-place="ai"]{--scene:url(art/tree.webp);--tint:#623c29}
-dialog[data-place="communities"]{--scene:url(art/cadorna.jpg);--tint:#832337;border-radius:28px 6px 28px 6px}
-dialog[data-place="communities"] a[data-story]{color:var(--tint)}
-dialog[data-place="london"]{--scene:url(art/london.jpg);--tint:#203e5a}
-dialog[data-place]:not([data-place="credits"]){
-  padding:0;
-  border-top:0;
-  border-bottom:4px solid var(--tint);
-  --inset:clamp(23px,4vw,38px);
-}
-dialog:not([data-place="credits"]) small{
-  display:flex;
-  align-items:flex-end;
-  min-height:clamp(86px,16svh,126px);
-  background:linear-gradient(0deg,var(--tint) 10%,transparent 82%),var(--scene) center / cover;
-  color:white;
-  padding:15px var(--inset);
-}
-/* Keep each story name available to screen readers and in the static version. */
-dialog:not([data-place="credits"]) h2{
-  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0
-}
-dialog:not([data-place="credits"]) p{margin:16px var(--inset) 30px}
-dialog > a:not([hidden]){display:block;margin:-10px var(--inset) 28px}
 dialog a:not([hidden]){text-decoration:underline;text-underline-offset:4px;color:#17616a}
 dialog form button{background:white;border-radius:50%;line-height:1}
 @media(max-height:530px){
@@ -185,23 +160,10 @@ dialog form button{background:white;border-radius:50%;line-height:1}
     .tree button:hover{translate:0 -3px}
   }
 }
-dialog nav:not([hidden]){
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
-  margin:0 var(--inset);padding:8px 0 12px;border-top:1px solid #cad5d7;
-}
-dialog nav button{
-  display:flex;align-items:center;gap:7px;min-height:44px;
-  text-align:left;font:italic clamp(14px,2vw,17px)/1.25 Georgia,serif;
-  overflow-wrap:anywhere
-}
-#next-story{justify-content:flex-end;text-align:right}
-dialog nav [aria-hidden]{font:20px Georgia,serif;color:var(--tint)}
 @media (orientation:landscape) and (min-height:531px) and (max-height:680px){
   .tree{width:min(45vw,52svh)}
 }
 
-/* Keep the panel in the shallow banner. */
-dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-position:center,50% 50%}
 .film img[src="art/tagliatelle.jpg"]{object-position:50% 60%}
 .film img[src="art/squirrel.jpg"]{object-position:50% 40%}
 .film img[src="art/snow.jpg"]{object-position:50% 56%}
@@ -257,71 +219,6 @@ dialog[data-place="agile"] small{min-height:clamp(110px,24vw,144px);background-p
   @keyframes unwind{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
 
-/* Four silhouettes, one reading layout. */
-dialog[data-place]:not([data-place="credits"]){
-  max-height:90svh;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  color:#132f40;
-  background-color:#fff;
-}
-dialog[data-place]:not([data-place="credits"]) form{
-  position:sticky;top:10px;right:auto;height:0;
-  text-align:right;margin-right:14px;z-index:2;
-}
-dialog[data-place] form button{box-shadow:0 1px 5px #132f4026}
-dialog[data-place]:not([data-place="credits"])>small{
-  padding-right:66px;overflow-wrap:anywhere;min-height:clamp(98px,17svh,145px)
-}
-dialog nav:not([hidden]){padding-bottom:18px}
-dialog nav button{min-width:0}
-
-/* Circolab: cut corners, stepped edges and a thin signal line. */
-dialog[data-place="brescia"]{
-  --tint:#283056;
-  --cut:clamp(32px,9vw,58px);
-  clip-path:polygon(var(--cut) 0,57% 0,calc(57% + 10px) 10px,calc(100% - 84px) 10px,
-    calc(100% - 74px) 0,100% 0,100% 22%,calc(100% - 10px) calc(22% + 10px),
-    calc(100% - 10px) 38%,100% calc(38% + 10px),100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%,18px 100%,0 calc(100% - 18px),
-    0 66%,9px calc(66% - 9px),9px 54%,0 calc(54% - 9px),0 var(--cut));
-}
-dialog[data-place="brescia"]:not([data-place="credits"])>small{
-  color:#b3fff0;background-image:linear-gradient(0deg,#19213e 5%,#27165266 78%),var(--scene);
-  border-bottom:3px solid #48e6cf;letter-spacing:.03em;padding-top:56px
-}
-dialog[data-place="brescia"] nav:not([hidden]){padding-bottom:31px}
-dialog[data-place="brescia"] form button{border-radius:0;clip-path:polygon(9px 0,100% 0,100% 31px,31px 100%,0 100%,0 9px)}
-
-/* Development: stepped like a pixel. */
-dialog[data-place="london"]{
-  --px:clamp(7px,2vw,11px);
-  --two:calc(2 * var(--px));--three:calc(3 * var(--px));
-  clip-path:polygon(var(--three) 0,100% 0,100% calc(100% - var(--three)),
-    calc(100% - var(--px)) calc(100% - var(--three)),calc(100% - var(--px)) calc(100% - var(--two)),
-    calc(100% - var(--two)) calc(100% - var(--two)),calc(100% - var(--two)) calc(100% - var(--px)),
-    calc(100% - var(--three)) calc(100% - var(--px)),calc(100% - var(--three)) 100%,
-    0 100%,0 var(--three),var(--px) var(--three),var(--px) var(--two),
-    var(--two) var(--two),var(--two) var(--px),var(--three) var(--px));
-}
-/* Leadership: the arch of a stage. */
-dialog[data-place="agile"]{border-radius:50% 50% 14px 14px / 72px 72px 14px 14px}
-dialog[data-place="agile"]:not([data-place="credits"])>small{
-  min-height:clamp(150px,25svh,192px);background-position:center,center 48%;padding-top:76px
-}
-dialog[data-place="agile"]:not([data-place="credits"]) form{top:34px;margin-right:24px}
-
-/* Humans & AIs: one curved side, one angular side. */
-dialog[data-place="ai"]{
-  border-radius:clamp(64px,17vw,108px) 0 0 clamp(64px,17vw,108px);
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)
-}
-dialog[data-place="ai"]:not([data-place="credits"])>small{padding-top:68px}
-dialog[data-place="ai"] nav:not([hidden]){padding:8px 6px 34px 16px}
-@media(max-height:500px){
-  dialog[data-place="ai"]{border-radius:52px 0 0 52px}
-}
-
 /* Pencil strokes pass behind both strips of film. */
 main{position:relative;isolation:isolate}
 .film-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:none;stroke:#365266;stroke-width:1.55;stroke-linecap:round;opacity:.55}
@@ -354,3 +251,58 @@ article h1 span{color:#e85923}
 body:has(.tree-stories) :is(.tree button,#next,footer button){display:none}
 .invitation{float:left;display:block;line-height:40px}
 @media(max-height:530px) and (orientation:landscape){.invitation{line-height:32px}}
+
+/* Two pencil lines around the page. Only the paper inside them scrolls. */
+.story-frame{display:none}
+dialog[data-place]:not([data-place="credits"]){
+  --inset:clamp(15px,3.6vw,34px);
+  width:min(668px,96vw);padding:0;border:0;overflow:hidden;
+  border-radius:17px 12px 20px 14px;color:#132f40;background:white
+}
+dialog[open][data-place]:not([data-place="credits"]){
+  display:flex;flex-direction:column;max-height:91svh
+}
+dialog[data-place] form button:focus-visible{outline-offset:-3px}
+dialog[data-place="brescia"]{--first:#d84627;--second:#519cb7}
+dialog[data-place="london"]{--first:#227c9d;--second:#eb754b}
+dialog[data-place="agile"]{--first:#237f91;--second:#7cbcc8}
+dialog[data-place="ai"]{--first:#226387;--second:#ea6234}
+dialog[data-place="communities"]{--first:#bf352c;--second:#f08a56}
+dialog[open][data-place="communities"]{
+  width:min(550px,96vw);
+  background:linear-gradient(#ffffffd6,#ffffffdf 48%,#ffffffd6),
+    url("art/webdebs-shirt.jpg") center 42% / cover no-repeat white
+}
+dialog[data-place="credits"] .story-frame{display:none}
+dialog:not([data-place="credits"]) .story-frame{
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;stroke:var(--first);stroke-width:1.65
+}
+.story-frame path+path{stroke:var(--second);stroke-width:1.05;opacity:.8}
+dialog:is([data-place="london"],[data-place="communities"]) .story-frame{transform:scaleX(-1)}
+dialog:is([data-place="agile"],[data-place="ai"]) .story-frame{transform:scaleY(-1)}
+dialog:not([data-place="credits"]) .story-copy{
+  min-height:0;margin:0 14px 24px;
+  padding:8px var(--inset);overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scroll-padding:10px
+}
+dialog[data-place]:not([data-place="credits"]) form{
+  position:absolute;top:20px;right:19px;z-index:1
+}
+dialog:not([data-place="credits"]) small{
+  flex:none;min-height:60px;margin:0 14px;padding:32px calc(var(--inset) + 38px) 0 var(--inset);
+  color:#235966;font:15px/1.45 Menlo,monospace
+}
+dialog:not([data-place="credits"]) h2{
+  margin:0 0 16px;font:normal clamp(29px,5.8vw,39px)/1.12 Georgia,serif
+}
+dialog:not([data-place="credits"]) p{
+  margin:0;font-size:clamp(16px,1.5vw,17px);line-height:1.47
+}
+.story-copy>a{display:inline-block;margin-top:12px;line-height:1.45}
+dialog[data-place="london"] small span{display:inline-block}
+@media(max-width:540px){
+  dialog[data-place="london"] small span{display:block}
+  dialog:not([data-place="credits"]) :is(.story-copy,small){margin-inline:10px}
+  dialog[data-place]:not([data-place="credits"]) form{right:16px}
+}

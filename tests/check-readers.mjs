@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 
 export function checkReaders(root) {
   const read = file => readFileSync(root+'/'+file,'utf8')
@@ -7,11 +7,17 @@ export function checkReaders(root) {
   const home = read('index.html'), agents = read('machines.html'), guide = read('llms.txt')
   assert(home.includes('href="machines.html"'))
   for (const page of [home,agents]) assert(page.includes('type="text/plain" href="llms.txt"'))
-  for (const path of ['work.html','contacts.html','cv.html','more.html','talks.md']) {
+  for (const path of ['work.html','contacts.html','cv.html','talks.md']) {
     assert(agents.includes('href="'+path+'"') && guide.includes(']('+base+path+')'), 'Missing reader destination: '+path)
   }
   for (const name of ['The Motion','The Second Room','agent-brainstorm','PairBench']) {
     assert(guide.includes('['+name+']('), 'Missing experiment in llms.txt: '+name)
+  }
+  // Keep More reachable by direct URL and legacy bookmarks only.
+  assert(read('more.html').includes('<meta name="robots" content="noindex">'))
+  for (const file of readdirSync(root)) {
+    if (!/\.(html|txt|md)$/.test(file) || ['attic.html','more.html'].includes(file)) continue
+    assert(!read(file).includes('more.html'), 'Unexpected More link in '+file)
   }
   const signs = [...read('work.html').matchAll(/<a class="sign"[^>]+href="([^"]+)"/g)].map(m=>m[1])
   const profile = JSON.parse(home.match(/application\/ld\+json">([\s\S]+?)<\/script>/)[1])
