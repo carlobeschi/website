@@ -7,9 +7,14 @@ export function checkReaders(root) {
   const home = read('index.html'), agents = read('machines.html'), guide = read('llms.txt')
   assert(home.includes('href="machines.html"'))
   for (const page of [home,agents]) assert(page.includes('type="text/plain" href="llms.txt"'))
-  for (const path of ['work.html','contacts.html','cv.html','talks.md']) {
+  for (const path of ['work.html','contacts.html','cv.html','talks.md','releases.html']) {
     assert(agents.includes('href="'+path+'"') && guide.includes(']('+base+path+')'), 'Missing reader destination: '+path)
   }
+  const line = home.match(/<p class="fragment"[^>]*>([^<]+)<\/p>/)[1]
+  assert(agents.includes(line) && guide.includes(line), 'Refresh the introduction for AI readers')
+  const workTitle = read('work.html').match(/<h1[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]*>/g,'')
+  assert(guide.includes(workTitle), 'Refresh the Work heading in llms.txt')
+  assert(guide.includes(']('+base+'Carlo-Beschi-CV.pdf)') && read('cv.html').includes('href="Carlo-Beschi-CV.pdf"'))
   for (const name of ['The Motion','The Second Room','agent-brainstorm','PairBench']) {
     assert(guide.includes('['+name+']('), 'Missing experiment in llms.txt: '+name)
   }

@@ -50,7 +50,10 @@ export function buildReaders(root) {
     links.push(`<li><a href="${slug}.html">${escape(title)}</a><a href="${slug}.md" aria-label=".md · Markdown · ${escape(title)}">.md</a></li>`)
     essays.push('- ['+title+']('+url(slug+'.md')+'): '+description)
   }
-  save('machines.html',read('machines.html').replace('<!-- essays -->',()=>links.join('\n')))
+  const homeLine = home.match(/<p class="fragment"[^>]*>([^<]+)<\/p>/)[1]
+  const heading = read('work.html').match(/<h1 class="heads focus-title">(.+?)<\/h1>/)[1].replace(/<\/?span>/g,'')
+  save('machines.html',read('machines.html').replace('<!-- home line -->',()=>homeLine)
+    .replace('<!-- essays -->',()=>links.join('\n')))
 
   // The TV enhances the static list from the same records.
   let page = read('talks.html')
@@ -77,15 +80,19 @@ export function buildReaders(root) {
   const brainstorm = sources.match(/href="([^"]+)">Play, watch, run/)[1]
   const pair = sources.match(/href="([^"]+)">PairBench</)[1]
   const motion = sources.match(/href="([^"]+)">The Motion</)[1]
+  const cv = read('cv.html')
+  const original = cv.match(/href="([^"]+)">The heart is not flat</)[1]
+  const challenge = cv.match(/href="([^"]+)">runner-up in The Pragmatic Engineer/)[1]
   save('llms.txt',`# Carlo Beschi
 
-> I work on engineering leadership, organisational change and AI transformation. At Treatwell, I lead AI adoption across a 160-person Product Engineering organisation, reporting to the CTO. I also run independent experiments with AI agents.
+> ${homeLine} At Treatwell, I lead AI adoption across a 160-person Product Engineering organisation, reporting to the CTO. I also run independent experiments with AI agents.
 
 ## Start here
 
-- [Work](${url('work.html')}): Engineering effectiveness, ways of working and AI.
+- [Work](${url('work.html')}): ${heading}.
 - [Contacts](${url('contacts.html')}): Email and LinkedIn.
-- [CV](${url('cv.html')}): Roles, dates, scope and a downloadable CV.
+- [CV](${url('cv.html')}): Roles, dates and scope. [Download the CV (PDF)](${url('Carlo-Beschi-CV.pdf')}).
+- [Release notes](${url('releases.html')}): Changes to the site, test results and performance measurements.
 - [Personal site](${url('')}): From Brescia to London by way of Bologna and Fortaleza.
 - [Talks, interviews and podcasts](${url('talks.md')}): ${rows.length} contributions, with links to recordings and slides where available.
 
@@ -93,7 +100,7 @@ export function buildReaders(root) {
 
 - [The Path to High Performance](${url('performance.html#the-path-to-high-performance')}): A framework I developed for engineering managers, including the difference between flow of work and flow of value.
 - [Move](${url('move.html')}): Martijn Hazelaar brought Move to Treatwell. I helped teams adopt it.
-- [AI adoption](${url('software-and-ai.html')}): I brought together AI ambassadors and organised three internal conferences. The essay describes changes I saw at Treatwell.
+- [AI adoption](${url('software-and-ai.html')}): I brought together AI ambassadors and organised three internal conferences. The longer essay, [The heart is not flat](${original}), was a [runner-up in The Pragmatic Engineer’s Essay Challenge](${challenge}).
 
 ## Essays
 
