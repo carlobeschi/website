@@ -34,6 +34,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: python3 -m pip install --target .cv-libs -r tests/cv-requirements.txt
       - name: Chromium checks
         if: matrix.suite != 'webkit'
         run: |
@@ -166,6 +167,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: python3 -m pip install --target .cv-libs -r tests/cv-requirements.txt
       - run: npx playwright install --only-shell chromium
       - name: Check accessibility and narrow layouts
         run: |

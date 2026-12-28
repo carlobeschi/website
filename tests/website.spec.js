@@ -215,7 +215,7 @@ test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, as
   await expect(page.locator('h1')).toHaveText('Carlo Beschi')
   await expect(page.locator('address a[href^="mailto:"]')).toBeVisible()
   await expect(page.locator('address a[href^="https://www.linkedin.com/"]')).toHaveAttribute('href', 'https://www.linkedin.com/in/carlobeschi/')
-  const pdf = page.locator('address a[download]')
+  const pdf = page.locator('footer a[download]')
   await expect(pdf).toBeVisible()
   const response = await request.get(await pdf.evaluate(a => a.href))
   expect(response.ok()).toBeTruthy()

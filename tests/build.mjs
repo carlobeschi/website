@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { buildFilm, extraPrints } from './film.mjs'
 import { buildReleases } from "../releases/build.mjs"
 import { buildShare } from './share.mjs'
@@ -20,7 +21,7 @@ const files = [
   'art/lab.jpg', 'art/summit.jpg',
   'art/beach.jpg', 'art/workshop.jpg', 'art/we-win-together.jpg',
   'art/london.jpg', 'machines.html', 'cv.html',
-  'Carlo-Beschi-CV.pdf', 'index.html', 'contacts.html',
+  'index.html', 'contacts.html',
   'art/shoulders.mp4', 'art/shoulders.vtt', 'art/contacts-watercolour.webp',
   'art/contacts-conversation.webp', 'navigation.css', 'work.html',
   'talks.html', 'pages.css', 'me.html',
@@ -71,6 +72,7 @@ location.replace('${target}' + (query ? '?' + query : '') + location.hash)
 <a href="${target}">Continue to Carlo Beschi</a></html>
 `)
 }
+execFileSync('python3', ['tests/cv-pdf.py', root], { stdio: 'inherit' })
 buildReaders(root)
 
 // Keep originals for the lightbox. The strips only need small prints.

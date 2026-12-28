@@ -28,6 +28,8 @@ npx playwright install chromium webkit
 npm test
 ```
 
+The build generates `Carlo-Beschi-CV.pdf` from `cv.html`. Edit the HTML only. Install the PDF dependency once with `python3 -m pip install --target .cv-libs -r tests/cv-requirements.txt` and check both A4 pages after CV changes.
+
 To preview the same files that go to Pages, run `npm run build`, then `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Open [the local page](http://127.0.0.1:8000/website/).
 
 ## Pull request previews
