@@ -3,7 +3,7 @@ body{margin:auto;color:#132f40;font:16px -apple-system,BlinkMacSystemFont,"Helve
 button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;padding:0}
 button:hover,a:hover,dialog a{color:#c9491f}
 :focus-visible{outline:3px dashed #d9521e;outline-offset:4px}
-header,nav,.name,.heads,.sky{display:flex;align-items:center}
+header,nav,.name,.sky{display:flex;align-items:center}
 .name{font-size:23px;font-weight:650;letter-spacing:-1.1px;gap:11px}
 nav{gap:clamp(16px,3vw,54px);font:17px Menlo,monospace}
 nav a{position:relative;font-weight:bold}
@@ -30,7 +30,6 @@ header{width:min(1140px,90%);margin:auto;padding:clamp(8px,2.8dvh,26px) 0;border
 main{flex:1;width:100%;display:flex;flex-direction:column;text-align:center}
 .heads,.sky{width:min(96%,155dvh,1536px);margin-inline:auto}
 .heads{margin-block:auto;padding-block:1.5dvh}
-.heads h2{font-size:min(4vw,6.4dvh,64px);display:flex;flex-direction:column}
 .sky{position:relative;align-items:end;aspect-ratio:1000/260}
 .water svg{display:block;width:100%;height:min(19dvh,14vw,220px);transform:scaleX(-1)}
 .poles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#173449;stroke-width:1.2}
@@ -45,7 +44,6 @@ main{flex:1;width:100%;display:flex;flex-direction:column;text-align:center}
 .question p{font:italic clamp(21px,2.3vw,30px)/1.35 Georgia,serif;margin:12px 0}
 @media(max-width:740px){
 .name{font-size:18px}
-.heads h2{font-size:min(5.55vw,6.4dvh)}
 .sign{font-size:clamp(13px,2.6vw,17px);padding:5px 3px}
 #boat{padding:15px 0 2px}
 }
@@ -123,8 +121,11 @@ body.dusk main::before{
   body.dusk::after,body.dusk main::before{animation:expose 2s 1s ease-out both}
 }
 
-.focus-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:0}
-@media(max-width:600px),(max-height:500px){.heads i{color:#bc4217}}
 
 dialog div a{display:block;width:fit-content;color:#176363;line-height:1.5;min-height:44px}
 dialog div a:hover{color:#a23613}
+.focus-title{font:normal min(3.6vw,5.3dvh,58px)/1.13 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+.focus-title span{color:#c9491f}
+@media(max-width:760px) and (orientation:portrait){
+  .focus-title{font-size:clamp(24px,7vw,38px);width:92%}
+}
