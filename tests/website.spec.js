@@ -23,7 +23,9 @@ test('artwork loads, the page fits and the career link leads to the CV', { tag: 
   for (const strip of ['.faces', '.places']) {
     expect(await page.locator(strip).evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toContain('film.webp')
   }
-  await expect(page.locator('a.cv')).toHaveAttribute('href', 'cv.html')
+  await expect(page.locator('.cv')).toHaveText('Lovely 🌳, where’s the CV?')
+  await expect(page.locator('.cv a')).toHaveText('CV')
+  await expect(page.locator('.cv a')).toHaveAttribute('href', 'cv.html')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   expect(overflow).toBeLessThanOrEqual(1)
   await expect(page.getByRole('button', {name: 'Credits'})).toBeInViewport({ratio: 0.95})
@@ -208,7 +210,7 @@ test('the introduction and four dated stories are accessible by direct link', as
 })
 
 test('the CV offers contact links and a downloadable PDF', { tag: '@quick' }, async ({page, request}) => {
-  await page.locator('a.cv').click()
+  await page.locator('.cv a').click()
   await expect(page).toHaveURL(/\/website\/cv\.html$/)
   await expect(page.locator('h1')).toHaveText('Carlo Beschi')
   await expect(page.locator('address a[href^="mailto:"]')).toBeVisible()

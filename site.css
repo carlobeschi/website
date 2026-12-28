@@ -41,7 +41,9 @@ article{width:min(39vw,540px);text-align:left}
 }
 
 
-.cv{border-bottom:1px solid #8aa4ac;padding:6px 0;font-size:clamp(14px,1.2vw,19px)}
+.cv a{position:relative;text-decoration:underline;text-underline-offset:3px}
+.cv a::after{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:40px;height:40px}
+.cv{padding:6px 0;font-size:clamp(14px,1.2vw,19px)}
 .cv{margin-top:4svh}
 .film{width:min(100%,105svh);aspect-ratio:7.3;margin:1svh auto 4svh}
 .film div{height:100%;display:grid;grid-template-columns:repeat(6,1fr);padding:2.36% 0;mix-blend-mode:multiply}
