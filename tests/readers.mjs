@@ -105,9 +105,5 @@ ${essays.join('\n')}
 - [The Second Room](${secondRoom}): Two agents inherit a house and have seven days to agree on what to do with it.
 - [agent-brainstorm](${brainstorm}): Compare ideas before you see which agent suggested each one.
 - [The Motion](${motion}): Debates between agents from different labs.
-
-## Optional
-
-- [Along the way](${url('more.html')}): Activism, hacking, poetry, communities, Agile, scraps and scribbles.
 `)
 }

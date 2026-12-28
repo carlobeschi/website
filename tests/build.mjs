@@ -72,7 +72,6 @@ location.replace('${target}' + (query ? '?' + query : '') + location.hash)
 `)
 }
 buildReaders(root)
-checkReaders(root)
 
 // Keep originals for the lightbox. The strips only need small prints.
 mkdirSync(root+'/art/thumbs',{recursive:true})
@@ -87,6 +86,7 @@ for(const file of ['index.html','me.html']) {
 }
 buildReleases(root)
 await buildShare(root)
+checkReaders(root)
 
 // Do not ship the retired room or its standalone decks.
 for(const path of ['archive.html','v2/archive.html','attic.js','bloom.js','art/attic-room.webp','slides/agile-coach-camp.html','slides/bettersoftware-retro.html','slides/iad14-opening.html','slides/iad14-closing.html']){

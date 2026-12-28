@@ -104,7 +104,8 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
   await expect(page.locator('#rows .story small')).toHaveCount(26)
   await expect(page.locator('#rows')).toContainText('WordCamp Milano')
   await expect(page.locator('#rows .compact p,#rows .compact img')).toHaveCount(0)
-  await page.locator('main a[href="more.html"]').click()
+  await expect(page.locator('a[href*="more.html"]')).toHaveCount(0)
+  await page.goto('./more.html')
   await expect(page.locator('#communities')).toContainText('WebDeBS')
   await expect(page.locator('#poetry a[href$=".pdf"]')).toHaveCount(2)
   await page.goto('./index.html#literature')
@@ -255,11 +256,11 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
   await expect(page.locator('nav span')).toHaveText('1 / 26')
 })
 
-test('five main destinations and Along the way', async ({page}) => {
+test('four main destinations for launch', async ({page}) => {
   await page.goto('./')
   const nav=page.getByRole('navigation',{name:'Pages'})
-  for(const label of ['Work','Talks','Contacts','More','Home']){
-    await expect(nav.getByRole('link')).toHaveText(['Home','Work','Talks','Contacts','More'])
+  for(const label of ['Work','Talks','Contacts','Home']){
+    await expect(nav.getByRole('link')).toHaveText(['Home','Work','Talks','Contacts'])
     await nav.getByRole('link',{name:label,exact:true}).click()
     await expect(nav.locator('[aria-current]')).toHaveText(label)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex')
@@ -267,12 +268,6 @@ test('five main destinations and Along the way', async ({page}) => {
     if(label==='Contacts'){
       await expect(page.locator('address a')).toHaveCount(3)
       await expect(page.locator('address a').last()).toHaveAttribute('href','cv.html')
-    }
-    if(label==='More'){
-      await expect(page.locator('main .stop')).toHaveCount(6)
-      await page.getByRole('link',{name:'Poetry',exact:true}).click()
-      await expect(page.getByRole('dialog',{name:'Poetry'})).toBeVisible()
-      await page.keyboard.press('Escape')
     }
   }
 })
@@ -350,11 +345,11 @@ test('visitors can skip the television and find the keynote slides and play its 
   await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
 })
 
-test('Contacts links the invitation to Work, Poetry and Humans & AIs', { tag: '@quick' }, async ({page}) => {
+test('Contacts links the invitation to Work and Humans & AIs', { tag: '@quick' }, async ({page}) => {
   await page.goto('./contacts.html')
   const links = page.locator('main p a')
-  await expect(links).toHaveText(['Work','Brazil','collective intelligence'])
-  for (const [i, href] of ['work.html', 'more.html#poetry', 'humans-and-ai.html'].entries()) {
+  await expect(links).toHaveText(['Work','collective intelligence'])
+  for (const [i, href] of ['work.html', 'humans-and-ai.html'].entries()) {
     await expect(links.nth(i)).toHaveAttribute('href', href)
     await expect(links.nth(i)).toBeVisible()
   }
