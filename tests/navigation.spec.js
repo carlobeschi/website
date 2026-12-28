@@ -31,8 +31,9 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   await expect(page.locator('.tree button')).toHaveText(['Hacking', 'Agile Development', 'Engineering Leadership', 'Software & AI'])
   await page.locator('.tree button[data-note="ai"]').click()
   const story = page.getByRole('dialog')
-  await expect(story.getByRole('link',{name:/sixteen things/i})).toHaveAttribute('href','software-and-ai.html')
-  await story.getByRole('link',{name:/What I’m up to/}).click()
+  await expect(story.getByRole('link',{name:/16 things/i})).toHaveAttribute('href','software-and-ai.html')
+  await story.getByRole('button',{name:'Close',exact:true}).click()
+  await page.getByRole('link',{name:'Work',exact:true}).click()
   await expect(page.locator('#tide')).toBeVisible()
   const labels = ['Engineering Effectiveness', 'Ways of Working', 'AI in Software Development', 'Humans & AIs']
   await expect(page.locator('.sign')).toHaveText(labels)
@@ -178,7 +179,7 @@ test('CIPD stays in Talks and InfoQ stays in the CV', async ({page})=>{
 test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }, async ({page}) => {
   await page.goto('./v2/?from=old#humans-and-ai')
   await expect(page).toHaveURL(/\/website\/\?from=old#humans-and-ai$/)
-  await expect(page.locator('dialog[open]')).toContainText('Then along came AI.')
+  await expect(page.locator('dialog[open]')).toContainText('2026 is when it really disrupted software.')
   await page.goto('./v2/software-and-ai.html')
   await expect(page).toHaveURL(/\/website\/software-and-ai\.html$/)
   await expect(page.locator('.essay-art')).toBeVisible()
@@ -186,7 +187,8 @@ test('old bookmarks keep query and fragment at the site root', { tag: '@quick' }
 
 test('the tree leads to the islands and on to the research sources', async ({ page }) => {
   await page.goto('./#humans-and-ai')
-  await page.getByRole('link', {name:/What I’m up to these days/}).click()
+  await page.getByRole('dialog').getByRole('link', {name:/16 things/i}).click()
+  await page.getByRole('link', {name:/Work · The islands/}).first().click()
   await expect(page).toHaveURL(/work\.html$/)
   await page.getByRole('link', {name:/What I do in the evenings/}).click()
   await expect(page.getByRole('link',{name:'The Motion'})).toHaveAttribute('href','https://carlobeschi.github.io/model-behaviour/motion/')
@@ -222,18 +224,14 @@ test('Pavia opens on Vimeo and the other channels keep their timestamps', async 
   await expect(page.locator('.tv')).toHaveAttribute('data-channel','0')
 })
 
-test('the red thread opens a story before Along the way', async ({ page }) => {
+test('the red thread opens the community story with the Agile Cambridge talk', async ({ page }) => {
   await page.goto('./')
   await page.getByText('a community guy', {exact:true}).click()
   const story = page.getByRole('dialog', {name:'a community guy'})
-  await expect(story).toContainText('WebDeBS')
+  await expect(story).toContainText('AI ambassadors')
   await expect(page).toHaveURL(/#communities$/)
   await page.reload()
-  await story.getByRole('link', {name:/Follow the red thread/}).click()
-  await expect(page).toHaveURL(/more\.html#communities$/)
-  await expect(page.locator('#communities')).toContainText('WebDeBS')
-  await page.goBack()
-  await expect(story).toBeVisible()
+  await expect(story.getByRole('link', {name:'Agile Cambridge talk'})).toHaveAttribute('href','slides/agile-delivery-community.html')
   await page.keyboard.press('Escape')
   await expect(story).toBeHidden()
 })
@@ -352,11 +350,11 @@ test('visitors can skip the television and find the keynote slides and play its 
   await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
 })
 
-test('Contacts links the invitation to Work, Along the way and Talks', { tag: '@quick' }, async ({page}) => {
+test('Contacts links the invitation to Work, Poetry and Humans & AIs', { tag: '@quick' }, async ({page}) => {
   await page.goto('./contacts.html')
   const links = page.locator('main p a')
-  await expect(links).toHaveText(['one of my talks','how software teams work','poetry'])
-  for (const [i, href] of ['talks.html#index', 'work.html', 'more.html#poetry'].entries()) {
+  await expect(links).toHaveText(['Work','Brazil','collective intelligence'])
+  for (const [i, href] of ['work.html', 'more.html#poetry', 'humans-and-ai.html'].entries()) {
     await expect(links.nth(i)).toHaveAttribute('href', href)
     await expect(links.nth(i)).toBeVisible()
   }

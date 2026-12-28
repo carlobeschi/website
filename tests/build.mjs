@@ -16,7 +16,7 @@ const files = [
   'art/aged-four.jpg', 'art/snow.jpg', 'art/windowsill.jpg',
   'art/squirrel.jpg', 'art/around-the-table.jpg', 'art/caboclo-roceiro.pdf',
   'art/patativa-pt.pdf', 'art/tree.webp', 'art/film.webp',
-  'art/flowers.jpg', 'art/firefox.jpg',
+  'art/flowers.jpg', 'art/firefox.jpg', 'art/webdebs-shirt.jpg',
   'art/lab.jpg', 'art/summit.jpg',
   'art/beach.jpg', 'art/workshop.jpg', 'art/we-win-together.jpg',
   'art/london.jpg', 'machines.html', 'cv.html',
