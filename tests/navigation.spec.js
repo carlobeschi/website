@@ -54,12 +54,12 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
 test('from Work to Talks, check thumbnails and find Along the way', { tag: '@quick' }, async ({page}) => {
   const errors = watchErrors(page)
   await page.goto('./work.html')
-  const title = 'High-performing organizations as AIs join in'
+  const title = 'High-performing teams and organisations as AI joins the game'
   await expect(page.locator('.focus-title')).toHaveText(title)
   await expect(page.locator('#bare h1')).toHaveText(title)
-  const heading = page.locator('.heads section').first()
-  await expect(heading).toHaveText('High-performing organizations')
-  await expect(heading.locator('i')).toBeVisible()
+  const heading = page.locator('h1.focus-title')
+  await expect(heading).toBeVisible()
+  await expect(heading.locator('span')).toHaveText(['teams','organisations','AI'])
   expect(await heading.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
   await page.locator('header a[href^="talks.html"]').click()
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
