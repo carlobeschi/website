@@ -15,7 +15,7 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   const sources = await frames.locator('img').evaluateAll(images => images.map(image => image.src))
   expect(new Set(sources).size).toBe(12)
   for (const caption of await frames.locator('img').evaluateAll(images=>images.map(i=>i.dataset.caption))) {
-    expect(caption).toMatch(/^(?:(?:c\. )?\d{4}(?: · (?:Italy|UK|Brazil))?)?$/)
+    expect(caption).toMatch(/^(?:c\. )?\d{4} · (?:Italy|UK|Brazil)$/)
   }
   for (const frame of [frames.first(), frames.last()]) {
     const img = frame.locator('img')
@@ -23,8 +23,7 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
     await expect(page.locator('#print img')).toHaveAttribute('src', await img.getAttribute('src'))
     await expect(page.locator('#print')).toHaveAccessibleName(await img.getAttribute('alt'))
     const caption = await img.getAttribute('data-caption')
-    if (caption) await expect(page.locator('#print-caption')).toHaveText(caption)
-    else await expect(page.locator('#print-caption')).toBeHidden()
+    await expect(page.locator('#print-caption')).toHaveText(caption)
     await page.keyboard.press('Escape')
   }
   await expect(page.locator('#print')).toBeHidden()

@@ -34,13 +34,13 @@ test('artwork loads, the page fits and the career link leads to the CV', { tag: 
 test('the three fragments wrap in a cycle', async ({ page }) => {
   const fragment = page.locator('p.fragment')
   const go = name => page.getByRole('button', { name: name + ' fragment' }).click()
-  await expect(fragment).toContainText('working life')
+  await expect(fragment).toHaveText('I care about how we build technology together, and how technology changes the way we work together.')
   await go('Next')
   await expect(fragment).toContainText('web')
   await go('Next')
   await expect(fragment).toContainText('kindness')
   await go('Next')
-  await expect(fragment).toContainText('working life')
+  await expect(fragment).toHaveText('I care about how we build technology together, and how technology changes the way we work together.')
 })
 
 const stories = [
@@ -235,7 +235,7 @@ test('balanced film stays stable within a visit', { tag: '@quick' }, async ({pag
   expect(await sequence()).toEqual(sources)
 })
 
-test('all 24 prints have working thumbnails and enlargements', async ({page}) => {
+test('all 23 prints have working thumbnails and enlargements', async ({page}) => {
   const files = await page.evaluate(async () => {
     const prints = [...document.querySelectorAll('.film img'), ...document.querySelector('#prints').content.querySelectorAll('img')]
     for (const img of prints) {
@@ -248,7 +248,8 @@ test('all 24 prints have working thumbnails and enlargements', async ({page}) =>
     }
     return prints.map(img => img.getAttribute('src'))
   })
-  expect(new Set(files).size).toBe(24)
+  expect(new Set(files).size).toBe(23)
+  expect(files).not.toContain('art/around-the-table.jpg')
 })
 
 test('a fresh visit can draw a different film', async ({page}) => {
