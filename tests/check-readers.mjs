@@ -10,7 +10,7 @@ export function checkReaders(root) {
   for (const path of ['work.html','contacts.html','cv.html','talks.md','releases.html']) {
     assert(agents.includes('href="'+path+'"') && guide.includes(']('+base+path+')'), 'Missing reader destination: '+path)
   }
-  const line = home.match(/<p class="fragment"[^>]*>([^<]+)<\/p>/)[1]
+  const line = home.match(/<p class="fragment"[^>]*>(.*?)<\/p>/)[1].replace(/<[^>]*>/g,'')
   assert(agents.includes(line) && guide.includes(line), 'Refresh the introduction for AI readers')
   const workTitle = read('work.html').match(/<h1[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]*>/g,'')
   assert(guide.includes(workTitle), 'Refresh the Work heading in llms.txt')

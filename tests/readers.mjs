@@ -50,7 +50,7 @@ export function buildReaders(root) {
     links.push(`<li><a href="${slug}.html">${escape(title)}</a><a href="${slug}.md" aria-label=".md · Markdown · ${escape(title)}">.md</a></li>`)
     essays.push('- ['+title+']('+url(slug+'.md')+'): '+description)
   }
-  const homeLine = home.match(/<p class="fragment"[^>]*>([^<]+)<\/p>/)[1]
+  const homeLine = home.match(/<p class="fragment"[^>]*>(.*?)<\/p>/)[1].replace(/<[^>]*>/g,'')
   const heading = read('work.html').match(/<h1 class="heads focus-title">(.+?)<\/h1>/)[1].replace(/<\/?span>/g,'')
   save('machines.html',read('machines.html').replace('<!-- home line -->',()=>homeLine)
     .replace('<!-- essays -->',()=>links.join('\n')))
