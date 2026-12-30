@@ -365,7 +365,7 @@ test('visitors can skip the television and find the keynote slides and play its 
   const link = await skip.boundingBox()
   expect(label.x + label.width <= link.x || label.y >= link.y + link.height).toBeTruthy()
   await skip.click()
-  await expect(page.locator('#index h2')).toBeInViewport()
+  await expect(page.locator('#index .intro h2')).toBeInViewport()
   await expect(page.locator('#rows a[href="slides/treatwell-keynote.pdf"]')).toHaveCount(1)
   await page.locator('#rows a[href$=".mp4"]').click()
   await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
