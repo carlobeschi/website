@@ -59,6 +59,8 @@ export function buildReaders(root) {
   let page = read('talks.html')
   const rows = JSON.parse(page.match(/entries=(\[[\s\S]*?\n\])\s*const channel/)[1])
   buildSlides(root, rows)
+  rows.sort((a,b)=>Number(b[4])-Number(a[4]))
+  const selected = rows.filter(row=>row[4]).length
   const list = rows.map(([year,title,venue,media,,,note,lang="en"]) => {
     const refs = Object.entries(media).map(([label,href]) =>
       '<a href="'+escape(href)+'">'+escape(label)+'</a>')
@@ -66,7 +68,7 @@ export function buildReaders(root) {
   })
   const slot = '<div id="rows"></div>'
   assert(page.includes(slot))
-  page = page.replace(slot, () => '<div id="rows"><ol>\n'+list.join('\n')+'\n</ol></div>')
+  page = page.replace(slot, () => '<div id="rows"><ol>\n'+list.slice(0,selected).join('\n')+'\n</ol><h2 class="more">More talks, interviews &amp; podcasts</h2><ol>\n'+list.slice(selected).join('\n')+'\n</ol></div>')
   page = page.replace('<h1></h1>', '<h1>Talks, interviews and podcasts</h1>')
     .replace('<section id=index>', '<noscript><style>.hero,.cable{display:none}#rows li{margin:1em 0;line-height:1.55}#rows a{text-decoration:underline}</style></noscript><section id=index>')
   save('talks.html',page)
@@ -74,7 +76,7 @@ export function buildReaders(root) {
     const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href)+')')
     return '- '+[year,title,venue,...refs].join(' · ')+(note?' — '+note:'')
   })
-  save('talks.md','# Carlo Beschi — talks, interviews and podcasts\n\n'+talks.join('\n')+'\n')
+  save('talks.md','# Carlo Beschi — talks, interviews and podcasts\n\n'+talks.slice(0,selected).join('\n')+'\n\n## More talks, interviews and podcasts\n\n'+talks.slice(selected).join('\n')+'\n')
   const sources = read('humans-and-ai.html')
   const secondRoom = sources.match(/href="([^"]+)">The Second Room</)[1]
   const brainstorm = sources.match(/href="([^"]+)">Play, watch, run/)[1]

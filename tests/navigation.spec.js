@@ -76,37 +76,43 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
   await page.locator('header a[href^="talks.html"]').click()
   await expect(page.locator('#rows')).not.toContainText('Agile Lean Europe')
   for (const title of ['Agile Coaching Applied','Will Kanban save your life?'])
-    await expect(page.locator('#rows .featured').filter({hasText:title}).getByRole('link',{name:/Slides in English/})).toBeVisible()
+    await expect(page.locator('#rows .compact').filter({hasText:title}).getByRole('link',{name:/Slides in English/})).toBeVisible()
   for (const title of ['Intercultural challenges','portiamo Londra','Riders.dk','The power of analogies'])
     await expect(page.locator('#rows .compact').filter({hasText:title})).toHaveCount(1)
-  await expect(page.locator('#rows .featured').filter({hasText:'Agile guerrilla'})).toHaveCount(1)
+  await expect(page.locator('#rows .compact').filter({hasText:'Agile guerrilla'})).toHaveCount(1)
   const coaching = page.locator('#rows .row').filter({hasText:'Agile Coaching in 2025'})
   await expect(coaching.locator('.links a')).toHaveAttribute('href','https://www.youtube.com/watch?v=EDK6Uf7Dtr8')
   await expect(coaching).not.toContainText('Scrum Agile Milano')
-  const distributed = page.locator('#rows .featured').filter({hasText:'Approcci moderni'})
+  const distributed = page.locator('#rows .compact').filter({hasText:'Approcci moderni'})
   for (const link of await page.locator('#rows .links a').all())
     expect((await link.getAttribute('aria-label')).startsWith(await link.innerText())).toBe(true)
   await expect(distributed.locator('.details .links a')).toHaveText(['Video IT','Slides EN'])
   await expect(page.locator('#rows .row > .links,#rows .links:empty')).toHaveCount(0)
   await expect(page.locator('#rows a[href="slides/agile-coaching-applied.pdf"]')).toHaveText('Slides')
-  await expect(page.locator('#rows .featured')).toHaveCount(9)
+  await expect(page.locator('#rows .featured h3')).toHaveText([
+    'It’s OK to be…', 'M&As and employee engagement: the role of company values',
+    'Improving Engineering Performance, the DORA way', 'Building an outstanding agile delivery community'
+  ])
   await expect(page.locator('#rows')).toContainText('Multi-team product development')
   await expect(page.locator('#rows .featured').filter({hasText:'DORA'}).locator('.links a')).toHaveCount(1)
   await expect(page.locator('#rows a[href*="infoq.com"]')).toHaveCount(0)
-  await expect(page.locator('#rows small')).toHaveText(Array(26).fill(/^(Talk|Interview|Podcast)( \| [^|·]+){0,2}$/))
+  await expect(page.locator('#rows small')).toHaveText(Array(26).fill(/^(Talk|Interview|Podcast|Opening keynote|Speaker & panellist)( \| [^|·]+){0,2}$/))
   for (const [title, details] of [
     ['È meglio Kanban o Scrum?', 'Talk | Codemotion | Rome'],
-    ['M&As and employee engagement', 'Talk | Employee Engagement Summit | London'],
+    ['M&As and employee engagement', 'Speaker & panellist | Employee Engagement Summit | London'],
     ['Intercultural challenges', 'Talk | Politecnico di Milano | Milan (remote)']
   ]) {
     await expect(page.locator('#rows .row').filter({hasText:title}).locator('small')).toHaveText(details)
   }
   await expect(page.locator('.seen')).toHaveText('As seen on…')
-  await expect(page.locator('#index h2')).toHaveText('Talks, interviews & podcasts')
-  const years = await page.locator('#rows time').allTextContents()
-  expect(years).toEqual([...years].sort().reverse())
-  await expect(page.locator('#rows .featured p')).toHaveCount(9)
-  await expect(page.locator('#rows .compact')).toHaveCount(17)
+  await expect(page.locator('#index h2')).toHaveText(['They say I love to talk (and they’re right).','More talks, interviews & podcasts'])
+  await expect(page.locator('.intro .subtitle')).toHaveText('Talks, interviews & podcasts')
+  for (const group of ['featured','compact']) {
+    const years = await page.locator('#rows .'+group+' time').allTextContents()
+    expect(years).toEqual([...years].sort().reverse())
+  }
+  await expect(page.locator('#rows .featured p')).toHaveCount(4)
+  await expect(page.locator('#rows .compact')).toHaveCount(22)
   await expect(page.locator('#rows .inline-photo img')).toHaveCount(9)
   await expect(page.locator('#rows a[href$=".jpg"],#rows a[href$=".webp"],#rows [data-picture]')).toHaveCount(0)
   await expect(page.locator('#rows a[href*="vaZ3LXQtZmI"], #rows a[href*="KC25DMRUUg4"], #rows a[href*="bettersoftware-retro"]')).toHaveCount(0)
@@ -114,7 +120,13 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
   await expect(page.locator('#rows a[href^="https://web.archive.org/"][href*="carlo-beschi-luca-minudel"]')).toHaveText('Read (archive)')
   await expect(page.locator('#rows .story small')).toHaveCount(26)
   await expect(page.locator('#rows')).toContainText('WordCamp Milano')
-  await expect(page.locator('#rows .compact p,#rows .compact img')).toHaveCount(0)
+  await expect(page.locator('#rows .compact details')).toHaveCount(5)
+  await expect(page.locator('#rows .compact p:visible,#rows .compact img:visible')).toHaveCount(0)
+  await expect(page.locator('#rows p[lang=en]')).toHaveCount(9)
+  await distributed.locator('summary').click()
+  await expect(distributed.locator('p')).toBeVisible()
+  await expect(distributed.locator('img')).toBeVisible()
+  await distributed.locator('summary').click()
   await expect(page.locator('a[href*="more.html"]')).toHaveCount(0)
   await page.goto('./more.html')
   await expect(page.locator('#communities')).toContainText('WebDeBS')
