@@ -237,7 +237,7 @@ test('balanced film stays stable within a visit', { tag: '@quick' }, async ({pag
   expect(await sequence()).toEqual(sources)
 })
 
-test('all 23 prints have working thumbnails and enlargements', async ({page}) => {
+test('all 22 prints have working thumbnails and enlargements', async ({page}) => {
   const files = await page.evaluate(async () => {
     const prints = [...document.querySelectorAll('.film img'), ...document.querySelector('#prints').content.querySelectorAll('img')]
     for (const img of prints) {
@@ -250,7 +250,8 @@ test('all 23 prints have working thumbnails and enlargements', async ({page}) =>
     }
     return prints.map(img => img.getAttribute('src'))
   })
-  expect(new Set(files).size).toBe(23)
+  expect(new Set(files).size).toBe(22)
+  expect(files).not.toContain('art/accelerate.jpg')
   expect(files).not.toContain('art/around-the-table.jpg')
 })
 

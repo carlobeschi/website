@@ -1,6 +1,6 @@
 // The existing twelve prints remain the no-script edition.
 const groups = {
-  portrait: ['firefox', 'flowers', 'aged-four', 'spiedo', 'accelerate', 'cambridge'],
+  portrait: ['firefox', 'flowers', 'aged-four', 'spiedo', 'cambridge'],
   place: ['snow', 'beach', 'squirrel', 'duomo', 'station', 'oggi'],
   work: ['workshop', 'stickers', 'standing-desk', 'preparation', 'lego'],
   detail: ['tagliatelle', 'windowsill', 'books-pig', 'we-win-together', 'peony', 'bottles']
@@ -16,7 +16,6 @@ const additions = {
   oggi: ['Three hearts in a shop window under the words Oggi ti amo', '2015 · Italy'],
   preparation: ['Yellow sticky notes on the corner of a table, shoes below', '2015 · Italy'],
   lego: ['Red LEGO model in the foreground of a training session', '2015 · Italy'],
-  accelerate: ['Carlo in a Treatwell hoodie with a toothbrush and a copy of Accelerate', '2022 · UK'],
   cambridge: ['Carlo in the fields near Cambridge', '2024 · UK']
 }
 export const extraPrints = Object.keys(additions).map(name => 'art/' + name + '.jpg')
