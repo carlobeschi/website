@@ -82,7 +82,9 @@ modal.addEventListener('click', event => {
 
 const fragment=document.querySelector('.fragment')
 const pieces=[fragment.textContent,'What drew me to the web was the idea that anyone could have access to a world of knowledge and add to it.','As my hair turns grey, I’ve come to value simplicity over sophistication, honesty over praise, springs over summers, presence over ambition, and kindness above all.']
+const opening = fragment.cloneNode(true)
 function renderFragment(node, index) {
+  if (index === 0) return node.replaceChildren(...opening.cloneNode(true).childNodes)
   node.textContent = pieces[index]
   if (index !== 2) return
   const [pairs, ending] = pieces[index].split(', and ')
