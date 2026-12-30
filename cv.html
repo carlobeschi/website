@@ -14,7 +14,7 @@ body{margin:0;color:#132f40;background:#fff;font:17px/1.55 -apple-system,BlinkMa
 header{display:flex;align-items:center;height:clamp(68px,11svh,100px)}
 main{width:min(92%,920px);margin:2.5vh auto 8vh}
 h1,h2,h3,p{margin:0}
-h1,h2,h3,.lead{font-family:Georgia,serif;font-weight:normal}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
 h1{font-size:clamp(50px,8vw,89px);letter-spacing:-.06em;line-height:1.07}
 h1 i{color:#c74c1c}
 .intro{position:relative;padding-right:150px}
@@ -27,9 +27,7 @@ address,.meta,footer{font:14px/1.6 Menlo,monospace}
 address,footer{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 @media screen{address a,footer a{display:inline-flex;align-items:center;min-height:32px}}
 footer a[download]{color:#ac3b15}
-.lead{font-size:clamp(22px,2.4vw,29px);line-height:1.36;letter-spacing:-.02em;margin:1.6em 0 .75em;max-width:53ch}
-.summary{max-width:78ch}
-.tinker{font:italic clamp(19px,2vw,22px)/1.4 Georgia,serif;margin:1em 0 1.55em;text-wrap:pretty}
+.summary{max-width:70ch;margin:1.6em 0;font-size:1.1em}
 #humans-and-ai{scroll-margin-top:1rem}
 .contributions{list-style:none;margin:0;padding:0}
 .contributions li+li{margin-top:.75em}
@@ -45,9 +43,9 @@ footer{border-top:1px solid #b8c7c5;padding-top:24px;justify-content:space-betwe
  main{width:88%}section{display:block;padding:25px 0}.copy{margin-top:18px}
  .intro{padding:0}.intro img{width:14%;top:5px}.intro h1{font-size:clamp(38px,12vw,70px)}
  .meta{margin-top:6px}.meta br{display:none}.meta br:after{content:" "}
- address{font-size:13px;gap:6px 18px}.lead{margin-top:1.25em}
+ address{font-size:13px;gap:6px 18px}.summary{margin-top:1.25em}
 }
-@media print{header,footer,.intro img{display:none}body{font-size:10pt;background:white}main{width:100%;margin:0}h1{font-size:36pt}h2{font-size:17pt}h3,.lead,.focus{font-size:14pt}section{padding:12pt 0}h2,h3{break-after:avoid}p{orphans:3;widows:3}}
+@media print{header,footer,.intro img{display:none}body{font-size:10pt;background:white}main{width:100%;margin:0}h1{font-size:36pt}h2{font-size:17pt}h3,.summary,.focus{font-size:14pt}section{padding:12pt 0}h2,h3{break-after:avoid}p{orphans:3;widows:3}}
 </style>
 <link rel="stylesheet" href="navigation.css?v=4">
 </head>
@@ -62,8 +60,7 @@ footer{border-top:1px solid #b8c7c5;padding-top:24px;justify-content:space-betwe
 <a href="https://www.linkedin.com/in/carlobeschi/">LinkedIn ↗</a>
 <a href="https://github.com/carlobeschi">GitHub ↗</a></address>
 </div>
-<p class="lead">I started out building websites. These days, a lot of my work begins when several teams need to build something together and each has a different idea of what needs to happen next.</p><p class="summary">Over the past fifteen years, I’ve led technical programmes, developed engineering leaders and helped organisations transform how they operate and deliver technology. At Treatwell, reporting directly to the CTO, I lead AI enablement across a 160-person Product Engineering organisation.</p>
-<p class="tinker">I still <a href="#humans-and-ai">tinker</a>. Getting my hands dirty is part of how I understand the world.</p>
+<p class="summary">Over the past fifteen years, I’ve led technical programmes, developed engineering leaders and helped organisations transform how they operate and deliver technology. At Treatwell, reporting directly to the CTO, I lead AI enablement across a 160-person Product Engineering organisation.</p>
 <section><div><h2>Treatwell</h2><p class="role">Lead Agile Coach</p><p class="meta">London <br>March 2020 – present</p></div>
 <div class="copy"><h3>AI adoption and organisational change</h3><p>Took the lead on AI enablement in late 2025. At the CTO’s request, I helped accelerate adoption and drafted the Q4 2026 AI strategy for Product Engineering.</p>
 <p>I run quarterly surveys and analyse the responses alongside data from engineering tools. Most respondents said AI helped their team deliver faster, yet few reported a shared approach. I shifted the programme towards team practices.</p>
@@ -72,8 +69,8 @@ footer{border-top:1px solid #b8c7c5;padding-top:24px;justify-content:space-betwe
 <p>I track throughput alongside defects and incidents. My weekly audit of AI-assisted code review distinguishes automated responses from human feedback.</p>
 <p>Built internal engineering metrics tools and prototyped a daily digest to help two teams unblock code reviews.</p>
 <p><a href="software-and-ai.html">Sixteen things I saw change</a> is a shorter version of <a href="https://treatwell.engineering/the-heart-is-not-flat-39ac9a8ce036">The heart is not flat</a>, published by Treatwell Engineering in 2026 and selected as a <a href="https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge">runner-up in The Pragmatic Engineer’s Essay Challenge</a>.</p>
-<h3>Team leadership and company-wide change</h3><p>As Product Engineering grew from four to around twenty teams, I helped evolve the operating model. I built and led a six-person coaching team supporting 15 technology teams. During the Treatwell–Uala merger, I coordinated six teams integrating salon and marketplace products and led the company culture and values workstream.</p>
-<p>I developed a framework for high-performing teams, bringing together team health, engineering practices and business outcomes. I helped teams adopt lightweight roadmap planning and use DORA metrics to identify delivery bottlenecks.</p>
+<h3>Team leadership and company-wide change</h3><p>As Product Engineering grew from four to around twenty teams, I built and led a six-person coaching team supporting 15 technology teams. During the Treatwell–Uala merger, I coordinated six teams integrating salon and marketplace products and led the company culture and values workstream.</p>
+<p>In 2024, we reorganised around Team Topologies. The following year, we replaced quarterly planning with Now, Next, Later roadmaps. I developed a framework for high-performing teams combining engineering metrics, team health, customer focus and business outcomes. I helped teams use DORA metrics to identify delivery bottlenecks.</p>
 <p>I mentor engineering leaders and work with the Chief AI Officer to explore agentic workflows across the business.</p>
 </div></section>
 <section id="humans-and-ai" tabindex="-1"><div><h2>Humans &amp; AI</h2><p class="role">Independent research and experimentation</p></div>
@@ -86,17 +83,17 @@ footer{border-top:1px solid #b8c7c5;padding-top:24px;justify-content:space-betwe
 <p><a href="humans-and-ai.html">What I do in the evenings →</a></p>
 </div></section>
 <section><div><h2>ASOS</h2><p class="role">Enterprise Agile Coach</p><p class="meta">London <br>November 2016 – December 2019</p></div>
-<div class="copy"><p>Developed a community of practice for 35 Agile Delivery Managers across 65 technology teams. Partnered with Platform Engineering on DORA and engineering insights; worked with technology directors on product and technology integration and collaborative roadmapping.</p>
-<p>Supported iterative delivery in major programmes, including the Atlanta fulfilment centre and ERP replacement, while retaining governance. Worked with the Chief People Officer’s team on collaborative and incremental ways of working.</p>
+<div class="copy"><p>Helped hire and develop 35 Agile Delivery Managers supporting nearly 80 teams. Developed their community of practice and scaled team health checks. Partnered with Platform Engineering on DORA and consistent engineering metrics.</p>
+<p>Worked with technology directors on joint product and engineering roadmaps. Helped multimillion-pound programmes, including the Atlanta fulfilment centre and ERP replacement, adopt iterative delivery while retaining governance.</p>
 </div></section>
 <section><div><h2>4finance</h2><p class="role">Lead Lean-Agile Coach</p><p class="meta">London <br>August 2015 – November 2016</p></div>
-<div class="copy"><p>Joined an international fintech as engineering grew from five to fifteen teams in a year. As deputy to the Transformation Director, helped implement a lines-of-business operating model bringing Finance, Marketing, Product and Engineering together. Hired and managed four direct reports across European development centres; together we trained around 150 colleagues and introduced Lean UX.</p>
+<div class="copy"><p>Engineering grew from five to fifteen teams in a year. As deputy to the Transformation Director, helped bring Finance, Marketing, Product and Engineering together in groups of 50–150 people, each focused on one business line and one shared metric. Hired and managed four Agile Coaches across Europe. Together we trained around 150 colleagues.</p>
 </div></section>
 <section><div><h2>YOOX</h2><p class="role">Technology Methodology Strategist</p><p class="meta">Bologna <br>March 2014 – July 2015</p></div>
-<div class="copy"><p>Led training and tooling workstreams during a year-long Thoughtworks-led transformation from projects to stable product teams. Coached and mentored people across eight teams and helped managers and HR define roles.</p>
+<div class="copy"><p>Led training and tooling in a year-long Thoughtworks-led transformation from projects to stable product teams. Worked directly with nine teams, trained hundreds of colleagues, mentored dozens and helped managers and HR define roles.</p>
 </div></section>
 <section><div><h2>Casa.it (REA Group)</h2><p class="role">Technical Program Manager</p><p class="meta">Milan <br>September 2011 – February 2014</p></div>
-<div class="copy"><p>Helped redesign teams as Technology grew from around 40 to 80 people. Worked across Italian and Chinese teams and introduced shared delivery practices. Over this period the main portal moved from six-monthly to fortnightly releases.</p>
+<div class="copy"><p>Introduced shared delivery practices across teams in Italy and China. The main portal moved from six-monthly to fortnightly releases. Manual regression testing fell from three weeks to three days. The production defect rate fell by 80%.</p>
 </div></section>
 <section><div><h2>Software development and entrepreneurship</h2><p class="meta">Brescia <br>2000–2013, including overlapping roles</p></div>
 <div class="copy"><p>Co-founded Devsum, a boutique software consultancy; handled business development, client relationships and delivery. As Solution Architect &amp; Team Lead at Studio Synthesis, helped build an engineering team and delivered bespoke CRM, e-commerce and business intelligence solutions, from proposals and negotiations to implementation.</p>
@@ -104,7 +101,7 @@ footer{border-top:1px solid #b8c7c5;padding-top:24px;justify-content:space-betwe
 <section><h2>Community and public contribution</h2>
 <ul class="copy contributions">
 <li>Former president of the Italian Agile Movement and chair of Italian Agile Days.</li>
-<li>Speaker and facilitator at international software engineering conferences and practitioner communities. <a href="talks.html#index">Selected talks</a></li>
+<li>Speaker and facilitator at international software engineering conferences. <a href="talks.html#index">Selected talks</a></li>
 <li>Interviewed by InfoQ on <a href="https://www.infoq.com/news/2024/08/dora-surveys-software-company/">DORA surveys</a> and <a href="https://www.infoq.com/news/2024/11/DORA-engineering-improvement/">engineering improvement</a> (2024).</li>
 <li>Trustee, London Play (2024–2026).</li>
 <li>School Governor, Whittingham Primary Academy (2025–2026).</li>
