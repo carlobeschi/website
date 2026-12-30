@@ -41,7 +41,8 @@ test('visit the islands and read all five essays', { tag: '@quick' }, async ({ p
   for (const slug of ['performance','move','transformation','software-and-ai','humans-and-ai']) {
     await page.locator('.sign[href="'+slug+'.html"]').click()
     await expect(page.locator('.reader h1')).toBeVisible()
-    await expect(page.locator('.reader .tile[aria-current]')).toHaveAttribute('href',slug+'.html')
+    await expect(page.locator('.reader .route a')).toHaveCount(1)
+    await expect(page.locator('.reader .route a')).toHaveAttribute('href','work.html')
     await expect(page.locator('.reader .by')).toContainText(labels[index])
     await expect(page.locator('.end a').last()).toContainText(labels[(index + 1) % labels.length])
     index++

@@ -1,19 +1,10 @@
-.jigsaw{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1.55;filter:drop-shadow(0 12px 22px #102a3b42);container-type:inline-size}
-.jigsaw .tile{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:center;color:#17394b;text-decoration:none;border:none;padding:0 14%;min-width:0;isolation:isolate}
-.tile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
-.tile path{fill:#faf8f1;stroke:#17394b;stroke-width:1;vector-effect:non-scaling-stroke}
-.tile:is(:hover,:focus-visible) path{fill:#e3efeb}
 .reader{font:clamp(18px,2vw,21px)/1.6 Georgia,serif;width:min(87%,665px);margin:0 auto;padding:30px 0 75px;color:#15364b}
 .reader a{color:#16615f;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .reader a:hover{color:#b14320}
-.reader .route{display:flex;gap:12px;align-items:center;justify-content:space-between;font:14px monospace;margin:0 0 35px}
+.reader .route{font:14px monospace;margin:0 0 35px}
 .reader .route a{text-decoration:none}
 .reader .route>a,.reader .end a,.reader a[rel=author]{display:inline-flex;align-items:center;min-height:32px}
 .reader .end a:last-child{justify-content:flex-end}
-.reader .jigsaw{width:84px;filter:none;aspect-ratio:2/3;grid-template-rows:repeat(3,1fr)}
-.reader .tile{padding:0;align-items:center;font:13px monospace}
-.reader .tile[aria-current] path{fill:#176363}
-.reader .tile[aria-current]{color:white}
 .reader .by,.reader .date{font:13px/1.5 monospace;color:#a53c18}
 .reader h1{font:normal clamp(42px,6.4vw,74px)/1 Georgia,serif;letter-spacing:-.055em;margin:16px 0 12px;text-wrap:balance}
 .reader .subtitle{color:#176363;font:italic clamp(21px,2.7vw,28px)/1.25 Georgia,serif;margin-bottom:32px;text-wrap:balance}
@@ -26,11 +17,6 @@
 .reader .end{border-top:1px solid #aac8c7;margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;font:14px/1.5 monospace}
 .reader .end a:last-child{text-align:right}
 body.reading{display:block;overflow:auto;background:white}
-.jigsaw,.jigsaw *{box-sizing:border-box}
-.jigsaw .tile path{pointer-events:visiblePainted}
-.jigsaw .tile{pointer-events:none}
-.jigsaw .tile>span,.jigsaw .tile>strong{pointer-events:auto}
-.jigsaw .tile:focus-visible{outline:2px dashed #15364b;outline-offset:3px}
 .reader h1:focus{outline:none}
 .sky a.sign[data-note]{
  isolation:isolate;display:flex;align-items:center;justify-content:center;

@@ -41,7 +41,7 @@ export function buildReaders(root) {
   const descriptions = {
     performance:'How I use a sixteen-dimension framework with engineering managers.',
     move:'How we work with one priority per team at Treatwell, and what happens between teams.',
-    transformation:'Four stories of change at YOOX, 4finance, ASOS and Treatwell.',
+    transformation:'Five stories of change at Casa.it, YOOX, 4finance, ASOS and Treatwell.',
     'software-and-ai':'What I observed while leading AI adoption in Product Engineering at Treatwell.',
     'humans-and-ai':'What happens when AI agents debate, inherit a house, brainstorm or write code together?'
   }
