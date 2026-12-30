@@ -55,7 +55,12 @@ function placePoles(){
    const x=1000*sign.offsetLeft/signSky.offsetWidth
    const y=260*sign.offsetTop/signSky.offsetHeight
    const anchor=signSky.querySelectorAll('.poles circle')[i]
-   const ax=Number(anchor.getAttribute('cx')),ay=Number(anchor.getAttribute('cy'))
+   const ax=Number(anchor.getAttribute('cx'))
+   // Keep the dots the same distance from the shoreline as the islands scale.
+   const cy=Number(anchor.dataset.base || anchor.getAttribute('cy'))
+   anchor.dataset.base=cy
+   const ay=260-(260-cy)*.295*signSky.offsetWidth/signSky.offsetHeight
+   anchor.setAttribute('cy',ay)
    return 'M'+x+' '+y+' L'+((x+ax)/2)+' '+y+' L'+ax+' '+ay
  })
  signSky.querySelector('.poles path').setAttribute('d',lines.join(' '))

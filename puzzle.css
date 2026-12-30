@@ -64,9 +64,9 @@ body.reading{display:block;overflow:auto;background:white}
 }
 @media(max-aspect-ratio:4/5) and (max-width:760px){
  .sky a.sign[data-note]{font-size:clamp(11px,3.18vw,17px)}
- .sky a.sign[data-note=change]{left:22%;top:9%}
- .sky a.sign[data-note=dora]{left:16%;top:57%}
- .sky a.sign[data-note=outcomes]{left:43%;top:31%}
+ .sky a.sign[data-note=change]{left:21%;top:5%}
+ .sky a.sign[data-note=dora]{left:16%;top:60%}
+ .sky a.sign[data-note=outcomes]{left:44%;top:33%}
  .sky a.sign[data-note=time]{left:74%;top:12%}
  .sky a.sign[data-note=experiments]{left:84%;top:49%}
 }
