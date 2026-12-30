@@ -8,7 +8,7 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<
 const cards={
   index:['tree','Carlo, an I with an eye on AI','Engineering leadership, organisational change & AI transformation'],
   work:['sea0','High-performing teams and organisations as AI joins the game','Four essays on engineering effectiveness, teamwork and AI.'],
-  talks:['talking-hands','Talks','Talks, interviews and podcasts'],
+  talks:['tv-more','Speaking','Talks, interviews and podcasts'],
   contacts:['contacts-conversation','Contacts','Let’s compare notes'],
   more:['along','Along the way','From Indymedia Italia to Brazilian poetry'],
   cv:['tree','CV','Engineering leadership, organisational change & AI'],
