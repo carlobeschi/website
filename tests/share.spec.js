@@ -28,5 +28,5 @@ test('a crawler gets distinct social previews without running JavaScript', {tag:
     expect(await sharp(data).metadata()).toMatchObject({width:1200,height:630,format:'jpeg'})
     images.add(require('node:crypto').createHash('sha256').update(data).digest('hex'))
   }
-  expect(images.size).toBe(12)
+  expect(images.size).toBe(13)
 })
