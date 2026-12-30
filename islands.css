@@ -28,10 +28,10 @@ dialog a{display:inline-block;padding:10px 0;border-bottom:1px solid}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 header{width:min(1140px,90%);margin:auto;padding:clamp(8px,2.8dvh,26px) 0;border-bottom:1px solid #c7ccc7;justify-content:space-between}
 main{flex:1;width:100%;display:flex;flex-direction:column;text-align:center}
-.heads,.sky{width:min(96%,155dvh,1536px);margin-inline:auto}
+.heads,.sky{width:min(98%,155dvh,1650px);margin-inline:auto}
 .heads{margin-block:auto;padding-block:1.5dvh}
 .sky{position:relative;align-items:end;aspect-ratio:1000/260}
-.water svg{display:block;width:100%;height:min(19dvh,14vw,220px);transform:scaleX(-1)}
+.water svg{display:block;width:100%;height:min(23dvh,19vw,320px);transform:scaleX(-1)}
 .poles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#173449;stroke-width:1.2}
 .poles circle{fill:white;stroke-width:1.8}
 .sign{position:absolute;transform:translate(-50%,-50%) rotate(var(--tilt));background:white;padding:5px 10px;font:italic min(1.6vw,2.5dvh,24px) Georgia,serif;box-shadow:0 2px #ed642c;white-space:nowrap}
@@ -50,8 +50,8 @@ main{flex:1;width:100%;display:flex;flex-direction:column;text-align:center}
 @media(max-aspect-ratio:4/5){
 .heads{margin:0 auto;padding:0}
 main{justify-content:flex-end}.heads{margin-block:auto}
-.sky{aspect-ratio:1000/440}
-.water svg{height:23dvh}
+.sky{aspect-ratio:1000/500}
+.water svg{height:min(32dvh,76vw)}
 .sign[data-note=outcomes]{left:36%}
 .sign[data-note=time]{left:64%}
 }
@@ -73,22 +73,12 @@ body.plain header .pages [aria-current]{text-decoration-color:black}
 #tide{position:absolute;top:-16px;left:0;width:100%;height:25px;pointer-events:none;z-index:1}
 #boat{translate:0 var(--swell,0px)}
 
-.now-intro{margin:auto auto 0;width:92%;padding:2dvh 0 1dvh;font:clamp(16px,1.55vw,22px)/1.38 Georgia,serif;text-wrap:balance}
-.now-intro em{display:block;font-size:.88em;color:#a94220;margin-bottom:.45em}
-.now-intro p{margin:0}
-.heads,.sky{width:min(96%,143dvh,1536px)}
-.water svg{height:min(16dvh,14vw,220px)}
-@media(max-aspect-ratio:4/5){
-  .now-intro p+p{margin-top:.4em}
-  .water svg{height:20dvh}
-}
 @media(max-height:650px) and (orientation:landscape){
-  .now-intro{font-size:clamp(13px,2.8dvh,16px);padding:1dvh 0}
-  .now-intro em{margin-bottom:.12em}
-  .heads,.sky{width:min(96%,128dvh)}
+  .heads,.sky{width:min(98%,140dvh)}
   .heads{padding-block:.5dvh}
-  .water svg{height:13dvh}
+  .water svg{height:19dvh}
 }
+
 
 /* Bring back the islands, not the circus. */
 main[data-quiet] .island img,main[data-quiet] #boat,main[data-quiet] #boat svg{
@@ -124,8 +114,8 @@ body.dusk main::before{
 
 dialog div a{display:block;width:fit-content;color:#176363;line-height:1.5;min-height:44px}
 dialog div a:hover{color:#a23613}
-.focus-title{font:normal min(3.6vw,5.3dvh,58px)/1.13 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+.focus-title{font:normal min(3.24vw,4.77dvh,52px)/1.13 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
 .focus-title span{color:#c9491f}
 @media(max-width:760px) and (orientation:portrait){
-  .focus-title{font-size:clamp(24px,7vw,38px);width:92%}
+  .focus-title{font-size:clamp(23px,6.3vw,35px);width:92%}
 }

@@ -35,14 +35,14 @@ test('the three fragments wrap in a cycle', async ({ page }) => {
   const fragment = page.locator('p.fragment')
   const go = name => page.getByRole('button', { name: name + ' fragment' }).click()
   await expect(fragment).toHaveText('I care about how we build tech, the impact it has, and how it changes the way we work together.')
-  await expect(fragment.locator('strong')).toHaveText(['care','how','tech','impact','together'])
+  await expect(fragment.locator('strong')).toHaveText(['care','together'])
   await go('Next')
   await expect(fragment).toContainText('web')
   await go('Next')
   await expect(fragment).toContainText('kindness')
   await go('Next')
   await expect(fragment).toHaveText('I care about how we build tech, the impact it has, and how it changes the way we work together.')
-  await expect(fragment.locator('strong')).toHaveText(['care','how','tech','impact','together'])
+  await expect(fragment.locator('strong')).toHaveText(['care','together'])
 })
 
 const stories = [
