@@ -7,7 +7,7 @@ function watchErrors(page) {
   return errors
 }
 
-test('visit the islands and read all four essays', { tag: '@quick' }, async ({ page }) => {
+test('visit the islands and read all five essays', { tag: '@quick' }, async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('./')
   const frames = page.locator('.film button')
@@ -34,11 +34,11 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
   await story.getByRole('button',{name:'Close',exact:true}).click()
   await page.getByRole('link',{name:'Work',exact:true}).click()
   await expect(page.locator('#tide')).toBeVisible()
-  const labels = ['Engineering Effectiveness', 'Ways of Working', 'AI in Software Development', 'Humans & AIs']
+  const labels = ['Engineering Effectiveness', 'Ways of Working', 'Organisational Transformation', 'AI in Software Development', 'Humans & AIs']
   await expect(page.locator('.sign')).toHaveText(labels)
   expect(await page.locator('.sign').evaluateAll(signs => signs.every(s => getComputedStyle(s).opacity === '1' && !s.getAnimations().some(a => a.animationName === 'expose')))).toBe(true)
   let index = 0
-  for (const slug of ['performance','move','software-and-ai','humans-and-ai']) {
+  for (const slug of ['performance','move','transformation','software-and-ai','humans-and-ai']) {
     await page.locator('.sign[href="'+slug+'.html"]').click()
     await expect(page.locator('.reader h1')).toBeVisible()
     await expect(page.locator('.reader .tile[aria-current]')).toHaveAttribute('href',slug+'.html')
@@ -46,7 +46,7 @@ test('visit the islands and read all four essays', { tag: '@quick' }, async ({ p
     await expect(page.locator('.end a').last()).toContainText(labels[(index + 1) % labels.length])
     index++
     await page.getByText('Work · The islands',{exact:false}).click()
-    await expect(page.locator('.sign')).toHaveCount(4)
+    await expect(page.locator('.sign')).toHaveCount(5)
   }
   expect(errors).toEqual([])
 })
@@ -303,7 +303,7 @@ test.describe('Readers without JavaScript', () => {
   test('the agent page leads to essays, talks and contacts', { tag: '@quick' }, async ({page}) => {
     await page.goto('./')
     await page.locator('a[href="machines.html"]').click()
-    await expect(page.locator('main li a[href$=".md"][aria-label*="Markdown"]')).toHaveCount(4)
+    await expect(page.locator('main li a[href$=".md"][aria-label*="Markdown"]')).toHaveCount(5)
     await expect(page.locator('a[href="contacts.html"]')).toBeVisible()
     await page.locator('a[href^="talks.html"]').click()
     await expect(page.locator('#rows li')).toHaveCount(26)
@@ -314,7 +314,7 @@ test.describe('Readers without JavaScript', () => {
 })
 
 test('each essay works as a direct entry to the site', async ({page}) => {
-  for (const slug of ['performance','move','software-and-ai','humans-and-ai']) {
+  for (const slug of ['performance','move','transformation','software-and-ai','humans-and-ai']) {
     await page.goto('./'+slug+'.html')
     await expect(page.locator('a[rel=author]')).toHaveAttribute('href','./')
     await expect(page.locator('.route a[href="work.html"]')).toContainText('Work')

@@ -7,7 +7,7 @@ const navy='#132f40', rust='#b54018', green='#176363'
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const cards={
   index:['tree','Carlo, an I with an eye on AI','Engineering leadership, organisational change & AI transformation'],
-  work:['sea0','High-performing teams and organisations as AI joins the game','Four essays on engineering effectiveness, teamwork and AI.'],
+  work:['sea0','High-performing teams and organisations as AI joins the game','Five essays on engineering effectiveness, teamwork and AI.'],
   talks:['tv-more','Speaking','Talks, interviews and podcasts'],
   contacts:['contacts-conversation','Contacts','Let’s compare notes'],
   more:['along','Along the way','From Indymedia Italia to Brazilian poetry'],
@@ -15,6 +15,7 @@ const cards={
   machines:['essay-chairs','Welcome, alien mind.','Essays, experiments and talks in Markdown'],
   releases:['essay-clocks','Release notes','The making of carlobeschi.com'],
   performance:['essay-clocks'], move:['essay-trains'],
+  transformation:['sea0',null,'Four stories of change at YOOX, 4finance, ASOS and Treatwell.'],
   'software-and-ai':['essay-boats'], 'humans-and-ai':['essay-chairs']
 }
 

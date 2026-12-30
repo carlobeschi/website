@@ -6,7 +6,7 @@ const base = 'https://carlobeschi.com/'
 const url = path => new URL(path,base).href
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 
-// The four essays share a small vocabulary. Fail the build on new markup
+// The five essays share a small vocabulary. Fail the build on new markup
 // instead of silently dropping it from the text edition.
 function transcribe(html) {
   const body = html.split('<div class="end">')[0].split('<h1 tabindex="-1">')[1]
@@ -14,6 +14,8 @@ function transcribe(html) {
   let number = 1
   const blocks = prose
     .replace(/<div class="subtitle">([^<]+)<\/div>/g,'*$1*\n\n')
+    .replace(/<div class="date">([^<]+)<\/div>/g,'**$1**\n\n')
+    .replace(/<\/?(?:section|figure|aside|div)(?: [^>]*)?>/g,'')
     .replace(/<img [^>]+>|<\/?details[^>]*>|<\/ol>/g,'')
     .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,(_,href,label) => '['+label+']('+url(href)+')')
     .replace(/<\/?strong>/g,'**').replace(/<\/?em>/g,'*')
@@ -39,6 +41,7 @@ export function buildReaders(root) {
   const descriptions = {
     performance:'How I use a sixteen-dimension framework with engineering managers.',
     move:'How we work with one priority per team at Treatwell, and what happens between teams.',
+    transformation:'Four stories of change at YOOX, 4finance, ASOS and Treatwell.',
     'software-and-ai':'What I observed while leading AI adoption in Product Engineering at Treatwell.',
     'humans-and-ai':'What happens when AI agents debate, inherit a house, brainstorm or write code together?'
   }

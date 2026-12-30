@@ -2,7 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
-const slugs = ['index','work','talks','contacts','more','cv','performance','move','software-and-ai','humans-and-ai','releases']
+const slugs = ['index','work','talks','contacts','more','cv','performance','move','transformation','software-and-ai','humans-and-ai','releases']
 const links = slugs.map(slug => {
   const html = readFileSync('dist/website/'+slug+'.html','utf8')
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]

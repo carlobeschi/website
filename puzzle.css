@@ -10,11 +10,11 @@
 .reader .route a{text-decoration:none}
 .reader .route>a,.reader .end a,.reader a[rel=author]{display:inline-flex;align-items:center;min-height:32px}
 .reader .end a:last-child{justify-content:flex-end}
-.reader .jigsaw{width:104px;filter:none;aspect-ratio:1}
+.reader .jigsaw{width:84px;filter:none;aspect-ratio:2/3;grid-template-rows:repeat(3,1fr)}
 .reader .tile{padding:0;align-items:center;font:13px monospace}
 .reader .tile[aria-current] path{fill:#176363}
 .reader .tile[aria-current]{color:white}
-.reader .by{font:13px/1.5 monospace;color:#a53c18}
+.reader .by,.reader .date{font:13px/1.5 monospace;color:#a53c18}
 .reader h1{font:normal clamp(42px,6.4vw,74px)/1 Georgia,serif;letter-spacing:-.055em;margin:16px 0 12px;text-wrap:balance}
 .reader .subtitle{color:#176363;font:italic clamp(21px,2.7vw,28px)/1.25 Georgia,serif;margin-bottom:32px;text-wrap:balance}
 .reader h2{font:italic 1.55em/1.12 Georgia,serif;color:#176363;letter-spacing:-.025em;margin:1.6em 0 .55em;text-align:left}
@@ -44,6 +44,7 @@ body.reading{display:block;overflow:auto;background:white}
 .sky .sign path{fill:#faf8f1;stroke:#173449;stroke-width:1.1;vector-effect:non-scaling-stroke}
 .sky a.sign[data-note]::after{right:.54em;width:.87em}
 .sky a.sign[data-note=dora]{padding-bottom:.35em}
+.sky a.sign[data-note=change]{left:24%;top:10%;--tilt:-2deg;width:9.8em}
 .sky a.sign[data-note=outcomes]{padding-right:2.1em;width:7.15em}
 .sky a.sign[data-note=outcomes]::after{right:1em}
 .sky a.sign[data-note=time]{padding-left:1.18em;width:8.7em}
@@ -56,17 +57,18 @@ body.reading{display:block;overflow:auto;background:white}
 }
 @media(max-width:760px),(orientation:landscape) and (max-height:650px){
  .sky a.sign[data-note]{font-size:clamp(10px,min(2.1vw,2.8svh),17px)}
- .sky a.sign[data-note=dora]{left:13%;top:41%}
- .sky a.sign[data-note=outcomes]{left:36%;top:19%}
+ .sky a.sign[data-note=dora]{left:11%;top:46%}
+ .sky a.sign[data-note=outcomes]{left:37%;top:39%}
  .sky a.sign[data-note=time]{left:61%;top:21%}
  .sky a.sign[data-note=experiments]{left:86%;top:43%}
 }
 @media(max-aspect-ratio:4/5) and (max-width:760px){
  .sky a.sign[data-note]{font-size:clamp(11px,3.18vw,17px)}
- .sky a.sign[data-note=dora]{left:16%;top:47%}
- .sky a.sign[data-note=outcomes]{left:33%;top:8%}
- .sky a.sign[data-note=time]{left:65%;top:9%}
- .sky a.sign[data-note=experiments]{left:84%;top:48%}
+ .sky a.sign[data-note=change]{left:21%;top:5%}
+ .sky a.sign[data-note=dora]{left:16%;top:60%}
+ .sky a.sign[data-note=outcomes]{left:44%;top:33%}
+ .sky a.sign[data-note=time]{left:74%;top:12%}
+ .sky a.sign[data-note=experiments]{left:84%;top:49%}
 }
 .reader .essay-art{
  display:block;width:min(100%,460px);height:auto;margin:1.25em auto 1.6em;
