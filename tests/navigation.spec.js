@@ -59,6 +59,18 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
   await expect(page.locator('#bare h1')).toHaveText(title)
   const heading = page.locator('h1.focus-title')
   await expect(heading).toBeVisible()
+  await expect(page.locator('.now-intro')).toHaveCount(0)
+  await page.evaluate(() => document.fonts.ready)
+  const layout = await page.evaluate(() => {
+    const title = document.querySelector('.focus-title').getBoundingClientRect()
+    const flags = [...document.querySelectorAll('.sign')].map(el => el.getBoundingClientRect())
+    const sea = document.querySelector('.water').getBoundingClientRect()
+    return {
+      clear: flags.every(f => f.top > title.bottom && f.left >= 0 && f.right <= innerWidth),
+      fits: sea.bottom <= innerHeight + 1 && sea.top <= innerHeight * .83
+    }
+  })
+  expect(layout).toEqual({ clear: true, fits: true })
   await expect(heading.locator('span')).toHaveText(['teams','organisations','AI'])
   expect(await heading.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
   await page.locator('header a[href^="talks.html"]').click()
@@ -128,7 +140,7 @@ test('simplify the scene and bring the islands back', { tag: '@quick' }, async (
   await expect(page.locator('#bare')).toBeHidden()
   await expect(page.locator('#boat')).toBeVisible()
   await expect(page.locator('#less')).toBeHidden()
-  const sky = page.locator('.now-intro')
+  const sky = page.locator('.focus-title')
   await sky.click()
   await page.locator('.water').click()
   await page.locator('#boat').click()
@@ -142,7 +154,7 @@ test('simplify the scene and bring the islands back', { tag: '@quick' }, async (
 test('the evening sky is an optional discovery', async ({ page }) => {
   await page.goto('./work.html')
   await expect(page.locator('body')).not.toHaveClass(/dusk/)
-  await page.locator('.now-intro').click()
+  await page.locator('.focus-title').click()
   await expect(page.locator('body')).toHaveClass(/dusk/)
   await page.keyboard.press('Escape')
   await expect(page.locator('body')).not.toHaveClass(/dusk/)
