@@ -5,7 +5,7 @@ test('a crawler gets distinct social previews without running JavaScript', {tag:
   test.skip(info.project.name!=='desktop','HTTP checks are independent of device')
   const base='https://carlobeschi.com/'
   const images=new Set()
-  for (const slug of ['index','work','talks','contacts','more','cv','machines','releases','performance','move','software-and-ai','humans-and-ai']) {
+  for (const slug of ['index','work','talks','contacts','more','cv','machines','releases','performance','move','transformation','software-and-ai','humans-and-ai']) {
     const response=await request.get('./'+slug+'.html')
     expect(response.ok()).toBeTruthy()
     const head=(await response.text()).split(/<body\b/)[0]
