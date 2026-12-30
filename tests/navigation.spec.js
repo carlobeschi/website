@@ -255,11 +255,14 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
   await expect(page.locator('nav span')).toHaveText('1 / 26')
 })
 
-test('four main destinations for launch', async ({page}) => {
+test('four main destinations and Experiments on GitHub', async ({page}) => {
   await page.goto('./')
   const nav=page.getByRole('navigation',{name:'Pages'})
   for(const label of ['Work','Speaking','Contacts','Home']){
-    await expect(nav.getByRole('link')).toHaveText(['Home','Work','Speaking','Contacts'])
+    await expect(nav.getByRole('link')).toHaveText(['Home','Work','Experiments ↗','Speaking','Contacts'])
+    const experiments=nav.getByRole('link',{name:/Experiments on GitHub/})
+    await expect(experiments).toHaveAttribute('href','https://github.com/carlobeschi')
+    await expect(experiments).toHaveAttribute('target','_blank')
     await nav.getByRole('link',{name:label,exact:true}).click()
     await expect(nav.locator('[aria-current]')).toHaveText(label)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex')
