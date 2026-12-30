@@ -90,7 +90,7 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
     await expect(page.locator('#rows .row').filter({hasText:title}).locator('small')).toHaveText(details)
   }
   await expect(page.locator('.seen')).toHaveText('As seen on…')
-  await expect(page.locator('#index h2')).toHaveText('They say I love to talk (and they’re right).')
+  await expect(page.locator('#index h2')).toHaveText('Talks, interviews & podcasts')
   const years = await page.locator('#rows time').allTextContents()
   expect(years).toEqual([...years].sort().reverse())
   await expect(page.locator('#rows .featured p')).toHaveCount(9)
@@ -258,8 +258,8 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
 test('four main destinations for launch', async ({page}) => {
   await page.goto('./')
   const nav=page.getByRole('navigation',{name:'Pages'})
-  for(const label of ['Work','Talks','Contacts','Home']){
-    await expect(nav.getByRole('link')).toHaveText(['Home','Work','Talks','Contacts'])
+  for(const label of ['Work','Speaking','Contacts','Home']){
+    await expect(nav.getByRole('link')).toHaveText(['Home','Work','Speaking','Contacts'])
     await nav.getByRole('link',{name:label,exact:true}).click()
     await expect(nav.locator('[aria-current]')).toHaveText(label)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex')
@@ -332,7 +332,7 @@ test('Work connects the two islands to work and experiments',async ({page})=>{
 
 test('visitors can skip the television and find the keynote slides and play its excerpt',async ({page})=>{
   await page.goto('./talks.html')
-  const skip=page.getByRole('link',{name:/All talks/})
+  const skip=page.getByRole('link',{name:/Skip to the list/})
   await expect(skip).toBeInViewport()
   const label = await page.locator('.seen').boundingBox()
   const link = await skip.boundingBox()

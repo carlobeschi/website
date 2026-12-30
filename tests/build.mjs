@@ -32,7 +32,7 @@ const files = [
   'art/sea3.webp', 'art/20131207-copertina-scrum.webp', 'art/who-agile.jpg',
   'art/agile-delivery.jpg', 'art/dora-cover.jpg', 'art/distributed.jpg',
   'art/coaching-applied.webp', 'art/talking-hands.webp', 'art/tv-more.webp',
-  'art/tv-epochs.webp', 'art/treatwell-keynote.mp4', 'art/treatwell-keynote.vtt', 'art/treatwell-keynote.webp',
+  'art/treatwell-keynote.mp4', 'art/treatwell-keynote.vtt', 'art/treatwell-keynote.webp',
   'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp',
   'art/essay-chairs.webp', 'puzzle.css', 'performance.html',
   'move.html', 'software-and-ai.html', 'humans-and-ai.html',

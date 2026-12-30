@@ -1,6 +1,7 @@
 import { readFileSync,writeFileSync } from 'node:fs'
 const repo='https://github.com/carlobeschi/website'
 const notes=[
+ ['0.16.2','30 Dec 2026','Patch','One TV, four channels','Speaking has a smaller TV that changes colour with each channel. The list starts higher up the page. The PDF of my CV now comes straight from the web version.','talks.html','Speaking'],
  ['0.16.1','28 Dec 2026','Patch','A way back to the tree','The PDF of my CV now links back here. The guide for AI readers picks up the opening line from Home and the title from Work whenever they change.','machines.html','Guide for AI readers'],
  ['0.16.0','28 Dec 2026','Minor','One question, two islands','I rewrote the stories in the tree, from Indymedia to AI at Treatwell. The photographs have a year and a country. Over on Work, one heading spans both islands.','work.html','Work',57,52332406119],
  ['0.15.2','24 Dec 2026','Patch','Reading along','You can turn on English captions for the opening keynote. I also made links in the essays easier to tap.','talks.html','Talks',52],

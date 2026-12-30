@@ -34,13 +34,13 @@ test('artwork loads, the page fits and the career link leads to the CV', { tag: 
 test('the three fragments wrap in a cycle', async ({ page }) => {
   const fragment = page.locator('p.fragment')
   const go = name => page.getByRole('button', { name: name + ' fragment' }).click()
-  await expect(fragment).toHaveText('I care about how we build technology together, and how technology changes the way we work together.')
+  await expect(fragment).toHaveText('I care about how we build technology, the impact it has, and how it changes the way we work together.')
   await go('Next')
   await expect(fragment).toContainText('web')
   await go('Next')
   await expect(fragment).toContainText('kindness')
   await go('Next')
-  await expect(fragment).toHaveText('I care about how we build technology together, and how technology changes the way we work together.')
+  await expect(fragment).toHaveText('I care about how we build technology, the impact it has, and how it changes the way we work together.')
 })
 
 const stories = [
