@@ -1,6 +1,8 @@
 import { readFileSync,writeFileSync } from 'node:fs'
 const repo='https://github.com/carlobeschi/website'
 const notes=[
+ ['0.18.0','1 Jan 2027','Minor','A little channel hopping','I picked four short excerpts for the TV. You can hear me talk about feelings and AI, listen to a podcast with illustrated slides, check my predictions for agile coaching in 2025 and watch me give Chris feedback in a terrible hurry.','talks.html','Speaking',73,53148691180],
+ ['0.17.0','30 Dec 2026','Minor','From Casa.it to Treatwell','A fifth flag on Work leads to five stories about organisational change. I also revisited the stories on Home, picked four talks for the top of the list and updated my two-page CV.','transformation.html','Organisational Transformation',71],
  ['0.16.2','30 Dec 2026','Patch','One TV, four channels','Speaking has a smaller TV that changes colour with each channel. The list starts higher up the page. The PDF of my CV now comes straight from the web version.','talks.html','Speaking'],
  ['0.16.1','28 Dec 2026','Patch','A way back to the tree','The PDF of my CV now links back here. The guide for AI readers picks up the opening line from Home and the title from Work whenever they change.','machines.html','Guide for AI readers'],
  ['0.16.0','28 Dec 2026','Minor','One question, two islands','I rewrote the stories in the tree, from Indymedia to AI at Treatwell. The photographs have a year and a country. Over on Work, one heading spans both islands.','work.html','Work',57,52332406119],
