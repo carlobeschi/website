@@ -349,7 +349,7 @@ function showSource(url){
  const keynote=url===clips[0][4]
  link.href=keynote?'contacts.html':url
  link.target=keynote?'_self':'_blank'
- link.textContent=keynote?'Full keynote available on request':url===episode?'Full episode · Make Life Work ↗':excerpt?'Full workshop · Agile Coaching in 2025 ↗':url===dialogue.url?'Full talk from 27:08 ↗':'Original ↗'
+ link.textContent=keynote?'Full keynote available on request':url===episode?'Full episode · Make Life Work ↗':excerpt?'Full workshop · Agile Coaching in 2025 ↗':url===dialogue.url?'Full talk · Cultivating a feedback culture ↗':'Original ↗'
  link.hidden=false
 }
 const tv=$('.screen'), watch=$('.watch'), vimeoLink=$('.vimeo')

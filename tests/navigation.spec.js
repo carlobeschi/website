@@ -239,7 +239,7 @@ test('Speaking plays on demand and links each excerpt to its source', async ({pa
   await expect(page.locator('.podstage')).toHaveCount(0)
   for (const [file, time] of [['agile-2025-excerpt',2708],['feedback-short',1628]]) {
     await page.getByRole('button',{name:'Next fragment'}).press('Enter')
-    if (time===2708) await expect(page.locator('.source')).toHaveText('Full workshop · Agile Coaching in 2025 ↗')
+    await expect(page.locator('.source')).toHaveText(time===2708 ? 'Full workshop · Agile Coaching in 2025 ↗' : 'Full talk · Cultivating a feedback culture ↗')
     await expect(page.locator('.screen video')).toHaveCount(0)
     await page.locator('.screen').press('Enter')
     await expect(page.locator('.screen video')).toHaveAttribute('src','art/'+file+'.mp4')
