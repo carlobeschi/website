@@ -19,7 +19,7 @@ function transcribe(html,slug) {
     .replace(/<div class="date">([^<]+)<\/div>/g,'**$1**\n\n')
     .replace(/<\/?(?:section|figure|aside|div)(?: [^>]*)?>/g,'')
     .replace(/<img [^>]+>|<\/?details[^>]*>|<\/ol>/g,'')
-    .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,(_,href,label) => '['+label+']('+url(href.startsWith('#') ? slug+'.html'+href : href)+')')
+    .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,(_,href,label) => '['+label+']('+new URL(href,url(slug+'.html')).href+')')
     .replace(/<\/?strong>/g,'**').replace(/<\/?em>/g,'*')
     .replace(/<ol[^>]*>|<li>/g, tag => {
       if (tag === '<li>') return (number++) + '. '
@@ -78,7 +78,7 @@ export function buildReaders(root) {
     .replace('<section id=index>', '<noscript><style>.hero,.cable{display:none}#rows li{margin:1em 0;line-height:1.55}#rows a{text-decoration:underline}</style></noscript><section id=index>')
   save('talks.html',page)
   const talks = rows.map(([year,title,venue,media,,,note]) => {
-    const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href.startsWith('#') ? slug+'.html'+href : href)+')')
+    const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href)+')')
     return '- '+[year,title,venue,...refs].join(' · ')+(note?' — '+note:'')
   })
   save('talks.md','# Carlo Beschi — talks, interviews and podcasts\n\n'+talks.slice(0,selected).join('\n')+'\n\n## More talks, interviews and podcasts\n\n'+talks.slice(selected).join('\n')+'\n')

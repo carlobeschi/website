@@ -270,7 +270,7 @@ test('Talks links to the Brainpirlo deck and local slides support keyboard navig
   const slides = page.locator('#rows a[href^="slides/"][href$=".html"]')
   await expect(slides).toHaveCount(14)
   await expect(page.locator('#rows .row').filter({hasText:'Transforming the A in ASOS to Agile'}).locator('a[href="slides/aginext-2018.pdf"]')).toHaveCount(1)
-  await expect(page.locator('#rows .row').filter({hasText:'Agile guerrilla'}).locator('a')).toHaveAttribute('href', 'https://docs.google.com/presentation/d/1JS3a5Trf48oJiX3wLCihvNC8urK3fUHFW0-nobKEmFk/view')
+  await expect(page.locator('#rows .row').filter({hasText:'Agile guerrilla'}).locator('a')).toHaveAttribute('href', 'slides/agile-guerrilla-2012.pdf')
   await expect(page.locator('a[href*="slideshare.net"]')).toHaveCount(0)
   await page.goto('./more.html')
   await expect(page.locator('#leonardo,#marshmallow,#writing')).toHaveCount(0)
@@ -316,6 +316,38 @@ test.describe('Readers without JavaScript', () => {
     await expect(page.locator('#rows')).toBeVisible()
     await expect(page.locator('#rows')).toContainText('WordCamp Milano')
   })
+})
+
+test('Transformation photos, slides and keynote', { tag: '@quick' }, async ({page}) => {
+  await page.goto('./transformation.html')
+  const slides = page.getByRole('link', {name:'guerrilla style'})
+  await expect(slides).toHaveAttribute('href','slides/agile-guerrilla-2012.pdf')
+  const pdf = await page.request.head('./slides/agile-guerrilla-2012.pdf')
+  expect(pdf.ok()).toBe(true)
+  expect(pdf.headers()['content-type']).toBe('application/pdf')
+  await page.locator('figure img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
+  for (const width of [375, 500, 741, 1024, 1440]) {
+    await page.setViewportSize({width,height:900})
+    const layout = await page.evaluate(() => {
+      const box = s => document.querySelector(s).getBoundingClientRect()
+      return {
+        fits: document.documentElement.scrollWidth <= innerWidth,
+        introGap: Math.abs(box('.opening .story').top - box('.pig').top),
+        lessonGap: Math.abs(box('#experience > div').top - box('#experience figure').top),
+        stacked: box('.pig').top > box('.opening .story').bottom,
+        clear: box('.opening .pig').bottom < box('.opening figure:last-of-type').top
+      }
+    })
+    expect(layout.fits && layout.clear).toBe(true)
+    if (width <= 740) expect(layout.stacked).toBe(true)
+    else {
+      expect(layout.introGap).toBeLessThan(15)
+      expect(layout.lessonGap).toBeLessThan(15)
+    }
+  }
+  await page.getByRole('link', {name:'AI waded in'}).click()
+  await expect(page.locator('.tv')).toHaveAttribute('data-channel','0')
+  expect(await page.locator('video,audio').evaluateAll(items => items.every(item => item.paused))).toBe(true)
 })
 
 test('each essay works as a direct entry to the site', async ({page}) => {
