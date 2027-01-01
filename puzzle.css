@@ -82,5 +82,4 @@ body.reading{display:block;overflow:auto;background:white}
 
 .reader .by a{color:inherit;white-space:nowrap}
 .reader .end{flex-wrap:wrap}
-.reader .end .compare{flex-basis:100%;margin-bottom:12px;font:italic 20px/1.4 Georgia,serif}
 .reader .end a:last-child{flex:1}

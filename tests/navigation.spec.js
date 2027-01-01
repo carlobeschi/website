@@ -323,11 +323,16 @@ test('each essay works as a direct entry to the site', async ({page}) => {
     await page.goto('./'+slug+'.html')
     await expect(page.locator('a[rel=author]')).toHaveAttribute('href','./')
     await expect(page.locator('.route a[href="work.html"]')).toContainText('Work')
-    await expect(page.getByRole('link',{name:'Care to compare notes?'})).toHaveAttribute('href','contacts.html')
+    await expect(page.locator('.end a')).toHaveCount(2)
+    await expect(page.locator('.end a').first()).toHaveAttribute('href','work.html')
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
-  await page.getByRole('link',{name:'Care to compare notes?'}).click()
-  await expect(page.locator('address a[href^="mailto:"]')).toBeVisible()
+  await page.goto('./transformation.html')
+  await expect(page.locator('article section h2')).toHaveCount(4)
+  await expect(page.locator('figure figcaption')).toHaveCount(5)
+  await expect(page.locator('article aside')).toHaveCount(0)
+  await page.locator('.end a').last().click()
+  await expect(page).toHaveURL(/software-and-ai\.html$/)
 })
 
 test('keyboard users can reach the primary navigation and leave a print',async ({page})=>{

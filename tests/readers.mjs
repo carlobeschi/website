@@ -8,16 +8,18 @@ const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').repla
 
 // The five essays share a small vocabulary. Fail the build on new markup
 // instead of silently dropping it from the text edition.
-function transcribe(html) {
+function transcribe(html,slug) {
   const body = html.split('<div class="end">')[0].split('<h1 tabindex="-1">')[1]
   const [title, prose] = body.split('</h1>')
   let number = 1
   const blocks = prose
+    .replace(/<figcaption>([^<]+)<\/figcaption>/g,'*$1*\n\n')
+    .replace('<p class="last">','<p>')
     .replace(/<div class="subtitle">([^<]+)<\/div>/g,'*$1*\n\n')
     .replace(/<div class="date">([^<]+)<\/div>/g,'**$1**\n\n')
     .replace(/<\/?(?:section|figure|aside|div)(?: [^>]*)?>/g,'')
     .replace(/<img [^>]+>|<\/?details[^>]*>|<\/ol>/g,'')
-    .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,(_,href,label) => '['+label+']('+url(href)+')')
+    .replace(/<a href="([^"]+)">([^<]+)<\/a>/g,(_,href,label) => '['+label+']('+url(href.startsWith('#') ? slug+'.html'+href : href)+')')
     .replace(/<\/?strong>/g,'**').replace(/<\/?em>/g,'*')
     .replace(/<ol[^>]*>|<li>/g, tag => {
       if (tag === '<li>') return (number++) + '. '
@@ -41,13 +43,13 @@ export function buildReaders(root) {
   const descriptions = {
     performance:'How I use a sixteen-dimension framework with engineering managers.',
     move:'How we work with one priority per team at Treatwell, and what happens between teams.',
-    transformation:'Five stories of change at Casa.it, YOOX, 4finance, ASOS and Treatwell.',
+    transformation:'Four lessons on leading organisational change, from starting small to knowing when to turn the volume down.',
     'software-and-ai':'What I observed while leading AI adoption in Product Engineering at Treatwell.',
     'humans-and-ai':'What happens when AI agents debate, inherit a house, brainstorm or write code together?'
   }
   const links = [], essays = []
   for(const [slug,description] of Object.entries(descriptions)){
-    const {title,blocks} = transcribe(read(slug+'.html'))
+    const {title,blocks} = transcribe(read(slug+'.html'),slug)
     assert(profile.hasPart.some(item=>item.headline===title && item.url===url(slug+'.html')))
     save(slug+'.md','# '+title+'\n\nBy Carlo Beschi · [Illustrated version]('+url(slug+'.html')+')\n\n'+blocks+'\n')
     links.push(`<li><a href="${slug}.html">${escape(title)}</a><a href="${slug}.md" aria-label=".md · Markdown · ${escape(title)}">.md</a></li>`)
@@ -76,7 +78,7 @@ export function buildReaders(root) {
     .replace('<section id=index>', '<noscript><style>.hero,.cable{display:none}#rows li{margin:1em 0;line-height:1.55}#rows a{text-decoration:underline}</style></noscript><section id=index>')
   save('talks.html',page)
   const talks = rows.map(([year,title,venue,media,,,note]) => {
-    const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href)+')')
+    const refs = Object.entries(media).map(([label,href]) => '['+label+']('+url(href.startsWith('#') ? slug+'.html'+href : href)+')')
     return '- '+[year,title,venue,...refs].join(' · ')+(note?' — '+note:'')
   })
   save('talks.md','# Carlo Beschi — talks, interviews and podcasts\n\n'+talks.slice(0,selected).join('\n')+'\n\n## More talks, interviews and podcasts\n\n'+talks.slice(selected).join('\n')+'\n')

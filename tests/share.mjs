@@ -15,7 +15,7 @@ const cards={
   machines:['essay-chairs','Welcome, alien mind.','Essays, experiments and talks in Markdown'],
   releases:['essay-clocks','Release notes','The making of carlobeschi.com'],
   performance:['essay-clocks'], move:['essay-trains'],
-  transformation:['sea0',null,'Five stories of change at Casa.it, YOOX, 4finance, ASOS and Treatwell.'],
+  transformation:['sea0',null,'Four lessons on leading organisational change, from starting small to knowing when to turn the volume down.'],
   'software-and-ai':['essay-boats'], 'humans-and-ai':['essay-chairs']
 }
 

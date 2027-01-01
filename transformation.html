@@ -1,160 +1,113 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="description" content="Five stories of organisational change at Casa.it, YOOX, 4finance, ASOS and Treatwell.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Four lessons on leading organisational change, from starting small to knowing when to turn the volume down.">
 <title>Organisational Transformation · Carlo Beschi</title>
 <link rel="stylesheet" href="puzzle.css?v=five">
 <style>
 body{margin:0}
 .reader{width:min(88%,990px);font-size:clamp(18px,1.6vw,21px);line-height:1.48}
-.reader .route{margin-bottom:12px}
-.reader h1{font-size:clamp(40px,6.2vw,78px);margin:16px 0 32px}
-.reader .lede .subtitle{font:inherit;color:inherit;margin:0 0 1em;text-wrap:wrap}
-.lede{max-width:730px;font-size:1.18em;line-height:1.45}
-.reader section>div{background:white;box-shadow:0 0 0 5px white}
-.reader section p{margin-bottom:.78em}
+.reader p{margin:0 0 .8em}
+.reader h2{margin:1.35em 0 .5em}
 .reader section p:last-child{margin-bottom:0}
-section{margin-top:clamp(44px,5vw,68px);display:grid;grid-template-columns:1.48fr 1fr;gap:7%;align-items:center}
-section.left{grid-template-columns:1fr 1.48fr}
-.left figure{grid-area:1/1}
-.reader h2{margin:7px 0 18px;font-size:clamp(29px,2.75vw,37px)}
-.reader p:last-child{margin:0}
-figure{min-width:0;box-sizing:border-box;margin:0;transform:rotate(2deg);background:white;padding:9px;box-shadow:0 3px 15px #1a364a24,0 1px 2px #1a364a24}
-.left figure{transform:rotate(-2.5deg)}
-figure img{display:block;width:100%;height:auto}
-.clan{display:block;max-width:695px}
-.clan em{color:#176363}
-aside{margin-top:52px;font-size:.93em}
-.reader aside a{display:block;margin:12px 0}
-@media(max-width:740px){section,section.left{display:block}figure{width:85%;max-width:355px;margin:30px auto 0}.reader h1{font-size:clamp(35px,9.8vw,58px)}.reader .route{font-size:12px}.reader .end{font-size:12px}}
-.reader{position:relative;isolation:isolate}
-.photo-thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.photo-thread .edge{stroke:white;stroke-width:5}
-.photo-thread .yarn{stroke:#be2136;stroke-width:2.7}
-@media(min-width:741px){.clan{width:74%}}
-@media(max-width:740px){.photo-thread .yarn{stroke-width:2}}
-@media(prefers-reduced-motion:no-preference){
-  .photo-thread .yarn{stroke-dasharray:1 1;animation:unwind 1.8s ease-out both}
-  @keyframes unwind{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#allies .ending{margin-top:.8em}
+.reader .route{margin-bottom:12px}
+.reader h1{font-size:clamp(40px,6.2vw,78px);margin:16px 0 36px}
+.opening{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:7%;row-gap:clamp(24px,3vw,40px);align-items:center}
+.opening .last{grid-column:1/-1}
+.opening .story p:last-child,.opening .last{margin:0}
+.opening figure,#experience figure,#allies figure,#how-much figure{margin:0 auto;box-sizing:border-box;width:100%;padding:8px;background:white;box-shadow:0 3px 15px #1a364a24,0 1px 2px #1a364a24;transform:rotate(2deg)}
+.opening figcaption,#experience figcaption,#allies figcaption,#how-much figcaption{padding:9px 3px 3px;color:#345464;font-size:clamp(14px,1.2vw,16px);line-height:1.35;text-align:left;text-wrap:pretty}
+.opening .pig{width:max(72%,min(220px,100%));transform:rotate(-3deg)}
+.opening img,#experience img,#how-much img{display:block;width:100%;height:auto}
+@media(max-width:740px){
+ .opening{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+ .opening figure,#experience figure{width:min(92%,365px)}
+ .opening .pig{width:min(62%,230px)}
 }
-@media print{.photo-thread{display:none}}
+.opening .subtitle{color:inherit;font:inherit;text-wrap:wrap;margin-bottom:.68em;font-size:1.18em;line-height:1.42}
+#experience figure{width:min(76%,265px);transform:rotate(-2deg)}
+@media(min-width:741px){
+ #experience{display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:6%;align-items:center}
+ #experience h2{grid-column:1/-1}
+ #experience figure{width:min(100%,285px)}
+}
+#allies figure{width:min(82%,310px);margin:20px auto}
+#allies img{display:block;width:100%;aspect-ratio:8/9;object-fit:cover;object-position:right center}
+@media(min-width:741px){
+ #allies{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:6%;align-items:center}
+ #allies .ending{grid-column:2}
+ #allies h2{grid-column:1/-1}
+ #allies figure{grid-area:2/1;width:100%;margin:0 auto}
+ #allies .story{grid-area:2/2}
+ #allies .story p:first-child{margin-top:0}
+}
+#how-much figure{width:min(92%,365px);margin:24px auto;transform:rotate(-2deg)}
+@media(min-width:741px){
+ #how-much{display:grid;grid-template-columns:minmax(0,1fr) 32%;column-gap:5%;align-items:end}
+ #how-much h2{grid-column:1/-1}
+ #how-much figure{width:100%;margin:0 auto 12px}
+}
+@media(max-width:740px){.reader h1{font-size:clamp(32px,9.8vw,58px);margin-bottom:26px}.reader .route,.reader .end{font-size:12px}}
 </style></head><body class="reading">
 <main><article class="reader">
-<svg class="photo-thread" aria-hidden="true" focusable="false">
-<path class="edge"/><path class="yarn" pathLength="1"/>
-</svg>
 <div class="route"><a href="work.html">← Work · The islands</a></div><div class="by">03 / Organisational Transformation · <a href="./" rel="author">Carlo Beschi</a></div><h1 tabindex="-1">Organisational Transformation</h1>
-<div class="lede">
-<div class="subtitle">In 2026, I’m helping Treatwell become fully outcome-driven and AI-first. Back in 2012, I brought Agile to Casa.it.</div>
-<p>In between, change programmes, digital transformations, operating model reviews.</p>
+<div class="opening">
+<div class="story">
+<div class="subtitle">I knew what building great software and being happy looked like in a team of three. I was keen to try it “at scale”.</div>
+<p>So I did. Milan, 2012.</p>
 </div>
-<section class="left"><div><div class="date">Casa.it · 2011–2014</div>
-<h2>Agile Program Management</h2>
-<p>I knew what great looked like in a team of three. I was keen to try it “at scale”.</p>
-<p>I had a lot to learn. And a lot of trust to earn.</p>
-<p>At Casa.it, developers, testers, DBAs and operations people worked in separate teams. They spoke to each other through their managers, who got their priorities and deadlines from the CTO.</p>
-<p>We started by making all the work visible in one place (see that cupboard?). Then we got everyone talking to each other daily (a 40-person stand-up, anyone?).</p>
-<p>Over the next two years, I mentored managers, introduced retrospectives and iterative development, and helped teams improve their engineering practices.</p>
-<p>When, in 2013, we were given two more teams (in China!), we were ready.</p>
-<p>Sort of.</p>
-<p>Oh, and we went from two releases a year to fortnightly releases. Manual regression testing went from three weeks to three days. Production defects dropped by 80%.</p>
-</div><figure><img src="art/casa-portfolio.jpg" alt="Sticky notes arranged in columns on the cupboard doors at Casa.it."></figure></section>
-<section><div><div class="date">YOOX · 2014–2015</div>
-<h2>From projects to products (and stable teams)</h2>
-<p>Tech and “the business” had zero trust in each other. Product was non-existent. Half of Tech was working on deadline-driven projects, staffing and restaffing them (😱).</p>
-<p>I joined the change programme led by Thoughtworks. I trained hundreds of people, mentored dozens of them and worked directly “on the shop floor” with nine different teams.</p>
-<p>In 12 months, we turned the way YOOX operated and delivered digital products upside down.</p>
-<p>Stable product teams, owning domains and building lasting relationships with key partners. Commercial, Operations and Tech sitting at the same table. Literally.</p>
-<p>Product Management and Agile Delivery as dedicated functions, with young professionals supported through career paths, communities of practice, regular training and mentoring.</p>
-<p>It was tough. And it was a blast.</p></div>
-<figure><img src="art/yoox-lego.jpg" alt="A LEGO model on a table during an Agile Fundamentals workshop at YOOX."></figure></section>
-<section class="clan"><div><div class="date">4finance · 2015–2016</div>
-<h2>From departments to clans</h2>
-<p>London, Riga, Vilnius, Prague, Warsaw. 250 of us, then 500, then 1,000. What a ride. What a challenge.</p>
-<p>We introduced “clans”. Between 50 and 150 people from Tech, Product, Design, Marketing, Finance, Legal, Sales and Operations, working together across countries on a single line of business.</p>
-<p><em>You belonged to your clan first and to your department second.</em> And there was one business metric everyone kept an eye on.</p>
-<p>Working alongside Luca Minudel, who conceived the operating model, I travelled, trained teams, mentored senior managers, facilitated project inceptions and built and led a team of four Agile Coaches.</p></div>
+<figure class="pig"><img src="art/books-pig.jpg" width="612" height="612" alt="A little pig perched on a stack of books at Casa.it."><figcaption>My desk in Milan, 2012. Books, a stand-up token (the pig) and a Pomodoro timer.</figcaption></figure>
+<div class="story">
+<p>Since then, I’ve been involved in quite a few organisational transformations. Sometimes behind the wheel, sometimes in the navigator’s seat, sometimes starting out as a complete outsider and managing to hitch a ride.</p>
+<p>I’ve seen multimillion-pound transformation budgets and armies of consultants. And I’ve seen bottom-up change, <em>guerrilla style</em>.</p>
+</div>
+<figure><img src="art/casa-portfolio.jpg" width="850" height="638" alt="Post-its arranged in columns on the cupboard doors at Casa.it."><figcaption>Milan, 2013. My first portfolio wall — 4 teams, all their initiatives.</figcaption></figure>
+<p class="last">I’ve got scars, pictures and a few lessons to share.</p>
+</div>
+<section id="deliver-early" style="max-width:720px">
+<h2>1. Deliver early, and learn as you go</h2>
+<p>Just like in software.</p>
+<p>The worst change programme I’ve been part of was in a large corporation. Eighteen months of meetings, interviews and PowerPoint decks. All to “align stakeholders” and “find the sweet spot”.</p>
+<p>Until the CIO killed it.</p>
+<p>The changes I’ve led that worked best all had a few things in common. We planned together, kept the planning light and worked in iterations.</p>
+<p>Start small. Pick one team or one part of the organisation to try things out with. Or pick just one of the many things you want to change.</p>
+<p>Get the change out there. Build confidence. Build credibility. Learn from doing the real thing. Rinse and repeat.</p>
 </section>
-<section class="left"><div><div class="date">ASOS · 2016–2019</div>
-<h2>[R]evolution</h2>
-<p>ASOS was big. 800+ people in Tech, filling three floors of the iconic Camden HQ.</p>
-<p>When I joined in 2016, they’d just introduced a new operating model, built around “Delivery Platforms”. They were keen to make it work.</p>
-<p>That was my job.</p>
-<p>I helped hire and develop 35 Agile Delivery Managers, collectively responsible for nearly 80 teams. Helping them deliver high-quality software iteratively, while making sure they felt supported and happy along the way.</p>
-<p>I nurtured a community I still remember fondly, scaled team health checks across the organisation and got the CIO genuinely excited about what we were doing.</p>
-<p>That opened a few doors.</p>
-<p>We introduced consistent engineering metrics across the organisation, brought iterative, collaborative development into traditional multimillion-pound programmes and even introduced Agile to the People team.</p></div>
-<figure><img src="art/asos-training.jpg" width="1200" height="675" alt="Small groups working around tables during a training session at ASOS."></figure></section>
-<section><div><div class="date">Treatwell · 2020–2026</div>
-<h2>DORA, Team Topologies and AI</h2>
-<p>Covid. I’d just joined Treatwell. I led the transition to remote working.</p>
-<p>Then the company was sold. A difficult merger. More than half of our people left.</p>
-<p>I helped rebuild the Tech team and earn the trust of the new CEO. “Deliver, deliver, deliver” was the title of one of my offsite presentations. We needed to regain confidence in ourselves, and the rest of the organisation in us.</p>
-<p>I brought in DORA to assess and improve engineering performance.</p>
-<p>New CTO. In 2024, we reorganised around Team Topologies and introduced Move, our take on outcome-driven product development.</p>
-<p>In 2025, we ditched quarterly planning in favour of Now, Next, Later. I developed our framework for high-performing teams, combining engineering metrics, team morale, customer focus and business outcomes.</p>
-<p>2026. A Great Place to Work award. 80% promoters in our employee engagement survey.</p>
-<p>And I’m now leading AI adoption across our 160-person Product Engineering organisation.</p></div>
-<figure><img src="art/accelerate.jpg" width="960" height="1280" alt="Carlo in a Treatwell hoodie with a toothbrush and a copy of Accelerate."></figure></section>
-<aside><div class="date">Related talks</div>
-<a href="https://docs.google.com/presentation/d/1VqTDulBaOl9zBnBqhaErC0QRZTWuSDjmhA4t4s1Xk0k/edit">Which seat are you in? · Agile Cambridge ↗</a>
-<a href="slides/aginext-2018.pdf">Transforming the A in ASOS to Agile · Aginext 2018 ↗</a></aside>
-<div class="end"><a class="compare" href="contacts.html">Care to compare notes?</a><a href="work.html">← Work</a><a href="software-and-ai.html">AI in Software Development →</a></div>
-</article></main><script>
-{
-// Keep the strand below the prints, even when the copy reflows.
-const article = document.querySelector('.reader')
-const strand = article.querySelector('.photo-thread')
-const photos = [...article.querySelectorAll('figure')]
-const sections = [...article.querySelectorAll('section')]
-function drawThread(){
-  const origin = article.getBoundingClientRect()
-  const w = origin.width
-  const top = el => el.getBoundingClientRect().top - origin.top
-  const bottom = el => el.getBoundingClientRect().bottom - origin.top
-  const [casaPhoto, first, middle, last] = photos
-  const [casa, yoox, finance, asos, treatwell] = sections
-  const mobile = matchMedia('(max-width:740px)').matches
-  const y = bottom(first)-28
-  const end = top(last)+35
-  let d
-  if(mobile){
-    // Curve only beside the photos. Stay in the gutter for the full text height.
-    const inset = Math.min(16, (innerWidth-w)/2-5)
-    const edge = right => right ? w+inset : -inset
-    const link = (from,to,right) => {
-      const x = edge(right), inside = right ? w*.68 : w*.32
-      const out = bottom(from)-40, into = top(to)+40
-      const bow = right ? 4 : -4
-      return `M ${inside} ${out}
-        C ${x} ${out} ${x} ${out+16} ${x} ${out+48}
-        C ${x+bow} ${out+105} ${x-bow} ${into-105} ${x} ${into-48}
-        C ${x} ${into-16} ${x} ${into} ${inside} ${into}`
-    }
-    d = [link(casaPhoto,first,false),link(first,middle,true),link(middle,last,false)].join(' ')
-  }else{
-    const loop = (top(finance)+bottom(finance))/2
-    const cross = (bottom(finance)+top(asos))/2
-    const gap = (bottom(asos)+top(treatwell))/2
-    d = `M ${w*.79} ${y}
-      C ${w*.74} ${y+90} ${w*.96} ${loop-95} ${w*.9} ${loop}
-      c -26 42 -67 2 -36 -12 c 36 -16 67 47 8 87
-      Q ${w*.84} ${cross} ${w*.71} ${cross}
-      C ${w*.58} ${cross+6} ${w*.36} ${cross-18} ${w*.26} ${cross+10}
-      Q ${w*.21} ${cross+28} ${w*.22} ${top(middle)+44}
-      L ${w*.18} ${bottom(middle)-32}
-      C ${w*.24} ${gap+46} ${w*.43} ${gap-19} ${w*.54} ${gap}
-      C ${w*.68} ${gap+20} ${w*.83} ${gap-40} ${w*.79} ${end}`
-    const start = bottom(casaPhoto)-32
-    const crossing = (bottom(casa)+top(yoox))/2
-    const join = `M ${w*.23} ${start} C ${w*.28} ${crossing+40} ${w*.45} ${crossing-18} ${w*.56} ${crossing}
-       C ${w*.73} ${crossing+20} ${w*.81} ${crossing-14} ${w*.78} ${top(first)+42}`
-    d = join + ' L' + d.slice(1)
-  }
-  for(const path of strand.children) path.setAttribute('d',d)
-}
-const observer = new ResizeObserver(drawThread)
-for(const box of [article,...sections,...photos]) observer.observe(box)
-drawThread()
-}
-</script></body></html>
+<section id="experience">
+<h2>2. Experience matters. So does context.</h2>
+<div>
+<p>I’ve seen and felt the damage done by leaders who’d “read the book” but had little hands-on experience. I’ve also seen the arrogance of people who turned up with a playbook and assumed the context hardly mattered.</p>
+<p>At YOOX, 4finance and Treatwell, I worked with C-level executives and consultants who knew you needed both. The kind of expertise that comes from having “been there, done that”. And respect for the organisation in front of you — its people, their skills, their relationships, their “baggage”.</p>
+</div>
+<figure><img src="art/yoox-lego.jpg" width="750" height="1000" alt="A LEGO model on a table during an Agile Fundamentals workshop at YOOX."><figcaption>Bologna, 2015. Agility Fundamentals training</figcaption></figure>
+</section>
+<section id="allies">
+<h2>3. Find your allies</h2>
+<div class="story">
+<p>As soon as you go beyond a single team, you need those extra hands and brains. Sometimes your allies are already there, “waiting for you”. All you need to do is blow gently on the embers to get the fire going again.</p>
+<p>Other times, people are keen to help but don’t quite know how yet. You’ll need to spend time working alongside them. Sometimes a lot of time. (Communities of practice, anyone?)</p>
+</div>
+<figure><img src="slides/agile-delivery-community/019.webp" alt="Agile Delivery Managers at ASOS standing in a circle during a community of practice meeting."><figcaption>London, 2018. Session of the Agile Delivery Managers community of practice</figcaption></figure>
+<div class="ending">
+<p>And sometimes the most pragmatic thing to do is to bring in a little help from outside. And yes, it can be any combination of the three.</p>
+<p>You get more done. More importantly, you’re building the organisation’s ability to change.</p>
+<p>Something that, ideally, outlives you.</p>
+</div>
+</section>
+<section id="how-much">
+<h2>4. How much change, right now?</h2>
+<div class="story">
+<p>Treating change as a project is a bad idea. Change is always there, and needs to be. What you tweak is the volume.</p>
+<p>Sometimes it’s radical change. Reorganisations, a complete rethink of how you work, of your business strategy, or both. Other times it feels much less like a revolution and much more like an evolution. Neither is inherently better.</p>
+<p>What’s bad is when change stops because the money’s run out or the sponsor’s left. Or when change is officially still happening, but nothing’s actually moving because everyone’s drained. (✅ Another scar for me.)</p>
+<p>See <a href="#deliver-early">lesson one</a>. Slice it. Iterate. That way you can stop at any time and still have delivered plenty of value.</p>
+<p>What’s good is taking the time to consolidate after a major change. I’m very proud that’s what we’re doing at Treatwell.</p>
+<p>Well, then AI waded in. But that’s another story, right? :-)</p>
+</div>
+<figure><img src="art/treatwell-we-win-together.webp" width="1634" height="1200" alt="A yellow Post-it reads “We win… together” beside a handful of birthday candles."><figcaption>Online, 2026 — slide from my keynote at Treatwell’s 2nd AI Conference</figcaption></figure>
+</section>
+<div class="end"><a href="work.html">← Work</a><a href="software-and-ai.html">AI in Software Development →</a></div>
+</article></main>
+</body></html>
