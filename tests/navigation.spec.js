@@ -82,7 +82,7 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
     await expect(page.locator('#rows .compact').filter({hasText:title})).toHaveCount(1)
   await expect(page.locator('#rows .compact').filter({hasText:'Agile guerrilla'})).toHaveCount(1)
   const coaching = page.locator('#rows .row').filter({hasText:'Agile Coaching in 2025'})
-  await expect(coaching.locator('.links a')).toHaveAttribute('href','https://www.youtube.com/watch?v=EDK6Uf7Dtr8')
+  await expect(coaching.locator('.links a')).toHaveAttribute('href','https://www.youtube.com/watch?v=EDK6Uf7Dtr8&t=2708s')
   await expect(coaching).not.toContainText('Scrum Agile Milano')
   const distributed = page.locator('#rows .compact').filter({hasText:'Approcci moderni'})
   for (const link of await page.locator('#rows .links a').all())
@@ -91,13 +91,13 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
   await expect(page.locator('#rows .row > .links,#rows .links:empty')).toHaveCount(0)
   await expect(page.locator('#rows a[href="slides/agile-coaching-applied.pdf"]')).toHaveText('Slides')
   await expect(page.locator('#rows .featured h3')).toHaveText([
-    'It’s OK to be…', 'M&As and employee engagement: the role of company values',
+    'As AI Wades In, Our Feelings Matter', 'M&As and employee engagement: the role of company values',
     'Improving Engineering Performance, the DORA way', 'Building an outstanding agile delivery community'
   ])
   await expect(page.locator('#rows')).toContainText('Multi-team product development')
   await expect(page.locator('#rows .featured').filter({hasText:'DORA'}).locator('.links a')).toHaveCount(1)
   await expect(page.locator('#rows a[href*="infoq.com"]')).toHaveCount(0)
-  await expect(page.locator('#rows small')).toHaveText(Array(26).fill(/^(Talk|Interview|Podcast|Opening keynote|Speaker & panellist)( \| [^|·]+){0,2}$/))
+  await expect(page.locator('#rows small')).toHaveText(Array(26).fill(/^(Talk|Workshop|Interview|Podcast|Opening keynote|Speaker & panellist)( \| [^|·]+){0,2}$/))
   for (const [title, details] of [
     ['È meglio Kanban o Scrum?', 'Talk | Codemotion | Rome'],
     ['M&As and employee engagement', 'Speaker & panellist | Employee Engagement Summit | London'],
@@ -220,29 +220,30 @@ test('the tree leads to the islands and on to the research sources', async ({ pa
   await expect(page.getByRole('link',{name:'PairBench'})).toHaveAttribute('href','https://github.com/carlobeschi/agents-pairing-research/blob/main/report/PairBench-v1.0.md')
 })
 
-test('Pavia opens on Vimeo and the other channels keep their timestamps', async ({page}) => {
+test('Speaking plays on demand and links each excerpt to its source', async ({page}) => {
   await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({body: ''}))
   await page.goto('./talks.html')
   await expect(page.locator('.hero .tag')).toContainText('Treatwell')
+  await expect(page.locator('.source')).toHaveAttribute('href','contacts.html')
+  await expect(page.locator('.screen video')).toHaveCount(0)
   await page.locator('.watch').click()
-  await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
+  await expect(page.locator('video')).toHaveAttribute('src','art/keynote-excerpt.mp4')
   const track = page.locator('video track[kind="captions"][srclang="en"]')
-  await expect(track).toHaveAttribute('src','art/treatwell-keynote.vtt')
+  await expect(track).toHaveAttribute('src','art/keynote-excerpt.vtt')
   await track.evaluate(el => { el.track.mode = 'showing' })
   await expect.poll(() => track.evaluate(el => el.track.cues?.length)).toBeGreaterThan(0)
   await page.getByRole('button',{name:'Next fragment'}).click()
   await expect(page.locator('video')).toHaveCount(0)
-  await expect(page.locator('.hero .tag')).toContainText('Pavia')
-  await expect(page.locator('.vimeo')).toHaveAttribute('href', 'https://vimeo.com/197753225#t=2m36s')
-  await expect(page.locator('#rows a[href^="https://vimeo.com/"]')).toHaveCount(0)
-  for (const start of ['988&end=1022', '3023']) {
-    await page.getByRole('button', {name: 'Next fragment'}).press('Enter')
+  await expect(page.locator('.hero h1')).toHaveText('Change agents who care')
+  await expect(page.locator('.source')).toHaveAttribute('href','https://makelifeworkpodcast.com/carlo-beschi/')
+  await expect(page.locator('.podstage')).toHaveCount(0)
+  for (const [file, time] of [['agile-2025-excerpt',2708],['feedback-short',1628]]) {
+    await page.getByRole('button',{name:'Next fragment'}).press('Enter')
+    if (time===2708) await expect(page.locator('.source')).toHaveText('Full workshop · Agile Coaching in 2025 ↗')
+    await expect(page.locator('.screen video')).toHaveCount(0)
     await page.locator('.screen').press('Enter')
-    await expect(page.locator('.screen iframe')).toHaveAttribute('src', new RegExp('start=' + start + '$'))
-    if (start.startsWith('988')) {
-      await expect(page.getByRole('link',{name:'Full video ↗'})).toHaveAttribute('href','https://www.youtube.com/watch?v=fFcPkiHtqbw')
-    }
-    await expect(page.locator('.watch')).toBeFocused()
+    await expect(page.locator('.screen video')).toHaveAttribute('src','art/'+file+'.mp4')
+    await expect(page.locator('.source')).toHaveAttribute('href',new RegExp('&t='+time+'s$'))
     await page.locator('.watch').press('Enter')
   }
   await page.getByRole('button',{name:'Next fragment'}).click()
@@ -369,7 +370,7 @@ test('visitors can skip the television and find the keynote slides and play its 
   await expect(page.locator('#index .intro h2')).toBeInViewport()
   await expect(page.locator('#rows a[href="slides/treatwell-keynote.pdf"]')).toHaveCount(1)
   await page.locator('#rows a[href$=".mp4"]').click()
-  await expect(page.locator('video')).toHaveAttribute('src','art/treatwell-keynote.mp4')
+  await expect(page.locator('video')).toHaveAttribute('src','art/keynote-excerpt.mp4')
 })
 
 test('Contacts links the invitation to Work and Humans & AIs', { tag: '@quick' }, async ({page}) => {
