@@ -29,7 +29,13 @@ body{margin:0}
 .opening .subtitle{color:inherit;font:inherit;text-wrap:wrap;margin-bottom:.68em;font-size:1.18em;line-height:1.42}
 #experience figure{width:min(76%,265px);transform:rotate(-2deg)}
 @media(min-width:741px){
- #experience{display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:6%;align-items:center}
+ .opening{align-items:start;row-gap:0;grid-template-columns:minmax(0,1fr) 30%;column-gap:6%}
+ .opening .story:nth-of-type(2){display:contents}
+ .opening .story:first-child,.opening .story:nth-of-type(2) p{grid-column:1;margin-bottom:.8em}
+ .opening .pig{grid-area:1/2/3/3;margin-bottom:24px}
+ .opening figure:last-of-type{grid-area:3/2/5/3}
+ .opening .last{grid-area:4/1}
+ #experience{display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:6%;align-items:start}
  #experience h2{grid-column:1/-1}
  #experience figure{width:min(100%,285px)}
 }
@@ -61,7 +67,7 @@ body{margin:0}
 <figure class="pig"><img src="art/books-pig.jpg" width="612" height="612" alt="A little pig perched on a stack of books at Casa.it."><figcaption>My desk in Milan, 2012. Books, a stand-up token (the pig) and a Pomodoro timer.</figcaption></figure>
 <div class="story">
 <p>Since then, I’ve been involved in quite a few organisational transformations. Sometimes behind the wheel, sometimes in the navigator’s seat, sometimes starting out as a complete outsider and managing to hitch a ride.</p>
-<p>I’ve seen multimillion-pound transformation budgets and armies of consultants. And I’ve seen bottom-up change, <em>guerrilla style</em>.</p>
+<p>I’ve seen multimillion-pound transformation budgets and armies of consultants. And I’ve seen bottom-up change, <em><a href="slides/agile-guerrilla-2012.pdf">guerrilla style</a></em>.</p>
 </div>
 <figure><img src="art/casa-portfolio.jpg" width="850" height="638" alt="Post-its arranged in columns on the cupboard doors at Casa.it."><figcaption>Milan, 2013. My first portfolio wall — 4 teams, all their initiatives.</figcaption></figure>
 <p class="last">I’ve got scars, pictures and a few lessons to share.</p>
@@ -71,6 +77,8 @@ body{margin:0}
 <p>Just like in software.</p>
 <p>The worst change programme I’ve been part of was in a large corporation. Eighteen months of meetings, interviews and PowerPoint decks. All to “align stakeholders” and “find the sweet spot”.</p>
 <p>Until the CIO killed it.</p>
+<p>At Casa.it, we started with a cupboard, some Post-its and a 40-person stand-up.</p>
+<p>We went from two releases a year to one every fortnight.</p>
 <p>The changes I’ve led that worked best all had a few things in common. We planned together, kept the planning light and worked in iterations.</p>
 <p>Start small. Pick one team or one part of the organisation to try things out with. Or pick just one of the many things you want to change.</p>
 <p>Get the change out there. Build confidence. Build credibility. Learn from doing the real thing. Rinse and repeat.</p>
@@ -79,7 +87,7 @@ body{margin:0}
 <h2>2. Experience matters. So does context.</h2>
 <div>
 <p>I’ve seen and felt the damage done by leaders who’d “read the book” but had little hands-on experience. I’ve also seen the arrogance of people who turned up with a playbook and assumed the context hardly mattered.</p>
-<p>At YOOX, 4finance and Treatwell, I worked with C-level executives and consultants who knew you needed both. The kind of expertise that comes from having “been there, done that”. And respect for the organisation in front of you — its people, their skills, their relationships, their “baggage”.</p>
+<p>I’ve also worked with C-level executives and consultants who knew you needed both. The kind of expertise that comes from having “been there, done that”. And respect for the organisation in front of you — its people, their skills, their relationships, their “baggage”.</p>
 </div>
 <figure><img src="art/yoox-lego.jpg" width="750" height="1000" alt="A LEGO model on a table during an Agile Fundamentals workshop at YOOX."><figcaption>Bologna, 2015. Agility Fundamentals training</figcaption></figure>
 </section>
@@ -97,14 +105,14 @@ body{margin:0}
 </div>
 </section>
 <section id="how-much">
-<h2>4. How much change, right now?</h2>
+<h2>4. Adjust the volume.</h2>
 <div class="story">
 <p>Treating change as a project is a bad idea. Change is always there, and needs to be. What you tweak is the volume.</p>
 <p>Sometimes it’s radical change. Reorganisations, a complete rethink of how you work, of your business strategy, or both. Other times it feels much less like a revolution and much more like an evolution. Neither is inherently better.</p>
 <p>What’s bad is when change stops because the money’s run out or the sponsor’s left. Or when change is officially still happening, but nothing’s actually moving because everyone’s drained. (✅ Another scar for me.)</p>
 <p>See <a href="#deliver-early">lesson one</a>. Slice it. Iterate. That way you can stop at any time and still have delivered plenty of value.</p>
 <p>What’s good is taking the time to consolidate after a major change. I’m very proud that’s what we’re doing at Treatwell.</p>
-<p>Well, then AI waded in. But that’s another story, right? :-)</p>
+<p>Well, then <a href="talks.html?channel=1">AI waded in</a>. But that’s another story, right? :-)</p>
 </div>
 <figure><img src="art/treatwell-we-win-together.webp" width="1634" height="1200" alt="A yellow Post-it reads “We win… together” beside a handful of birthday candles."><figcaption>Online, 2026 — slide from my keynote at Treatwell’s 2nd AI Conference</figcaption></figure>
 </section>
