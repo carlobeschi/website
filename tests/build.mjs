@@ -38,7 +38,7 @@ const files = [
   'art/treatwell-keynote.mp4', 'art/treatwell-keynote.vtt', 'art/treatwell-keynote.webp',
   'art/essay-clocks.webp', 'art/essay-trains.webp', 'art/essay-boats.webp',
   'art/essay-chairs.webp', 'puzzle.css', 'performance.html',
-  'move.html', 'transformation.html', 'art/casa-portfolio.jpg', 'art/yoox-lego.jpg', 'art/asos-training.jpg', 'art/accelerate.jpg', 'software-and-ai.html', 'humans-and-ai.html',
+  'move.html', 'transformation.html', 'art/casa-portfolio.jpg', 'art/yoox-lego.jpg', 'art/asos-training.jpg', 'art/treatwell-we-win-together.webp', 'art/accelerate.jpg', 'software-and-ai.html', 'humans-and-ai.html',
   'more.html', 'art/along.webp', 'art/indymedia.png',
   'art/attic-computer0.webp', 'art/attic-journal3.webp', 'art/attic-pig1.webp',
   'art/attic-tower3.webp', 'art/kindness.webp', 'art/cadorna.jpg',
