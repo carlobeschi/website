@@ -91,7 +91,7 @@ test('from Work to Talks, check thumbnails and find Along the way', { tag: '@qui
   await expect(page.locator('#rows .row > .links,#rows .links:empty')).toHaveCount(0)
   await expect(page.locator('#rows a[href="slides/agile-coaching-applied.pdf"]')).toHaveText('Slides')
   await expect(page.locator('#rows .featured h3')).toHaveText([
-    'As AI Wades In, Our Feelings Matter', 'M&As and employee engagement: the role of company values',
+    'As AI wades in, feelings matter.', 'M&As and employee engagement: the role of company values',
     'Improving Engineering Performance, the DORA way', 'Building an outstanding agile delivery community'
   ])
   await expect(page.locator('#rows')).toContainText('Multi-team product development')
@@ -224,6 +224,9 @@ test('Speaking plays on demand and links each excerpt to its source', async ({pa
   await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({body: ''}))
   await page.goto('./talks.html')
   await expect(page.locator('.hero .tag')).toContainText('Treatwell')
+  await expect(page.locator('.hero h1')).toHaveText('As AI wades in, feelings matter.')
+  await expect(page.locator('.hero h1 i')).toHaveCSS('color','rgb(191, 69, 26)')
+  await expect(page.locator('.screen img')).toHaveAttribute('src','art/keynote-portrait.jpg')
   await expect(page.locator('.source')).toHaveAttribute('href','contacts.html')
   await expect(page.locator('.screen video')).toHaveCount(0)
   await page.locator('.watch').click()

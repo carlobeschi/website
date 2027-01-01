@@ -100,7 +100,7 @@ main{position:relative;isolation:isolate}
  @keyframes tune-in{from{opacity:.25}to{opacity:1}}
 }
 .photo .tv[data-channel="3"] .case:before{filter:hue-rotate(202deg) saturate(.82)}
-.photo .tv[data-channel="0"] .screen img{filter:none;object-fit:contain;background:#111}
+.photo .tv[data-channel="0"] .screen img{filter:none;object-fit:cover;background:#111}
 @media(max-width:600px){.photo .tv:has(.active){width:100%;max-width:420px}}
 
 </style>
@@ -109,9 +109,9 @@ main{position:relative;isolation:isolate}
 <link rel="stylesheet" href="navigation.css?v=4">
 <style>
 body.photo .hero{grid-template-columns:36% minmax(0,1fr);gap:8%;padding:54px 1% 52px}
-.hero .copy{max-width:510px}
+.hero .copy{max-width:none}
 .hero h1{font-size:clamp(32px,3.6vw,48px);margin:8px 0}
-.hero .copy p{margin:8px 0 14px}
+.hero .copy p{margin:8px 0 14px;min-height:2lh;max-width:510px}
 .hero .controls{margin-top:14px}
 .intro{padding-bottom:16px;display:grid;grid-template-columns:auto clamp(96px,14%,158px);column-gap:4%;align-items:center;justify-content:start}
 .intro .intro-text{display:contents}
@@ -143,11 +143,9 @@ body.photo .hero{grid-template-columns:36% minmax(0,1fr);gap:8%;padding:54px 1% 
  #rows .extra{flex-direction:column;align-items:start}
  #rows .extra .inline-photo{width:145px}
 }
-.hero h1 .feelings{color:#b51e38;white-space:nowrap}
-.hero .tv[data-channel="0"] + .copy{max-width:none}
-.hero .tv[data-channel="0"] + .copy p{max-width:510px}
+.hero h1 .feelings{white-space:nowrap}
 .screen .card:not([hidden]){position:absolute;inset:0;background:#175958;color:#ffe8ac;text-align:center;font:italic bold clamp(18px,2.6vw,44px) Georgia;padding-top:11%}.tv[data-channel="2"] .card:not([hidden]){background:#703835}.screen img[hidden]{display:none}@media(min-width:761px) and (max-width:980px){
- body.photo .hero:has(.tv[data-channel="1"]){grid-template-columns:clamp(298px,36%,325px) minmax(0,1fr);gap:4%}
+ body.photo .hero:has(.tv[data-channel]){grid-template-columns:clamp(298px,36%,325px) minmax(0,1fr);gap:4%}
 }
 .podstage{position:absolute;inset:0;z-index:5;container-type:inline-size;display:grid;place-items:center;text-align:center;cursor:pointer;transition:background-color .65s,color .45s;--ink:#f8cb83;--lineColor:#f09061;background:#125753;color:#fff8e9}
 .podstage[data-tone=paper]{background:#fff6df;color:#163548;--ink:#146761;--lineColor:#c53b29}
@@ -159,7 +157,9 @@ body.photo .hero{grid-template-columns:36% minmax(0,1fr);gap:8%;padding:54px 1% 
 .podbar{display:flex;gap:10px;align-items:center;margin:10px 0;font:12px Menlo,monospace}
 .podbar input{accent-color:#155f5d;min-width:0;width:min(170px,46%)}
 @media(prefers-reduced-motion:reduce){.podstage{transition:none}}
-</style><body><script>document.body.classList.add('photo')</script><header class="site-header"><nav aria-label="Pages" class="pages"><a href="./">Home</a><a href="work.html">Work</a><a href="talks.html" aria-current="page">Speaking</a><a href="contacts.html">Contacts</a><a class="experiments" href="https://github.com/carlobeschi" target="_blank" rel="noopener noreferrer" aria-label="Lab on GitHub (opens in a new tab)">Lab<span aria-hidden="true"> ↗</span></a></nav></header>
+main:has(.screen.active) .cable{z-index:1}
+@media(max-width:600px){main:has(.screen.active) .cable{z-index:-1}}
+.tv[data-channel="0"] .play{position:absolute;right:12%;bottom:12%}</style><body><script>document.body.classList.add('photo')</script><header class="site-header"><nav aria-label="Pages" class="pages"><a href="./">Home</a><a href="work.html">Work</a><a href="talks.html" aria-current="page">Speaking</a><a href="contacts.html">Contacts</a><a class="experiments" href="https://github.com/carlobeschi" target="_blank" rel="noopener noreferrer" aria-label="Lab on GitHub (opens in a new tab)">Lab<span aria-hidden="true"> ↗</span></a></nav></header>
 <main>
 <svg class="cable" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
   <path stroke-width="3"/>
@@ -184,8 +184,8 @@ body.photo .hero{grid-template-columns:36% minmax(0,1fr);gap:8%;padding:54px 1% 
 </div>
 <div id="rows"></div></section></main>
 <script>
-const $=s=>document.querySelector(s), clips=[["Treatwell · Second AI Conference · June 2026","As AI wades in, <i class=feelings>feelings matter.</i>","2026 has been a turbulent year for the craft of software development.","01:46","art/keynote-excerpt.mp4","art/treatwell-keynote.webp"],["Make Life Work · Si Jobling · 2022","Change agents <i>who care</i>","On finding the right level of attachment and managing your own energy.","01:40","https://makelifeworkpodcast.com/carlo-beschi/",""],["Lean Agile Delivery & Coaching Network · 2020","Agile Coaching <i>in 2025</i>","A few predictions I made back in 2020. I think I actually got most of them right ;-)","01:46","https://www.youtube.com/watch?v=EDK6Uf7Dtr8&t=2708s","art/agile-2025-excerpt.jpg"],["Adventures with Agile · London · 2018","Cultivating a <i>feedback culture</i>","Extract from a public workshop. Roleplaying the busy manager alongside Chris T.","00:28","https://www.youtube.com/watch?v=fFcPkiHtqbw&t=1628s","art/feedback-short.jpg"]], entries=[
-["2026", "As AI Wades In, Our Feelings Matter", "Opening keynote | Treatwell AI Conference", {"Watch excerpt EN": "art/keynote-excerpt.mp4", "Slides EN": "slides/treatwell-keynote.pdf"}, true, "art/we-win-together.jpg", "AI is changing how we work. How do we feel about it?"],
+const $=s=>document.querySelector(s), clips=[["Treatwell · Second AI Conference · June 2026","As AI wades in, <i class=feelings>feelings matter.</i>","Excited about AI? Anxious? You can be both at the same time.","01:46","art/keynote-excerpt.mp4","art/keynote-portrait.jpg"],["Make Life Work · Si Jobling · 2022","Change agents <i>who care</i>","On finding the right level of attachment and managing your own energy.","01:40","https://makelifeworkpodcast.com/carlo-beschi/",""],["Lean Agile Delivery & Coaching Network · 2020","Agile Coaching <i>in 2025</i>","In 2020 I said it’d be fun to watch this back and see how wrong I was. I think I got most of it right ;-)","01:46","https://www.youtube.com/watch?v=EDK6Uf7Dtr8&t=2708s","art/agile-2025-excerpt.jpg"],["Adventures with Agile · London · 2018","Cultivating a <i>feedback culture</i>","Extract from a public workshop. Roleplaying the busy manager alongside Chris T.","00:28","https://www.youtube.com/watch?v=fFcPkiHtqbw&t=1628s","art/feedback-short.jpg"]], entries=[
+["2026", "As AI wades in, feelings matter.", "Opening keynote | Treatwell AI Conference", {"Watch excerpt EN": "art/keynote-excerpt.mp4", "Slides EN": "slides/treatwell-keynote.pdf"}, true, "art/we-win-together.jpg", "AI is changing how we work. How do we feel about it?"],
 ["2024", "Who is Agile?", "Interview | Who is Agile? with Yves Hanoulle", {"Video EN": "https://www.youtube.com/watch?v=plGYxR2PO84"}, false],
 ["2024", "M&As and employee engagement: the role of company values", "Speaker & panellist | Employee Engagement Summit | London", {}, true, "art/summit.jpg", "What happens to the values people care about when two companies merge? A question we faced at Treatwell and Uala."],
 ["2023", "Improving Engineering Performance, the DORA way", "Talk | Agile Cambridge | Cambridge", {"Slides EN": "slides/dora-agile-cambridge.pdf"}, true, "art/dora-cover.jpg", "What happens when you give teams their own DORA results and let them decide what to work on next?"],
