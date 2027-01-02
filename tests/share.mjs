@@ -7,7 +7,7 @@ const navy='#132f40', rust='#b54018', green='#176363'
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const cards={
   index:['tree','Carlo, an I with an eye on AI','Engineering leadership, organisational change & AI transformation'],
-  work:['sea0','High-performing teams and organisations as AI joins the game','Five essays on engineering effectiveness, teamwork and AI.'],
+  work:['sea0','High-performing teams and organisations (as AI joins the game)','Five essays on engineering effectiveness, teamwork and AI.'],
   talks:['tv-more','Speaking','Talks, interviews and podcasts'],
   contacts:['contacts-conversation','Contacts','Let’s compare notes'],
   more:['along','Along the way','From Indymedia Italia to Brazilian poetry'],

@@ -48,15 +48,20 @@ export function buildReaders(root) {
     'humans-and-ai':'What happens when AI agents debate, inherit a house, brainstorm or write code together?'
   }
   const links = [], essays = []
+  let essayWords = 0
   for(const [slug,description] of Object.entries(descriptions)){
     const {title,blocks} = transcribe(read(slug+'.html'),slug)
+    // Count the text edition, including titles and captions, excluding bylines and link destinations.
+    const text = (title+' '+blocks).replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')
+    essayWords += text.match(/[\p{L}\p{N}_]+(?:[’'-][\p{L}\p{N}_]+)*/gu).length
     assert(profile.hasPart.some(item=>item.headline===title && item.url===url(slug+'.html')))
     save(slug+'.md','# '+title+'\n\nBy Carlo Beschi · [Illustrated version]('+url(slug+'.html')+')\n\n'+blocks+'\n')
     links.push(`<li><a href="${slug}.html">${escape(title)}</a><a href="${slug}.md" aria-label=".md · Markdown · ${escape(title)}">.md</a></li>`)
     essays.push('- ['+title+']('+url(slug+'.md')+'): '+description)
   }
   const homeLine = home.match(/<p class="fragment"[^>]*>(.*?)<\/p>/)[1].replace(/<[^>]*>/g,'')
-  const heading = read('work.html').match(/<h1 class="heads focus-title">(.+?)<\/h1>/)[1].replace(/<\/?span>/g,'')
+  save('work.html',read('work.html').replace('{{essayWords}}',essayWords.toLocaleString('en-GB')))
+  const heading = read('work.html').match(/<h1 class="focus-title">(.+?)<\/h1>/)[1].replace(/<\/?span>/g,'')
   save('machines.html',read('machines.html').replace('<!-- home line -->',()=>homeLine)
     .replace('<!-- essays -->',()=>links.join('\n')))
 

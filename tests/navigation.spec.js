@@ -55,15 +55,15 @@ test('visit the islands and read all five essays', { tag: '@quick' }, async ({ p
 test('from Work to Talks, check thumbnails and find Along the way', { tag: '@quick' }, async ({page}) => {
   const errors = watchErrors(page)
   await page.goto('./work.html')
-  const title = 'High-performing teams and organisations as AI joins the game'
+  const title = 'High-performing teams and organisations (as AI joins the game)'
   await expect(page.locator('.focus-title')).toHaveText(title)
   await expect(page.locator('#bare h1')).toHaveText(title)
   const heading = page.locator('h1.focus-title')
   await expect(heading).toBeVisible()
-  await expect(page.locator('.now-intro')).toHaveCount(0)
+  await expect(page.locator('.intro-note')).toHaveText(/^Twenty years in five pages and [\d,]+ words\. What I believe, what I care about, and what I’m still figuring out\.$/)
   await page.evaluate(() => document.fonts.ready)
   const layout = await page.evaluate(() => {
-    const title = document.querySelector('.focus-title').getBoundingClientRect()
+    const title = document.querySelector('.intro-note').getBoundingClientRect()
     const flags = [...document.querySelectorAll('.sign')].map(el => el.getBoundingClientRect())
     const sea = document.querySelector('.water').getBoundingClientRect()
     return {
