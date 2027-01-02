@@ -61,6 +61,10 @@ function placePoles(){
    anchor.dataset.base=cy
    const ay=260-(260-cy)*.295*signSky.offsetWidth/signSky.offsetHeight
    anchor.setAttribute('cy',ay)
+   // In the stacked layout, pass left of Ways of Working, then right of Engineering Effectiveness.
+   if(sign.dataset.note==='change' && matchMedia('(max-aspect-ratio:4/5) and (max-width:760px)').matches){
+     return 'M'+x+' '+y+' H275 L290 114 L326 132 V160 L299 192 L'+ax+' '+ay
+   }
    return 'M'+x+' '+y+' L'+((x+ax)/2)+' '+y+' L'+ax+' '+ay
  })
  signSky.querySelector('.poles path').setAttribute('d',lines.join(' '))
